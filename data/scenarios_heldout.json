@@ -1,0 +1,546 @@
+[
+  {
+    "id": 1,
+    "title": "TP.HCM: Mưa lớn gây ngập nhiều khu vực, có cả mưa đá (26/04/2020)",
+    "user_query": "Chỉ đường đi qua khu vực Nguyễn Văn Quá và né các điểm ngập",
+    "news_context": "Tại nhiều tuyến đường như Nguyễn Văn Quá, Tân Kỳ Tân Quý, khu vực chợ Bà Điểm…, mưa lớn đã gây ngập từ 20-40 cm.",
+    "source_type": "news",
+    "source_url": "https://www.vietnamplus.vn/tphcm-mua-lon-gay-ngap-nhieu-khu-vuc-co-ca-mua-da-post636986.vnp",
+    "source_outlet": "VietnamPlus",
+    "published_date": "26/04/2020",
+    "event_date": "2020-04-26",
+    "news_candidate_id": "N32",
+    "excerpt_verified": false,
+    "needs_review": true,
+    "origin": {
+      "name": "Điểm đi gần Nguyễn Văn Quá",
+      "lat": 10.81001,
+      "lon": 106.63407
+    },
+    "destination": {
+      "name": "Điểm đến sau Nguyễn Văn Quá",
+      "lat": 10.7968,
+      "lon": 106.62815
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Nguyễn Văn Quá",
+        "lat": 10.83789,
+        "lon": 106.63033,
+        "radius_m": 350.0
+      },
+      {
+        "street": "Tân Kỳ Tân Quý",
+        "lat": 10.80326,
+        "lon": 106.63142,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Nhiều tuyến đường ngập nặng trong cơn mưa lớn chiều nay ở TPHCM (01/10/2022)",
+    "user_query": "Chỉ đường đi qua khu vực Phạm Văn Đồng và né các điểm ngập",
+    "news_context": "Tương tự, tại đường Phạm Văn Đồng, TP Thủ Đức (TPHCM), nhiều đoạn bị ngập nước lênh láng, nhiều phương tiện bị chết máy.",
+    "source_type": "news",
+    "source_url": "https://www.sggp.org.vn/nhieu-tuyen-duong-ngap-nang-trong-con-mua-lon-chieu-nay-o-tphcm-post653363.html",
+    "source_outlet": "SGGP",
+    "published_date": "01/10/2022",
+    "event_date": "2022-10-01",
+    "news_candidate_id": "N08",
+    "excerpt_verified": false,
+    "needs_review": false,
+    "origin": {
+      "name": "Điểm đi gần Phạm Văn Đồng",
+      "lat": 10.84247,
+      "lon": 106.73238
+    },
+    "destination": {
+      "name": "Điểm đến sau Phạm Văn Đồng",
+      "lat": 10.83561,
+      "lon": 106.72053
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Phạm Văn Đồng",
+        "lat": 10.8385,
+        "lon": 106.726,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "TP.HCM: Nhiều tuyến đường ngập sâu sau cơn mưa lớn (23/10/2023)",
+    "user_query": "Chỉ đường đi qua khu vực Quốc Lộ 1 và né các điểm ngập",
+    "news_context": "Hầm chui Tân Tạo, trụ sở quận Bình Tân, quốc lộ 1,...cùng nhiều tuyến đường khác ngập sâu hơn nửa bánh xe",
+    "source_type": "news",
+    "source_url": "https://plo.vn/tphcm-nhieu-tuyen-duong-ngap-sau-sau-con-mua-lon-post757946.html",
+    "source_outlet": "Pháp Luật TP.HCM",
+    "published_date": "23/10/2023",
+    "event_date": "2023-10-23",
+    "news_candidate_id": "N29",
+    "excerpt_verified": false,
+    "needs_review": true,
+    "origin": {
+      "name": "Điểm đi gần Quốc Lộ 1",
+      "lat": 10.78186,
+      "lon": 106.58447
+    },
+    "destination": {
+      "name": "Điểm đến sau Quốc Lộ 1",
+      "lat": 10.78037,
+      "lon": 106.60119
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Quốc Lộ 1",
+        "lat": 10.78119,
+        "lon": 106.59254,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "[Synthetic] Triều cường dâng cao gây ngập đường Phạm Thế Hiển (Quận 8)",
+    "user_query": "Chỉ đường đi qua khu vực Phạm Thế Hiển và né điểm ngập",
+    "news_context": "Do triều cường dâng cao, tuyến đường Phạm Thế Hiển (Đoạn dọc bờ Kênh Đôi, Phường 4 và Phường 7) thuộc Quận 8 đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Phạm Thế Hiển",
+      "lat": 10.74933,
+      "lon": 106.66783
+    },
+    "destination": {
+      "name": "Điểm đến sau Phạm Thế Hiển",
+      "lat": 10.73769,
+      "lon": 106.68414
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Phạm Thế Hiển",
+        "lat": 10.743,
+        "lon": 106.677,
+        "radius_m": 450.0
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Võ Văn Ngân (TP Thủ Đức)",
+    "user_query": "Chỉ đường đi qua khu vực Võ Văn Ngân và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Võ Văn Ngân (Dốc Chợ Thủ Đức đến Nhà thiếu nhi) thuộc TP Thủ Đức đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Võ Văn Ngân",
+      "lat": 10.85208,
+      "lon": 106.76661
+    },
+    "destination": {
+      "name": "Điểm đến sau Võ Văn Ngân",
+      "lat": 10.84885,
+      "lon": 106.74794
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Võ Văn Ngân",
+        "lat": 10.8505,
+        "lon": 106.758,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Khuông Việt (None)",
+    "user_query": "Chỉ đường đi qua khu vực Khuông Việt và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Khuông Việt (Khuông Việt) thuộc None đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Khuông Việt",
+      "lat": 10.77337,
+      "lon": 106.62883
+    },
+    "destination": {
+      "name": "Điểm đến sau Khuông Việt",
+      "lat": 10.76983,
+      "lon": 106.64444
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Khuông Việt",
+        "lat": 10.77136,
+        "lon": 106.63767,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Hồng Hà (Quận Tân Bình)",
+    "user_query": "Chỉ đường đi qua khu vực Hồng Hà và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Hồng Hà (Khu vực tiếp giáp sân bay Tân Sơn Nhất) thuộc Quận Tân Bình đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Hồng Hà",
+      "lat": 10.81349,
+      "lon": 106.66485
+    },
+    "destination": {
+      "name": "Điểm đến sau Hồng Hà",
+      "lat": 10.81227,
+      "lon": 106.67659
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Hồng Hà",
+        "lat": 10.813,
+        "lon": 106.6705,
+        "radius_m": 300.0
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "[Synthetic] Triều cường dâng cao gây ngập đường Quốc Lộ 13 (TP Thủ Đức)",
+    "user_query": "Chỉ đường đi qua khu vực Quốc Lộ 13 và né điểm ngập",
+    "news_context": "Do triều cường dâng cao, tuyến đường Quốc Lộ 13 (Chân cầu Ông Dầu đến ngã tư Bình Triệu) thuộc TP Thủ Đức đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Quốc Lộ 13",
+      "lat": 10.83921,
+      "lon": 106.70522
+    },
+    "destination": {
+      "name": "Điểm đến sau Quốc Lộ 13",
+      "lat": 10.83078,
+      "lon": 106.72008
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Quốc Lộ 13",
+        "lat": 10.835,
+        "lon": 106.711,
+        "radius_m": 450.0
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Hoàng Hữu Nam (None)",
+    "user_query": "Chỉ đường đi qua khu vực Hoàng Hữu Nam và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Hoàng Hữu Nam (Hoàng Hữu Nam) thuộc None đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Hoàng Hữu Nam",
+      "lat": 10.86559,
+      "lon": 106.82099
+    },
+    "destination": {
+      "name": "Điểm đến sau Hoàng Hữu Nam",
+      "lat": 10.86543,
+      "lon": 106.80554
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Hoàng Hữu Nam",
+        "lat": 10.86544,
+        "lon": 106.81362,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Vĩnh Lộc (None)",
+    "user_query": "Chỉ đường đi qua khu vực Vĩnh Lộc và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Vĩnh Lộc (Vĩnh Lộc) thuộc None đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Vĩnh Lộc",
+      "lat": 10.79298,
+      "lon": 106.56494
+    },
+    "destination": {
+      "name": "Điểm đến sau Vĩnh Lộc",
+      "lat": 10.79275,
+      "lon": 106.54954
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Vĩnh Lộc",
+        "lat": 10.79287,
+        "lon": 106.55635,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Nguyễn Gia Trí (Quận Bình Thạnh)",
+    "user_query": "Chỉ đường đi qua khu vực Nguyễn Gia Trí và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Nguyễn Gia Trí (Đoạn D2 cũ giao Ung Văn Khiêm) thuộc Quận Bình Thạnh đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Nguyễn Gia Trí",
+      "lat": 10.80821,
+      "lon": 106.71885
+    },
+    "destination": {
+      "name": "Điểm đến sau Nguyễn Gia Trí",
+      "lat": 10.79673,
+      "lon": 106.70814
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Nguyễn Gia Trí",
+        "lat": 10.803,
+        "lon": 106.714,
+        "radius_m": 250.0
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "[Synthetic] Mưa lớn kết hợp triều cường gây ngập đường Tên Lửa (None)",
+    "user_query": "Chỉ đường đi qua khu vực Tên Lửa và né điểm ngập",
+    "news_context": "Do mưa lớn kết hợp triều cường, tuyến đường Tên Lửa (Tên Lửa) thuộc None đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Tên Lửa",
+      "lat": 10.75523,
+      "lon": 106.61109
+    },
+    "destination": {
+      "name": "Điểm đến sau Tên Lửa",
+      "lat": 10.74018,
+      "lon": 106.61185
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Tên Lửa",
+        "lat": 10.74789,
+        "lon": 106.61159,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Lê Lai (None)",
+    "user_query": "Chỉ đường đi qua khu vực Lê Lai và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Lê Lai (Lê Lai) thuộc None đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Lê Lai",
+      "lat": 10.7719,
+      "lon": 106.70099
+    },
+    "destination": {
+      "name": "Điểm đến sau Lê Lai",
+      "lat": 10.76598,
+      "lon": 106.68184
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Lê Lai",
+        "lat": 10.769,
+        "lon": 106.69131,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Nguyễn Sơn (Quận Tân Phú)",
+    "user_query": "Chỉ đường đi qua khu vực Nguyễn Sơn và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Nguyễn Sơn (Đoạn Chợ Tân Hương) thuộc Quận Tân Phú đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Nguyễn Sơn",
+      "lat": 10.78668,
+      "lon": 106.61984
+    },
+    "destination": {
+      "name": "Điểm đến sau Nguyễn Sơn",
+      "lat": 10.7794,
+      "lon": 106.63196
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Nguyễn Sơn",
+        "lat": 10.783,
+        "lon": 106.626,
+        "radius_m": 300.0
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Lũy Bán Bích (None)",
+    "user_query": "Chỉ đường đi qua khu vực Lũy Bán Bích và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Lũy Bán Bích (Lũy Bán Bích) thuộc None đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Lũy Bán Bích",
+      "lat": 10.79941,
+      "lon": 106.63886
+    },
+    "destination": {
+      "name": "Điểm đến sau Lũy Bán Bích",
+      "lat": 10.77948,
+      "lon": 106.63555
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Lũy Bán Bích",
+        "lat": 10.78934,
+        "lon": 106.63724,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "[Synthetic] Mưa lớn kết hợp triều cường gây ngập đường Nguyễn Lương Bằng (None)",
+    "user_query": "Chỉ đường đi qua khu vực Nguyễn Lương Bằng và né điểm ngập",
+    "news_context": "Do mưa lớn kết hợp triều cường, tuyến đường Nguyễn Lương Bằng (Nguyễn Lương Bằng) thuộc None đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Nguyễn Lương Bằng",
+      "lat": 10.72072,
+      "lon": 106.73253
+    },
+    "destination": {
+      "name": "Điểm đến sau Nguyễn Lương Bằng",
+      "lat": 10.70162,
+      "lon": 106.73088
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Nguyễn Lương Bằng",
+        "lat": 10.71097,
+        "lon": 106.73171,
+        "radius_m": 350.0
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "[Synthetic] Mưa lớn kéo dài gây ngập đường Hồng Lạc (Quận Tân Bình)",
+    "user_query": "Chỉ đường đi qua khu vực Hồng Lạc và né điểm ngập",
+    "news_context": "Do mưa lớn kéo dài, tuyến đường Hồng Lạc (Đoạn giao Đồng Đen) thuộc Quận Tân Bình đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Hồng Lạc",
+      "lat": 10.79414,
+      "lon": 106.63881
+    },
+    "destination": {
+      "name": "Điểm đến sau Hồng Lạc",
+      "lat": 10.78327,
+      "lon": 106.65157
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Hồng Lạc",
+        "lat": 10.7885,
+        "lon": 106.6455,
+        "radius_m": 250.0
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "[Synthetic] Triều cường dâng cao gây ngập đường Tôn Thất Thuyết (Quận 4)",
+    "user_query": "Chỉ đường đi qua khu vực Tôn Thất Thuyết và né điểm ngập",
+    "news_context": "Do triều cường dâng cao, tuyến đường Tôn Thất Thuyết (Ven Kênh Tẻ, đoạn chân cầu Kênh Tẻ) thuộc Quận 4 đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Tôn Thất Thuyết",
+      "lat": 10.76156,
+      "lon": 106.71141
+    },
+    "destination": {
+      "name": "Điểm đến sau Tôn Thất Thuyết",
+      "lat": 10.74939,
+      "lon": 106.6935
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Tôn Thất Thuyết",
+        "lat": 10.7555,
+        "lon": 106.7025,
+        "radius_m": 400.0
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "[Synthetic] Triều cường dâng cao gây ngập đường Hậu Giang (Quận 6)",
+    "user_query": "Chỉ đường đi qua khu vực Hậu Giang và né điểm ngập",
+    "news_context": "Do triều cường dâng cao, tuyến đường Hậu Giang (Chân cầu Hậu Giang) thuộc Quận 6 đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Hậu Giang",
+      "lat": 10.75461,
+      "lon": 106.63858
+    },
+    "destination": {
+      "name": "Điểm đến sau Hậu Giang",
+      "lat": 10.74681,
+      "lon": 106.64836
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Hậu Giang",
+        "lat": 10.751,
+        "lon": 106.643,
+        "radius_m": 300.0
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "[Synthetic] Mưa lớn kết hợp triều cường gây ngập đường Gò Công (None)",
+    "user_query": "Chỉ đường đi qua khu vực Gò Công và né điểm ngập",
+    "news_context": "Do mưa lớn kết hợp triều cường, tuyến đường Gò Công (Gò Công) thuộc None đang ngập sâu, phương tiện di chuyển khó khăn.",
+    "source_type": "synthetic",
+    "source_url": null,
+    "origin": {
+      "name": "Điểm đi gần Gò Công",
+      "lat": 10.75218,
+      "lon": 106.66324
+    },
+    "destination": {
+      "name": "Điểm đến sau Gò Công",
+      "lat": 10.7456,
+      "lon": 106.64685
+    },
+    "ground_truth_hazards": [
+      {
+        "street": "Gò Công",
+        "lat": 10.74892,
+        "lon": 106.65504,
+        "radius_m": 350.0
+      }
+    ]
+  }
+]
