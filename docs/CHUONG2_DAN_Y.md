@@ -93,6 +93,17 @@ baseline, trên bộ held-out, có giao thức đăng ký trước.
 | # | Tài liệu | Xác minh |
 |---|---|---|
 | G1 | Zheng, O., Abdel-Aty, M., Wang, D., Wang, Z., & Ding, S. (2023). ChatGPT is on the horizon: Could a large language model be suitable for intelligent traffic safety research and applications? *arXiv preprint* arXiv:2303.05382 (v3, 05/09/2023). | arXiv API; DBLP ghi là CoRR |
+| G2 | Xu, H., Yuan, J., Zhou, A., Xu, G., Li, W., Ban, X. (J.), & Ye, X. (2025). Generative artificial intelligence–powered multi-agent paradigm for smart urban mobility. In *Urban Human Mobility* (pp. 123–137). CRC Press. https://doi.org/10.1201/9781003503262-14 | Crossref (chương sách). Crossref không ghi tên biên tập viên — lấy từ trang CRC Press để trích APA đủ "In X (Eds.)". |
+
+**G2 đã có trong report MIS** dưới dạng bản arXiv: Xu et al. (2024), arXiv:2409.00494 — đúng tên, đúng 7
+tác giả. Bản đã xuất bản là chương sách CRC Press 2025, tên đổi nhẹ ("GenAI-powered" → "Generative
+Artificial Intelligence–Powered", bỏ phần phụ đề). Report MIS đã nộp **không cần sửa** (bản arXiv có thật
+và là bản đã đọc); chương RQ1 luận văn **nên trích bản chương sách**, và đối chiếu lại câu mô tả "tác tử
+truy xuất…" với bản chương sách vì nội dung có thể khác bản preprint.
+
+Sếp nhớ bài trong đề cương là "bài GenAI gì đó" (02/12/2026) — tức nhiều khả năng đề cương đã gán nhầm
+tên tác giả/tên bài: bài GenAI là của **Xu et al.**, không phải Zheng et al. Kiểm lại dòng tham khảo
+trong đề cương trước khi quyết định có giữ Zheng không.
 
 **Cảnh báo trích dẫn — cần sửa trong luận văn.** Đề cương trích bài này là "Zheng et al. (2024). *Large
 Language Models for Intelligent Transportation Systems: A Survey*. IEEE T-ITS". Kiểm ngày 02/12/2026:
