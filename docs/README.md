@@ -33,8 +33,9 @@ Hạn làm việc: trường chưa thông báo; tạm coi đợt 1 kết thúc *
 - **Held-out dựng xong, chưa chạy:** `data/scenarios_heldout.json`, 20 kịch bản (3 tin thật + 17 tổng
   hợp). Không tên đường nào trùng v2 và không vùng ngập nào chạm vùng v2 (mép gần nhất 134 m). Bản dựng
   đầu có 7/20 vùng chồng lên v2 dưới tên khác nên đã dựng lại trước khi chạy. Hai kịch bản tin thật
-  (#1, #3) có tọa độ `needs_review`. Nhóm tổng hợp chủ yếu kiểm định tuyến, không kiểm Perception —
-  báo cáo tách hai nhóm.
+  (#1, #3) có tọa độ `needs_review`, đã soát bằng OSRM: nằm đúng đường. Nhóm tổng hợp chủ yếu kiểm
+  định tuyến, không kiểm Perception — báo cáo tách hai nhóm. **Giao thức đăng ký trước:**
+  `docs/HELDOUT_PROTOCOL.md` (lệnh chạy, ~260 lượt, kiểm định chính; lực kiểm định chỉ 0,22 với 20 kịch bản).
 - **Cặp đi–đến thật:** `scripts/build_real_pair_scenarios.py` ghép chuyến thật với sự kiện ngập v2 mà
   tuyến thường đi xuyên qua. Chờ điền `data/real_pairs.json` từ `data/real_pairs_template.json`.
 - **Lớp thu thập tin (§2.5):** nhánh `claude/news-collector`, xem `docs/NEWS_COLLECTOR.md` trên nhánh
