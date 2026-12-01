@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "label": "Ví dụ: tuyến đi làm của tôi (xóa dòng này)",
+    "origin": {"name": "Tên điểm đi thật", "lat": 10.0000, "lon": 106.0000},
+    "destination": {"name": "Tên điểm đến thật", "lat": 10.0000, "lon": 106.0000},
+    "who": "tác giả | người quen A",
+    "purpose": "đi làm | đi học | khác",
+    "note": "Điền tay 10-15 cặp. Tọa độ lấy từ Google Maps (chuột phải > sao chép tọa độ)."
+  }
+]
