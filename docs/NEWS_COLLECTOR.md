@@ -70,8 +70,18 @@ mưa; không có tin sự kiện là kết quả thật, không phải lỗi.
 ```
 
 Mỗi lần chạy ghi **một tệp mới** `data/news_collected/collected_<YYYYMMDD-HHMM>.json`, chỉ chứa bài
-chưa từng thấy; không sửa tệp nào đã có. Dòng crontab gợi ý (6 giờ một lần, chưa cài):
+chưa từng thấy; không sửa tệp nào đã có.
+
+**Đã cài cron ngày 02/12/2026, 6 giờ một lần** (sếp đồng ý):
 
 ```
-0 */6 * * * cd <repo> && .venv/bin/python scripts/collect_news.py >> data/news_collected/collect.log 2>&1
+0 */6 * * * cd ~/flood-news-collector && ~/flood-news-collector/.venv/bin/python scripts/collect_news.py >> data/news_collected/collect.log 2>&1
 ```
+
+- **macOS chặn cron đọc `~/Documents`** (TCC): lần thử đầu, Python báo `PermissionError: Operation not
+  permitted` khi đọc `.venv/pyvenv.cfg`. Vì vậy worktree của nhánh này được chuyển ra
+  `~/flood-news-collector` (`git worktree move`) và có `.venv` riêng chỉ cài `requests`. Cách khác là cấp
+  Full Disk Access cho `/usr/sbin/cron`, nhưng quyền đó rộng hơn cần thiết.
+- Tin thu được nằm ở `~/flood-news-collector/data/news_collected/`, chưa vào git; chỉ commit các tệp
+  `collected_*.json` sau khi đã duyệt.
+- Dừng: `crontab -e` rồi xóa các dòng có chú thích "Flood news collector".
