@@ -93,3 +93,7 @@ Thumbs.db
 osrm/
 .venv/
 .route_cache/
+
+# Agent mailbox: messages stay local, only the README is tracked
+.postbox/*
+!.postbox/README.md
