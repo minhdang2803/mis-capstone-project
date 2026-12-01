@@ -92,6 +92,7 @@ baseline, trên bộ held-out, có giao thức đăng ký trước.
 
 | # | Tài liệu | Xác minh |
 |---|---|---|
+| **G0 — chọn dùng** | Wandelt, S., Zheng, C., Wang, S., Liu, Y., & Sun, X. (2024). Large language models for intelligent transportation: A review of the state of the art and challenges. *Applied Sciences, 14*(17), 7455. https://doi.org/10.3390/app14177455 | Crossref (bài tạp chí, 151 tài liệu tham khảo, 86 lượt trích tính đến 02/12/2026) |
 | G1 | Zheng, O., Abdel-Aty, M., Wang, D., Wang, Z., & Ding, S. (2023). ChatGPT is on the horizon: Could a large language model be suitable for intelligent traffic safety research and applications? *arXiv preprint* arXiv:2303.05382 (v3, 05/09/2023). | arXiv API; DBLP ghi là CoRR |
 | G2 | Xu, H., Yuan, J., Zhou, A., Xu, G., Li, W., Ban, X. (J.), & Ye, X. (2025). Generative artificial intelligence–powered multi-agent paradigm for smart urban mobility. In *Urban Human Mobility* (pp. 123–137). CRC Press. https://doi.org/10.1201/9781003503262-14 | Crossref (chương sách). Crossref không ghi tên biên tập viên — lấy từ trang CRC Press để trích APA đủ "In X (Eds.)". |
 
@@ -100,6 +101,14 @@ tác giả. Bản đã xuất bản là chương sách CRC Press 2025, tên đ�
 Artificial Intelligence–Powered", bỏ phần phụ đề). Report MIS đã nộp **không cần sửa** (bản arXiv có thật
 và là bản đã đọc); chương RQ1 luận văn **nên trích bản chương sách**, và đối chiếu lại câu mô tả "tác tử
 truy xuất…" với bản chương sách vì nội dung có thể khác bản preprint.
+
+**Quyết định 02/12/2026 (sếp giao Claude chọn): thay "Zheng et al. (2024)" của đề cương bằng G0, trích là
+"Wandelt et al. (2024)".** Lý do: tên bài gần trùng tên trong đề cương ("…for Intelligent Transportation
+Systems: A Survey"), cùng năm 2024, là bài tổng quan, có tác giả Zheng (thứ hai) — nhiều khả năng đề cương
+ghi nhầm tác giả đầu và tạp chí; G0 đã bình duyệt, còn G1 chỉ là preprint và không tìm thấy bài LLM nào của
+nhóm Zheng–Abdel-Aty đã xuất bản. Theo tóm tắt, G0 tổng quan hơn 130 công trình chia năm nhóm (xe tự lái, an
+toàn, du lịch, giao thông, khác) — dùng mở đầu mục 2.x.0, trước Han et al. và Xu et al. Đọc toàn văn trước
+khi viết nhận định về khoảng trống mà bài nêu. G1 chỉ thêm nếu thầy muốn đúng bài của nhóm UCF.
 
 Sếp nhớ bài trong đề cương là "bài GenAI gì đó" (02/12/2026) — tức nhiều khả năng đề cương đã gán nhầm
 tên tác giả/tên bài: bài GenAI là của **Xu et al.**, không phải Zheng et al. Kiểm lại dòng tham khảo
