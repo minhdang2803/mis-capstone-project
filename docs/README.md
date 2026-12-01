@@ -41,8 +41,9 @@ Hạn làm việc: trường chưa thông báo; tạm coi đợt 1 kết thúc *
 - **Lớp thu thập tin (§2.5):** nhánh `claude/news-collector`, xem `docs/NEWS_COLLECTOR.md` trên nhánh
   đó. Trên 41 bài đã kiểm tay: nhận 41/41 bài, recall tên đường 0,889, precision ≥ 0,728 (số trên
   tập phát triển).
-- **Chương 2:** `docs/CHUONG2_DAN_Y.md` — 12 tài liệu đã xác minh nơi xuất bản (5 định tuyến tránh ngập,
-  2 TP.HCM, 2 tác tử LLM, 3 giới hạn tự kiểm định). Còn thiếu geoparsing, DSS và "Zheng et al. (2024)".
+- **Chương 2:** `docs/CHUONG2_DAN_Y.md` — 19 tài liệu đã xác minh nơi xuất bản (5 định tuyến tránh ngập,
+  2 TP.HCM, 2 tác tử LLM, 3 giới hạn tự kiểm định, 3 geoparsing, 4 DSS/khoa học thiết kế) cộng bản arXiv
+  của Zheng et al. **Trích dẫn "Zheng et al. (2024), IEEE T-ITS" trong đề cương chưa xác minh được** — xem file.
 
 ## Sáu khoảng trống và trạng thái
 
@@ -53,7 +54,7 @@ trên bản đã đóng băng.
 |---|---|---|---|---|
 | 1 | B2 có thể là baseline yếu | B2+: B2 có thêm công cụ `check_route_safety` (phép kiểm tra hình học của Reflector) | **Xong 10/11** | §2.1 |
 | 2 | Chưa có bộ kiểm tra giữ riêng | 15–20 kịch bản từ 61 điểm ngập và 13 bài báo chưa dùng; chạy **một lần** | **Dựng xong 01/12**, chưa chạy | §2.2 |
-| 3 | Tổng quan tài liệu mỏng | Mở rộng Chương 2 | Đang làm — 12 tài liệu đã xác minh | §2.3 |
+| 3 | Tổng quan tài liệu mỏng | Mở rộng Chương 2 | Đang làm — 19 tài liệu đã xác minh | §2.3 |
 | 4 | Một LLM, chưa đo `temperature > 0` | 3 lượt `temperature > 0` và một mô hình thứ hai | Chưa — 30/11–6/12 | §2.4 |
 | 5 | Chưa tự động thu thập tin | Lớp lấy tin RSS cho 10 đầu báo | **Xong 01/12** (nhánh `claude/news-collector`) | §2.5 |
 | 6 | Cặp điểm đi–đến do dựng | 10–15 cặp đi–đến thật | Script xong; chờ điền cặp | §2.6 |

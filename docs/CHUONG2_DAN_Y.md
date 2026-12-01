@@ -12,8 +12,9 @@ mới được đọc ở mức tóm tắt/metadata**; đọc toàn văn trướ
 | 2.x.2 Ngập và giao thông ở TP.HCM | Bối cảnh địa phương, vì sao bài toán đáng làm | Danh mục điểm ngập, triều cường; tin tức là nguồn dữ liệu ngập kịp thời nhất cho người đi đường. |
 | 2.x.3 Tác tử LLM dùng công cụ, đa tác tử | B2 (một tác tử + công cụ) dựa trên khung nào? Tách vai khác gì? | B2 theo kiểu ReAct; B2+ thêm công cụ kiểm tra. |
 | 2.x.4 Giới hạn tự kiểm định của LLM; bộ kiểm định ngoài | Vì sao Reflector kiểm bằng hình học thay vì bằng LLM | **Lập luận trung tâm:** B2 9,5% → B2+ 61,9% khi có công cụ kiểm tra hình học; Proposed 83,3% khi việc kiểm tra và sửa nằm ngoài LLM. Khớp với kết quả LLM-Modulo và Stechly et al. |
-| 2.x.5 Trích xuất địa danh từ văn bản (geoparsing) | Perception làm gì, lỗi thường gặp | Hai ca #7, #39: địa điểm phi tên đường. **Chưa tìm tài liệu** — việc còn lại. |
-| 2.x.6 Hệ hỗ trợ ra quyết định (DSS) | Khung MIS | **Chưa tìm tài liệu** — việc còn lại. |
+| 2.x.5 Trích xuất địa danh từ văn bản (geoparsing) | Perception làm gì, lỗi thường gặp | Hai ca #7, #39: địa điểm phi tên đường (nhóm E). |
+| 2.x.6 Hệ hỗ trợ ra quyết định (DSS) và khoa học thiết kế | Khung MIS; vì sao luận văn là một artefact được đánh giá | Hệ né ngập là một DSS không gian; RQ1 đánh giá artefact theo khoa học thiết kế (nhóm F). |
+| 2.x.0 LLM trong giao thông (mở đầu) | LLM đã được dùng thế nào trong ITS | Zheng et al. (nhóm G) — **xem cảnh báo trích dẫn**. |
 
 ## Tài liệu đã xác minh
 
@@ -62,10 +63,52 @@ khi có **bộ kiểm định ngoài đúng đắn (sound)**. LLM-Modulo đề x
 định ngoài kiểm". Đây là chỗ dựa lý thuyết cho việc định khung lại đóng góp thành "tách kiểm tra và sửa
 lộ trình ra khỏi LLM", và giải thích vì sao B2+ (có công cụ kiểm tra hình học) vượt xa B2.
 
-## Chưa xác minh hoặc đã loại
+### Nhóm E — Trích xuất địa danh từ văn bản (geoparsing)
 
-- **"Zheng et al. (2024)" trong đề cương:** chưa biết là bài nào. D1 có đồng tác giả Zheng nhưng
-  không phải tác giả đầu, nên **không phải** bài đó. Cần bạn cho tên bài.
+| # | Tài liệu | Xác minh |
+|---|---|---|
+| E1 | Hu, Y., Mai, G., Cundy, C., Choi, K., Lao, N., Liu, W., Lakhanpal, G., Zhou, R. Z., & Joseph, K. (2023). Geo-knowledge-guided GPT models improve the extraction of location descriptions from disaster-related social media messages. *International Journal of Geographical Information Science, 37*(11), 2289–2318. https://doi.org/10.1080/13658816.2023.2266495 | Crossref |
+| E2 | Hu, X., Zhou, Z., Li, H., Hu, Y., Gu, F., Kersten, J., Fan, H., & Klan, F. (2023). Location reference recognition from texts: A survey and comparison. *ACM Computing Surveys, 56*(5), 1–37. https://doi.org/10.1145/3625819 | Crossref |
+| E3 | Gritta, M., Pilehvar, M. T., Limsopatham, N., & Collier, N. (2018). What's missing in geographical parsing? *Language Resources and Evaluation, 52*(2), 603–623. https://doi.org/10.1007/s10579-017-9385-8 | Crossref (bản in 06/2018; trực tuyến 03/2017) |
+
+Dùng để nói: E1 là tiền lệ gần nhất — LLM trích mô tả vị trí từ tin nhắn thảm họa, và **kiến thức địa
+lý đưa vào prompt** giúp tăng độ chính xác; Perception của luận văn làm tương tự với danh mục điểm ngập.
+E2, E3 cho thấy địa danh phi tên đường (chợ, trường, khu dân cư) là loại khó — đúng loại lỗi ở #7, #39.
+
+### Nhóm F — DSS và khoa học thiết kế (khung MIS)
+
+| # | Tài liệu | Xác minh |
+|---|---|---|
+| F1 | Sprague, R. H. (1980). A framework for the development of decision support systems. *MIS Quarterly, 4*(4), 1–26. https://doi.org/10.2307/248957 | Crossref |
+| F2 | Shim, J. P., Warkentin, M., Courtney, J. F., Power, D. J., Sharda, R., & Carlsson, C. (2002). Past, present, and future of decision support technology. *Decision Support Systems, 33*(2), 111–126. https://doi.org/10.1016/S0167-9236(01)00139-7 | Crossref |
+| F3 | Keenan, P. B., & Jankowski, P. (2019). Spatial decision support systems: Three decades on. *Decision Support Systems, 116*, 64–76. https://doi.org/10.1016/j.dss.2018.10.010 | Crossref |
+| F4 | Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. *MIS Quarterly, 28*(1), 75–106. https://doi.org/10.2307/25148625 | Crossref (Crossref ghi trang 75–106; nhiều nơi trích 75–105 — đối chiếu bản PDF) |
+
+Dùng để nói: hệ né ngập là một **DSS không gian** (F1–F3): dữ liệu (tin tức) → mô hình (định tuyến) →
+giao diện đề xuất lộ trình. RQ1 là bước **đánh giá artefact** trong khoa học thiết kế (F4): so với
+baseline, trên bộ held-out, có giao thức đăng ký trước.
+
+### Nhóm G — LLM trong giao thông thông minh
+
+| # | Tài liệu | Xác minh |
+|---|---|---|
+| G1 | Zheng, O., Abdel-Aty, M., Wang, D., Wang, Z., & Ding, S. (2023). ChatGPT is on the horizon: Could a large language model be suitable for intelligent traffic safety research and applications? *arXiv preprint* arXiv:2303.05382 (v3, 05/09/2023). | arXiv API; DBLP ghi là CoRR |
+
+**Cảnh báo trích dẫn — cần sửa trong luận văn.** Đề cương trích bài này là "Zheng et al. (2024). *Large
+Language Models for Intelligent Transportation Systems: A Survey*. IEEE T-ITS". Kiểm ngày 02/12/2026:
+
+- arXiv 2303.05382 có đúng 5 tác giả này, nhưng tên bài là "ChatGPT is on the horizon…", và bản mới nhất
+  ghi "Submitted to Nature – Machine Intelligence". Không có `journal_ref` hay DOI tạp chí.
+- Crossref không có bài nào của nhóm này trong IEEE T-ITS (ISSN 1524-9050) với tên trên hay tên "survey".
+- arXiv 2409.00494 mà nguồn dẫn kèm là bài **khác** (Xu, Yuan, Zhou… "GenAI-powered multi-agent paradigm
+  for smart urban mobility"), không phải bản của Zheng.
+- Trang IEEE Xplore 10502127 không mở được bằng truy cập tự động. **Cần mở bằng trình duyệt** để xem đó
+  là bài gì.
+
+Cho đến khi trang IEEE cho thấy khác, trích G1 như bản arXiv 2023. Không kết luận "chưa từng xuất bản"
+(bài học MAS4POI): chỉ nói "chưa tìm thấy bản đã xuất bản".
+
+## Chưa xác minh hoặc đã loại
 - **AutoGen (Wu et al.):** Semantic Scholar giới hạn lượt truy vấn, DBLP chặn truy cập tự động — chưa
   xác minh nơi xuất bản. Chỉ thêm nếu cần cho mục đa tác tử.
 - **Dong, Robson, Barr & Dawson (EGU 2020):** chỉ là tóm tắt hội nghị (DOI 10.5194/egusphere-egu2020-5194)
