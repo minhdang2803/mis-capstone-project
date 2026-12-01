@@ -16,6 +16,33 @@ Chi tiết từng việc ở [`RQ1_LUANVAN_PLAN.md`](RQ1_LUANVAN_PLAN.md); báo 
 | Số liệu | `data/results_rq1_v2_reflector2.csv` (168 dòng) | Chạy lại toàn bộ trên bản đóng băng, cộng held-out |
 | Nơi viết | [Doc Claude Docs](https://claude.ai/artifact/JgNiYTXcuEiq1Z46xk8kzz) | Bản sao mới của doc MIS — không sửa lên bản đã nộp |
 
+## Cập nhật 01/12/2026
+
+Hạn làm việc: trường chưa thông báo; tạm coi đợt 1 kết thúc **10/12/2026**.
+
+- **Đã đóng băng** ở commit `aa3f393`, tag `rq1-frozen` — chính bản đã nộp thầy. Perception chưa sửa
+  cho #7, #39; hai ca này (cùng #34) được báo cáo như hạn chế đã biết.
+- **Kết quả hiện có là kết quả của bản đóng băng, không cần chạy lại 42 kịch bản** (tiết kiệm ~350
+  lượt Gemini). Bằng chứng: (1) từ commit chạy v2 (`3db9f66`) đến `rq1-frozen`, `app/` chỉ đổi
+  `single_agent.py` bằng cờ `verify` mặc định tắt (B2 giữ nguyên); (2) chạy lại B1 tất định khớp
+  42/42 dòng ở cả `reflector2`, `run2`, `b2plus` (quãng đường, phán quyết, biên) —
+  `scripts/verify_frozen_results.py`; (3) trần 38/42 tái tạo đúng. Phần còn có thể khác là Gemini
+  (nhiệt độ 0, cùng tên mô hình); kiểm thử nhanh 5 kịch bản (~5 lượt) nếu muốn chắc.
+- **Trần định tuyến:** `scripts/routing_ceiling.py` → `data/routing_ceiling_v2.json`: v1 21/42,
+  v2 38/42, chưa giải #1, #8, #16, #42 — khớp nhật ký 30/10. Bỏ được chú thích "script chưa có".
+- **Held-out dựng xong, chưa chạy:** `data/scenarios_heldout.json`, 20 kịch bản (3 tin thật + 17 tổng
+  hợp). Không tên đường nào trùng v2 và không vùng ngập nào chạm vùng v2 (mép gần nhất 134 m). Bản dựng
+  đầu có 7/20 vùng chồng lên v2 dưới tên khác nên đã dựng lại trước khi chạy. Hai kịch bản tin thật
+  (#1, #3) có tọa độ `needs_review`. Nhóm tổng hợp chủ yếu kiểm định tuyến, không kiểm Perception —
+  báo cáo tách hai nhóm.
+- **Cặp đi–đến thật:** `scripts/build_real_pair_scenarios.py` ghép chuyến thật với sự kiện ngập v2 mà
+  tuyến thường đi xuyên qua. Chờ điền `data/real_pairs.json` từ `data/real_pairs_template.json`.
+- **Lớp thu thập tin (§2.5):** nhánh `claude/news-collector`, xem `docs/NEWS_COLLECTOR.md` trên nhánh
+  đó. Trên 41 bài đã kiểm tay: nhận 41/41 bài, recall tên đường 0,889, precision ≥ 0,728 (số trên
+  tập phát triển).
+- **Chương 2:** `docs/CHUONG2_DAN_Y.md` — 12 tài liệu đã xác minh nơi xuất bản (5 định tuyến tránh ngập,
+  2 TP.HCM, 2 tác tử LLM, 3 giới hạn tự kiểm định). Còn thiếu geoparsing, DSS và "Zheng et al. (2024)".
+
 ## Sáu khoảng trống và trạng thái
 
 Sắp theo ưu tiên của kế hoạch, không theo thứ tự trong nhận xét gốc. Held-out chạy sau cùng,
@@ -24,11 +51,11 @@ trên bản đã đóng băng.
 | Ưu tiên | Khoảng trống | Việc làm | Trạng thái | Kế hoạch |
 |---|---|---|---|---|
 | 1 | B2 có thể là baseline yếu | B2+: B2 có thêm công cụ `check_route_safety` (phép kiểm tra hình học của Reflector) | **Xong 10/11** | §2.1 |
-| 2 | Chưa có bộ kiểm tra giữ riêng | 15–20 kịch bản từ 61 điểm ngập và 13 bài báo chưa dùng; chạy **một lần** | Chưa — 30/11–6/12 | §2.2 |
-| 3 | Tổng quan tài liệu mỏng | Mở rộng Chương 2 | Chưa — làm được ngay, không tốn quota | §2.3 |
+| 2 | Chưa có bộ kiểm tra giữ riêng | 15–20 kịch bản từ 61 điểm ngập và 13 bài báo chưa dùng; chạy **một lần** | **Dựng xong 01/12**, chưa chạy | §2.2 |
+| 3 | Tổng quan tài liệu mỏng | Mở rộng Chương 2 | Đang làm — 12 tài liệu đã xác minh | §2.3 |
 | 4 | Một LLM, chưa đo `temperature > 0` | 3 lượt `temperature > 0` và một mô hình thứ hai | Chưa — 30/11–6/12 | §2.4 |
-| 5 | Chưa tự động thu thập tin | Lớp lấy tin cho 8 đầu báo, hoặc sửa câu chữ RQ1 — chờ thầy chốt | Chưa | §2.5 |
-| 6 | Cặp điểm đi–đến do dựng | 10–15 cặp đi–đến thật | Chưa | §2.6 |
+| 5 | Chưa tự động thu thập tin | Lớp lấy tin RSS cho 10 đầu báo | **Xong 01/12** (nhánh `claude/news-collector`) | §2.5 |
+| 6 | Cặp điểm đi–đến do dựng | 10–15 cặp đi–đến thật | Script xong; chờ điền cặp | §2.6 |
 
 ## Kết quả B2+ (42 kịch bản, chạy 10/11/2026)
 
@@ -73,7 +100,7 @@ docker compose up -d osrm
       đọc hết tin chứ không hẳn từ việc tách vai.
 - [ ] Đóng góp (Tóm tắt, Mục 1.6, Kết luận): giữ ý "kiểm định bằng hình học thay vì bằng LLM",
       chuyển trọng tâm sang "tách việc kiểm tra và sửa lộ trình ra khỏi LLM".
-- [ ] Trần 38/42 ở Mục 5.4: viết lại `routing_ceiling.py`, commit, chạy lại, rồi bỏ chú thích
+- [x] Trần 38/42 ở Mục 5.4: viết lại `routing_ceiling.py`, commit, chạy lại, rồi bỏ chú thích
       "script chưa có trong mã nguồn".
 - [ ] Mục 6.3–6.4: giới hạn nào đã lấp (held-out, `temperature > 0`, mô hình thứ hai, cặp điểm
       thật, thu thập tin) thì chuyển thành kết quả; giới hạn còn lại giữ nguyên.
