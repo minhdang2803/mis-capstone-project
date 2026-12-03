@@ -16,6 +16,23 @@ Chi tiết từng việc ở [`RQ1_LUANVAN_PLAN.md`](RQ1_LUANVAN_PLAN.md); báo 
 | Số liệu | `data/results_rq1_v2_reflector2.csv` (168 dòng) | Chạy lại toàn bộ trên bản đóng băng, cộng held-out |
 | Nơi viết | [Doc Claude Docs](https://claude.ai/artifact/JgNiYTXcuEiq1Z46xk8kzz) | Bản sao mới của doc MIS — không sửa lên bản đã nộp |
 
+## Cập nhật 03/12/2026 — RQ1 xong
+
+Hạn nộp: **14/12/2026**. Nhánh này nay là nhánh chuẩn của RQ1: đã gộp `claude/no-quota-prep` và
+`claude/news-collector`. `app/agents/` và `app/services/` vẫn trùng `rq1-frozen`.
+
+- **Held-out đã chạy một lần** ngày 02/12 trên `rq1-frozen`, đúng giao thức `docs/HELDOUT_PROTOCOL.md`:
+  `data/results_rq1_heldout.csv` (100 dòng, 0 lỗi). Proposed 17/20 (85%, KTC 95% 62,1–96,8%), B2+ 11/20,
+  B1+ 5/20, B2 1/20, B1 0/20. Kiểm định chính Proposed–B2+: McNemar 6/0, p = 0,031. Gộp 62 kịch bản:
+  18/3, p = 0,0015. Phân tích: `scripts/analyze_heldout.py --results data/results_rq1_heldout.csv`.
+- **Trần định tuyến held-out (phân tích sau, không đổi hệ thống):** `data/routing_ceiling_heldout_posthoc.json`,
+  ring 18/20, chưa giải #12, #15.
+- **Chương RQ1 trong [doc luận văn](https://claude.ai/artifact/9WHRRBw7rz1fbL2ZnisLas) đã viết xong:**
+  Mục 5.8 held-out, Tóm tắt/Abstract/Chương 5–7 cập nhật, hình 3.4, 3.5, 4.1, 4.2, 4.5 vẽ lại, nguồn
+  Chương 2 đã đối chiếu. Còn chờ người dùng: duyệt Lời cam đoan; đọc Sprague, Shim, Li, de Faria qua thư viện.
+- **Không làm ở RQ1** (ghi là hạn chế trong luận văn): `temperature > 0`, mô hình thứ hai, cặp đi–đến thật.
+- Từ 04/12: RQ2.
+
 ## Cập nhật 01/12/2026
 
 Hạn làm việc: trường chưa thông báo; tạm coi đợt 1 kết thúc **10/12/2026**.
@@ -53,10 +70,10 @@ trên bản đã đóng băng.
 | Ưu tiên | Khoảng trống | Việc làm | Trạng thái | Kế hoạch |
 |---|---|---|---|---|
 | 1 | B2 có thể là baseline yếu | B2+: B2 có thêm công cụ `check_route_safety` (phép kiểm tra hình học của Reflector) | **Xong 10/11** | §2.1 |
-| 2 | Chưa có bộ kiểm tra giữ riêng | 15–20 kịch bản từ 61 điểm ngập và 13 bài báo chưa dùng; chạy **một lần** | **Dựng xong 01/12**, chưa chạy | §2.2 |
+| 2 | Chưa có bộ kiểm tra giữ riêng | 15–20 kịch bản từ 61 điểm ngập và 13 bài báo chưa dùng; chạy **một lần** | **Chạy 02/12**: 17/20 vs B2+ 11/20, p = 0,031 | §2.2 |
 | 3 | Tổng quan tài liệu mỏng | Mở rộng Chương 2 | Đang làm — 19 tài liệu đã xác minh | §2.3 |
-| 4 | Một LLM, chưa đo `temperature > 0` | 3 lượt `temperature > 0` và một mô hình thứ hai | Chưa — 30/11–6/12 | §2.4 |
-| 5 | Chưa tự động thu thập tin | Lớp lấy tin RSS cho 10 đầu báo | **Xong 01/12** (nhánh `claude/news-collector`) | §2.5 |
+| 4 | Một LLM, chưa đo `temperature > 0` | 3 lượt `temperature > 0` và một mô hình thứ hai | Không làm ở RQ1 — ghi là hạn chế | §2.4 |
+| 5 | Chưa tự động thu thập tin | Lớp lấy tin RSS cho 10 đầu báo | **Xong 01/12**, đã gộp vào nhánh này 03/12 | §2.5 |
 | 6 | Cặp điểm đi–đến do dựng | 10–15 cặp đi–đến thật | Script xong; chờ điền cặp | §2.6 |
 
 ## Kết quả B2+ (42 kịch bản, chạy 10/11/2026)

@@ -25,7 +25,7 @@ hình học, không dùng LLM). Đây là RQ1 của luận văn thạc sĩ MIS.
 ## Lệnh hay dùng
 
 - Python của dự án: `.venv/bin/python`.
-- Test: `.venv/bin/python -m pytest -q` (hiện 61 passed, 2 skipped; 2 test cần khóa Gemini tự skip).
+- Test: `.venv/bin/python -m pytest -q` (hiện 86 passed, 2 skipped; 2 test cần khóa Gemini tự skip).
 - OSRM: `docker compose up -d osrm` → `http://localhost:5001`.
 - Benchmark: `tests/run_rq1_experiment.py` — cách gọi ở `docs/README.md`.
 - Antigravity CLI: `agy` (cài ở `~/.local/bin/agy`).
