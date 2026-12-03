@@ -17,7 +17,8 @@ Claude Code đọc nó qua `CLAUDE.md`. Sửa quy ước thì sửa ở đây, k
 Backend đa tác tử né ngập tại TP.HCM: Perception (Gemini) → Reasoning (OSRM) → Reflector (kiểm tra
 hình học, không dùng LLM). Đây là RQ1 của luận văn thạc sĩ MIS.
 
-- Nhánh luận văn: `rq1_final_project`. Trạng thái và việc còn lại: `docs/README.md`.
+- Nhánh RQ1 luận văn: `rq1_luanvan_final`. Trạng thái và việc còn lại: `docs/README.md`.
+- Nhánh `rq1_final_project` giữ nguyên bản đồ án MIS đã nộp (`aa3f393`, tag `rq1-frozen`); không commit thêm vào đó.
 - Kế hoạch chi tiết: `docs/RQ1_LUANVAN_PLAN.md`. Hệ thống và cách chạy: `README.md`.
 - Report đồ án MIS nằm trên Claude Docs, chỉ Claude truy cập được, và đã chốt. Không agent nào
   sửa nội dung của nó.
@@ -50,7 +51,7 @@ Không bao giờ commit `.env` hay khóa API.
 
 ## Git
 
-- Mỗi việc code có một nhánh riêng tách từ `rq1_final_project`: `claude/<việc>` hoặc `agy/<việc>`.
+- Mỗi việc code có một nhánh riêng tách từ `rq1_luanvan_final`: `claude/<việc>` hoặc `agy/<việc>`.
 - Hai agent không sửa cùng một nhánh hay cùng một thư mục làm việc một lúc. Khi làm song song,
   Claude dùng `git worktree` ở thư mục riêng; thư mục repo chính để cho Antigravity.
 - Commit nhỏ; message nói việc gì và vì sao.

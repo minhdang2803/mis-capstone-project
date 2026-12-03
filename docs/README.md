@@ -1,4 +1,4 @@
-# RQ1 ở mức luận văn — nhánh `rq1_final_project`
+# RQ1 ở mức luận văn — nhánh `rq1_luanvan_final`
 
 Nhánh này nâng RQ1 từ đồ án MIS lên mức luận văn. Report đồ án MIS đã chốt ngày 11/11/2026 và
 không sửa thêm. Mọi thay đổi ở đây chỉ đi vào chương RQ1 của luận văn, viết trong 7–15/12/2026.
@@ -18,8 +18,8 @@ Chi tiết từng việc ở [`RQ1_LUANVAN_PLAN.md`](RQ1_LUANVAN_PLAN.md); báo 
 
 ## Cập nhật 03/12/2026 — RQ1 xong
 
-Hạn nộp: **14/12/2026**. Nhánh này nay là nhánh chuẩn của RQ1: đã gộp `claude/no-quota-prep` và
-`claude/news-collector`. `app/agents/` và `app/services/` vẫn trùng `rq1-frozen`.
+Hạn nộp: **14/12/2026**. `rq1_luanvan_final` là nhánh chuẩn của RQ1 luận văn: tách từ `rq1_final_project`, đã gộp
+`claude/no-quota-prep` và `claude/news-collector`. `rq1_final_project` giữ nguyên bản đồ án MIS đã nộp (`aa3f393`). `app/agents/` và `app/services/` vẫn trùng `rq1-frozen`.
 
 - **Held-out đã chạy một lần** ngày 02/12 trên `rq1-frozen`, đúng giao thức `docs/HELDOUT_PROTOCOL.md`:
   `data/results_rq1_heldout.csv` (100 dòng, 0 lỗi). Proposed 17/20 (85%, KTC 95% 62,1–96,8%), B2+ 11/20,

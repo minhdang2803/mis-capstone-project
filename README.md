@@ -2,7 +2,7 @@
 
 Backend for **Research Question 1 (RQ1)** of a Master's thesis in MIS. It reads unstructured Vietnamese flood news, turns it into spatial hazard zones, routes around them with a real routing engine, and verifies the result.
 
-> **Branch `rq1_final_project`:** thesis-level RQ1 work (B2+ baseline, plan for the six gaps) is summarised in [`docs/README.md`](docs/README.md) (Vietnamese).
+> **Branch `rq1_luanvan_final`:** thesis-level RQ1 work (the MIS course report stays on `rq1_final_project`) (B2+ baseline, plan for the six gaps) is summarised in [`docs/README.md`](docs/README.md) (Vietnamese).
 
 ## Architecture (LangGraph `StateGraph`)
 
