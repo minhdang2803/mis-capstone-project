@@ -1,0 +1,95 @@
+{
+  "scenarios": 20,
+  "feasible_scenarios": 20,
+  "runs": 1,
+  "max_reflections": 2,
+  "gemini_model": "gemini-3.1-flash-lite",
+  "osrm_server": "http://localhost:5001",
+  "strict_perception": true,
+  "systems": {
+    "B1PLUS_ABLATION": {
+      "n_rows": 20,
+      "errors": 0,
+      "avoidance_rate_pct_all": 25.0,
+      "avoidance_rate_pct_feasible": 25.0,
+      "avoidance_rate_pct_sd_across_runs": 0.0,
+      "mean_overhead_km": 0.2491,
+      "mean_latency_ms": 16580.79,
+      "p95_latency_ms": 92605.0,
+      "pct_under_latency_target": 40.0,
+      "mean_reflections": null,
+      "extraction_precision": 1.0,
+      "extraction_recall": 0.975,
+      "grounding_accuracy": 0.975,
+      "perception_sources": [
+        "gemini"
+      ]
+    },
+    "B1_OSRM": {
+      "n_rows": 20,
+      "errors": 0,
+      "avoidance_rate_pct_all": 0.0,
+      "avoidance_rate_pct_feasible": 0.0,
+      "avoidance_rate_pct_sd_across_runs": 0.0,
+      "mean_overhead_km": 0.0,
+      "mean_latency_ms": 11.2,
+      "p95_latency_ms": 17.2,
+      "pct_under_latency_target": 100.0,
+      "mean_reflections": null,
+      "extraction_precision": null,
+      "extraction_recall": null,
+      "grounding_accuracy": null,
+      "perception_sources": []
+    },
+    "B2PLUS_VERIFIER": {
+      "n_rows": 20,
+      "errors": 0,
+      "avoidance_rate_pct_all": 55.00000000000001,
+      "avoidance_rate_pct_feasible": 55.00000000000001,
+      "avoidance_rate_pct_sd_across_runs": 0.0,
+      "mean_overhead_km": 2.44385,
+      "mean_latency_ms": 129086.175,
+      "p95_latency_ms": 300906.5,
+      "pct_under_latency_target": 0.0,
+      "mean_reflections": null,
+      "extraction_precision": 1.0,
+      "extraction_recall": 0.975,
+      "grounding_accuracy": 0.975,
+      "perception_sources": []
+    },
+    "B2_SINGLE_AGENT": {
+      "n_rows": 20,
+      "errors": 0,
+      "avoidance_rate_pct_all": 5.0,
+      "avoidance_rate_pct_feasible": 5.0,
+      "avoidance_rate_pct_sd_across_runs": 0.0,
+      "mean_overhead_km": 2.4419,
+      "mean_latency_ms": 61186.775,
+      "p95_latency_ms": 245060.2,
+      "pct_under_latency_target": 5.0,
+      "mean_reflections": null,
+      "extraction_precision": 1.0,
+      "extraction_recall": 0.975,
+      "grounding_accuracy": 0.975,
+      "perception_sources": []
+    },
+    "PROPOSED": {
+      "n_rows": 20,
+      "errors": 0,
+      "avoidance_rate_pct_all": 85.0,
+      "avoidance_rate_pct_feasible": 85.0,
+      "avoidance_rate_pct_sd_across_runs": 0.0,
+      "mean_overhead_km": 1.95685,
+      "mean_latency_ms": 8808.675000000001,
+      "p95_latency_ms": 25252.4,
+      "pct_under_latency_target": 45.0,
+      "mean_reflections": 0.85,
+      "extraction_precision": 1.0,
+      "extraction_recall": 0.975,
+      "grounding_accuracy": 0.975,
+      "perception_sources": [
+        "gemini"
+      ]
+    }
+  }
+}
