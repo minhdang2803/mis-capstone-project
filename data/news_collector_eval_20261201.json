@@ -1,0 +1,1013 @@
+{
+  "summary": {
+    "articles": 41,
+    "reachable": 41,
+    "accepted": 41,
+    "article_recall": 1.0,
+    "street_recall": 0.889,
+    "street_precision": 0.728,
+    "rejected_ids": [],
+    "unreachable_ids": []
+  },
+  "per_article": [
+    {
+      "id": "N01",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/mua-lon-gay-ngap-sau-o-tphcm-giao-thong-un-tac-post857545.html",
+      "hand_streets": [
+        "Quốc Hương",
+        "Đinh Bộ Lĩnh",
+        "Đặng Thùy Trâm"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Quốc Hương",
+        "Đinh Bộ Lĩnh",
+        "Đặng Thùy Trâm",
+        "Quốc lộ 20",
+        "Phan Anh"
+      ],
+      "streets_found": 3,
+      "streets_extracted": 5,
+      "review_hints": []
+    },
+    {
+      "id": "N02",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/tphcm-mua-lon-gay-ngap-nhieu-noi-post798119.html",
+      "hand_streets": [
+        "Võ Nguyên Giáp",
+        "Mai Chí Thọ",
+        "Đỗ Xuân Hợp",
+        "Liên Phường"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Võ Nguyên Giáp",
+        "Mai Chí Thọ"
+      ],
+      "streets_found": 2,
+      "streets_extracted": 2,
+      "review_hints": []
+    },
+    {
+      "id": "N03",
+      "outlet": "VnExpress",
+      "url": "https://vnexpress.net/duong-ngap-ca-met-o-thu-duc-4641696.html",
+      "hand_streets": [
+        "Lã Xuân Oai",
+        "Tô Ngọc Vân",
+        "Dương Văn Cam"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Lã Xuân Oai",
+        "Dương Văn Cam",
+        "Tô Ngọc Vân",
+        "Tăng Nhơn Phú"
+      ],
+      "streets_found": 3,
+      "streets_extracted": 4,
+      "review_hints": []
+    },
+    {
+      "id": "N04",
+      "outlet": "Tiền Phong",
+      "url": "https://tienphong.vn/nhieu-tuyen-duong-o-tphcm-ngap-sau-do-trieu-cuong-post1880444.html",
+      "hand_streets": [
+        "Hoàng Quốc Việt",
+        "Nguyễn Lương Bằng",
+        "Phạm Hữu Lầu",
+        "Đường số 14",
+        "Nguyễn Bình"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Nguyễn Lương Bằng",
+        "Hoàng Quốc Việt",
+        "Đường số 14",
+        "Nguyễn Bình"
+      ],
+      "streets_found": 4,
+      "streets_extracted": 4,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N05",
+      "outlet": "Tiền Phong",
+      "url": "https://tienphong.vn/nguoi-va-xe-nga-nhao-tren-duong-pho-ngap-sau-o-tphcm-post1885529.tpo",
+      "hand_streets": [
+        "Phạm Đức Sơn",
+        "Hồ Học Lãm",
+        "Sinco",
+        "Võ Văn Kiệt"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Phạm Đức Sơn",
+        "Hồ Học Lãm",
+        "Võ Văn Kiệt",
+        "An Dương Vương",
+        "Sinco"
+      ],
+      "streets_found": 4,
+      "streets_extracted": 5,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N06",
+      "outlet": "Nông nghiệp & Môi trường",
+      "url": "https://nongnghiepmoitruong.vn/tphcm-hung-tran-mua-lich-su-khien-nhieu-noi-ngap-sau-d752467.html",
+      "hand_streets": [
+        "Kha Vạn Cân",
+        "Tô Ngọc Vân",
+        "Dương Văn Cam",
+        "Lê Văn Minh",
+        "Lê Đức Thọ",
+        "Nguyễn Văn Khối",
+        "Nguyễn Ảnh Thủ"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Dương Văn Cam",
+        "Kha Vạn Cân",
+        "Lê Đức Thọ",
+        "Nguyễn Văn Khối",
+        "Nguyễn Ảnh Thủ",
+        "Tô Ngọc Vân"
+      ],
+      "streets_found": 6,
+      "streets_extracted": 6,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N07",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/mua-lon-tphcm-ngap-sau-nhieu-noi-post435016.html",
+      "hand_streets": [
+        "Võ Văn Ngân",
+        "Đỗ Xuân Hợp",
+        "Lã Xuân Oai",
+        "Lê Văn Việt",
+        "Nguyễn Hữu Cảnh",
+        "Ung Văn Khiêm",
+        "Kha Vạn Cân",
+        "Phan Huy Ích",
+        "Phạm Văn Chiêu",
+        "Lê Đức Thọ",
+        "Huỳnh Tấn Phát"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Võ Văn Ngân",
+        "Tô Ngọc Vân",
+        "Phạm Văn Đồng",
+        "Xa lộ Hà Nội",
+        "Nguyễn Hữu Cảnh",
+        "Ung Văn Khiêm",
+        "Kha Van Cân",
+        "QL13",
+        "Phan Huy Ích",
+        "Phạm Văn Chiêu",
+        "Huỳnh Tấn Phát",
+        "Linh Đông",
+        "Lã Xuân Oai",
+        "Lê Văn Việt",
+        "Lê Đức Thọ",
+        "Nguyễn Thị Thập",
+        "Đỗ Xuân Hợp"
+      ],
+      "streets_found": 11,
+      "streets_extracted": 17,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N08",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/nhieu-tuyen-duong-ngap-nang-trong-con-mua-lon-chieu-nay-o-tphcm-post653363.html",
+      "hand_streets": [
+        "Phạm Văn Đồng"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Phạm Văn Đồng",
+        "Ung Văn Khiêm Đài",
+        "Ung Văn Khiêm"
+      ],
+      "streets_found": 1,
+      "streets_extracted": 3,
+      "review_hints": []
+    },
+    {
+      "id": "N09",
+      "outlet": "VOV",
+      "url": "https://vov.vn/tin-24h/mua-lon-gay-ngap-kinh-hoang-nhieu-tuyen-duong-o-tphcm-554333.vov",
+      "hand_streets": [
+        "Nguyễn Hữu Cảnh",
+        "Ngô Tất Tố"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Nguyễn Hữu Cảnh"
+      ],
+      "streets_found": 1,
+      "streets_extracted": 1,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N10",
+      "outlet": "VOV",
+      "url": "https://vov.vn/xa-hoi/mua-lon-dai-dang-tai-tphcm-nhieu-tuyen-duong-bi-ngap-post1095366.vov",
+      "hand_streets": [
+        "Lê Văn Thọ",
+        "Phan Huy Ích",
+        "Phạm Văn Chiêu",
+        "Kha Vạn Cân",
+        "Đặng Thị Rành"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Lê Văn Thọ",
+        "Phan Huy Ích",
+        "Phạm Văn Chiêu",
+        "Kha Vạn Cân",
+        "Đặng Thị Rành"
+      ],
+      "streets_found": 5,
+      "streets_extracted": 5,
+      "review_hints": []
+    },
+    {
+      "id": "N11",
+      "outlet": "VOH",
+      "url": "https://voh.com.vn/xa-hoi/mua-lon-bat-ngo-trut-xuong-tphcm-nhieu-noi-ngap-nang-609101.html",
+      "hand_streets": [
+        "Chu Văn An"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Chu Văn An"
+      ],
+      "streets_found": 1,
+      "streets_extracted": 1,
+      "review_hints": []
+    },
+    {
+      "id": "N12",
+      "outlet": "Tiền Phong",
+      "url": "https://tienphong.vn/mua-xoi-xa-nhieu-tuyen-duong-o-tphcm-ngap-nang-post1644207.tpo",
+      "hand_streets": [
+        "Nguyễn Duy Trinh",
+        "Đỗ Xuân Hợp",
+        "Dương Văn Cam",
+        "Đặng Thị Rành",
+        "Ung Văn Khiêm"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Ung Văn Khiêm",
+        "Nguyễn Duy Trinh",
+        "Đỗ Xuân Hợp",
+        "Dương Văn Cam",
+        "Đặng Thị Rành"
+      ],
+      "streets_found": 5,
+      "streets_extracted": 5,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N13",
+      "outlet": "Znews",
+      "url": "https://znews.vn/nhieu-noi-o-quan-binh-thanh-ngap-sau-con-mua-lon-post1222076.html",
+      "hand_streets": [
+        "Điện Biên Phủ",
+        "Nguyễn Hữu Cảnh",
+        "Ung Văn Khiêm",
+        "Quốc Hương"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Điện Biên Phủ",
+        "Nguyễn Hữu Cảnh",
+        "Ung Văn Khiêm",
+        "Quốc Hương",
+        "Nguyễn Gia Trí"
+      ],
+      "streets_found": 4,
+      "streets_extracted": 5,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N14",
+      "outlet": "Pháp Luật TP.HCM",
+      "url": "https://plo.vn/trieu-cuong-dang-cao-nhieu-tuyen-duong-tai-tp-hcm-ngap-cuc-bo-post763756.html",
+      "hand_streets": [
+        "Trần Xuân Soạn",
+        "Huỳnh Tấn Phát",
+        "Lê Văn Lương"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Trần Xuân Soạn",
+        "Huỳnh Tấn Phát",
+        "Lê Văn Lương"
+      ],
+      "streets_found": 3,
+      "streets_extracted": 3,
+      "review_hints": []
+    },
+    {
+      "id": "N15",
+      "outlet": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/mua-lon-ket-hop-trieu-cuong-thanh-pho-ho-chi-minh-tiep-tuc-doi-mat-nguy-co-ngap-post1139367.vnp",
+      "hand_streets": [
+        "Phan Huy Ích",
+        "Hồ Học Lãm",
+        "Phan Văn Hớn",
+        "Nguyễn Văn Quá",
+        "Kha Vạn Cân",
+        "Tô Ngọc Vân",
+        "Lý Tế Xuyên",
+        "Phạm Văn Đồng",
+        "Bình Quới",
+        "Nguyễn Văn Khối",
+        "Phạm Văn Chiêu",
+        "Lê Đức Thọ"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Quốc lộ 22",
+        "Phan Huy Ích",
+        "Phan Văn Hớn",
+        "Nguyễn Văn Quá",
+        "Kha Vạn Cân",
+        "Bà Triệu",
+        "Hà Huy Giáp",
+        "Hồ Học Lãm",
+        "Lê Đức Thọ",
+        "Lý Tế Xuyên",
+        "Nguyễn Văn Khối",
+        "Phan Anh",
+        "Phạm Văn Chiêu",
+        "Phạm Văn Đồng",
+        "Quang Trung",
+        "Quốc Lộ 13",
+        "Tên Lửa",
+        "Tô Ngọc Vân"
+      ],
+      "streets_found": 11,
+      "streets_extracted": 18,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N16",
+      "outlet": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/nhieu-khu-vuc-o-thanh-pho-ho-chi-minh-ngap-sau-do-mua-lon-ket-hop-trieu-cuong-post1139296.amp",
+      "hand_streets": [
+        "Bình Quới",
+        "Phan Văn Hớn"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Bình Quới",
+        "Phan Văn Hớn"
+      ],
+      "streets_found": 2,
+      "streets_extracted": 2,
+      "review_hints": []
+    },
+    {
+      "id": "N17",
+      "outlet": "Tiền Phong",
+      "url": "https://tienphong.vn/duong-pho-tphcm-menh-mong-nuoc-sau-tran-mua-lon-post1666892.tpo",
+      "hand_streets": [
+        "Huỳnh Văn Nghệ",
+        "Phạm Văn Chiêu",
+        "Phan Huy Ích",
+        "Nguyễn Văn Khối"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Huỳnh Văn Nghệ",
+        "Nguyễn Văn Khối"
+      ],
+      "streets_found": 2,
+      "streets_extracted": 2,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N18",
+      "outlet": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/mua-lon-gio-tan-tam-nhieu-tuyen-duong-o-thanh-pho-ho-chi-minh-ngap-sau-post954480.vnp",
+      "hand_streets": [
+        "Kha Vạn Cân",
+        "Tô Ngọc Vân",
+        "Quốc Hương",
+        "Lê Văn Việt",
+        "Dương Đình Hội",
+        "Tây Hòa",
+        "Nguyễn Văn Khối",
+        "Phạm Văn Chiêu",
+        "Lê Đức Thọ",
+        "Phan Huy Ích"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Kha Vạn Cân",
+        "Tô Ngọc Vân",
+        "Quốc Hương",
+        "Lê Văn Việt",
+        "Dương Đình Hội",
+        "Tây Hòa",
+        "Lê Văn Ninh",
+        "Võ Văn Ngân",
+        "Dương Văn Cam",
+        "Đặng Thị Rành",
+        "Hồ Văn Tư",
+        "Lã Xuân Oai",
+        "Lê Đức Thọ",
+        "Nguyễn Văn Khối",
+        "Phan Huy Ích",
+        "Phạm Văn Chiêu"
+      ],
+      "streets_found": 10,
+      "streets_extracted": 16,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N19",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/tphcm-mua-lon-tren-dien-rong-post740020.html",
+      "hand_streets": [
+        "Tô Ngọc Vân",
+        "Đặng Thị Rành",
+        "Hồ Văn Tư",
+        "Dương Văn Cam",
+        "Đỗ Xuân Hợp",
+        "Lã Xuân Oai"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Tô Ngọc Vân",
+        "Đặng Thị Rành",
+        "Hồ Văn Tư",
+        "Dương Văn Cam",
+        "Lã Xuân Oai",
+        "Đỗ Xuân Hợp"
+      ],
+      "streets_found": 6,
+      "streets_extracted": 6,
+      "review_hints": []
+    },
+    {
+      "id": "N20",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/mua-lon-tai-tphcm-nhieu-tuyen-duong-ngap-nang-post451308.html",
+      "hand_streets": [
+        "Phạm Văn Đồng",
+        "Đinh Bộ Lĩnh"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Phạm Văn Đồng",
+        "Đinh Bộ Lĩnh"
+      ],
+      "streets_found": 2,
+      "streets_extracted": 2,
+      "review_hints": []
+    },
+    {
+      "id": "N21",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/tphcm-mua-xoi-xa-duong-pho-ngap-nang-giao-thong-roi-loan-post647726.html",
+      "hand_streets": [
+        "Bùi Viện",
+        "Lê Lợi",
+        "Điện Biên Phủ",
+        "Ung Văn Khiêm",
+        "Quốc Hương",
+        "Lê Văn Việt",
+        "Đỗ Xuân Hợp",
+        "Tô Ngọc Vân"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Lê Lợi",
+        "Nam Kỳ Khởi Nghĩa",
+        "Quốc Hương",
+        "Lê Văn Việt",
+        "Đỗ Xuân Hợp",
+        "Bùi Viện",
+        "Bạch Đằng",
+        "Nguyễn Xí",
+        "Trần Hưng Đạo",
+        "Đinh Bộ Lĩnh"
+      ],
+      "streets_found": 5,
+      "streets_extracted": 10,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N22",
+      "outlet": "VOH",
+      "url": "https://voh.com.vn/xa-hoi/tphcm-con-tiep-tuc-mua-ngap-vao-chieu-toi-493209.html",
+      "hand_streets": [
+        "Phan Huy Ích",
+        "Nguyễn Văn Khối",
+        "Lê Văn Thọ",
+        "Lê Đức Thọ",
+        "Phạm Văn Chiêu"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Nguyễn Văn Khối",
+        "Lê Văn Thọ",
+        "Lê Đức Thọ",
+        "Phan Huy Ích",
+        "Phạm Văn Chiêu"
+      ],
+      "streets_found": 5,
+      "streets_extracted": 5,
+      "review_hints": []
+    },
+    {
+      "id": "N23",
+      "outlet": "Tiền Phong",
+      "url": "https://tienphong.vn/trieu-cuong-dat-dinh-nhieu-tuyen-duong-o-tphcm-hoa-song-post1802212.html",
+      "hand_streets": [
+        "Phạm Hữu Lầu",
+        "Huỳnh Tấn Phát",
+        "Phú Thuận",
+        "Trần Xuân Soạn",
+        "Nguyễn Lương Bằng",
+        "Lê Văn Lương",
+        "Nguyễn Thị Thập",
+        "Hoàng Quốc Việt"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Phạm Hữu Lầu",
+        "Phú Thuận",
+        "Hoàng Quốc Việt",
+        "Huỳnh Tấn Phát",
+        "Lê Văn Lương",
+        "Nguyễn Lương Bằng",
+        "Nguyễn Thị Thập",
+        "Trần Xuân Soạn",
+        "Đồng Đen"
+      ],
+      "streets_found": 8,
+      "streets_extracted": 9,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N24",
+      "outlet": "VietNamNet",
+      "url": "https://vietnamnet.vn/trieu-cuong-chua-dat-dinh-nhieu-noi-tphcm-da-menh-mong-nuoc-2459742.html",
+      "hand_streets": [
+        "Bình Quới",
+        "Bến Bình Đông",
+        "Trần Xuân Soạn",
+        "Lê Văn Lương"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Trần Xuân Soạn",
+        "Bình Quới",
+        "Đường số 1",
+        "Lê Văn Lương"
+      ],
+      "streets_found": 3,
+      "streets_extracted": 4,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N25",
+      "outlet": "VnExpress",
+      "url": "https://vnexpress.net/duong-sai-gon-menh-mong-nuoc-4004374.html",
+      "hand_streets": [
+        "Thảo Điền",
+        "Lương Định Của",
+        "Lê Văn Lương",
+        "Trần Xuân Soạn"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Trần Xuân Soạn",
+        "Lê Văn Lương",
+        "Lương Định Của",
+        "Trần Não"
+      ],
+      "streets_found": 3,
+      "streets_extracted": 4,
+      "review_hints": []
+    },
+    {
+      "id": "N26",
+      "outlet": "Tiền Phong",
+      "url": "https://tienphong.vn/trieu-cuong-dang-cao-khu-vuc-cho-lon-o-tphcm-hoa-song-post1793751.html",
+      "hand_streets": [
+        "Võ Văn Kiệt",
+        "Gò Công",
+        "Lê Quang Sung",
+        "Trần Xuân Soạn",
+        "Lê Văn Lương",
+        "Nguyễn Lương Bằng",
+        "Phú Định"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Trần Xuân Soạn",
+        "Phú Định",
+        "Võ Văn Kiệt",
+        "Gò Công",
+        "Lê Quang Sung",
+        "Tây Bùi Viện",
+        "Bùi Viện",
+        "Lê Văn Lương",
+        "Nguyễn Lương Bằng"
+      ],
+      "streets_found": 7,
+      "streets_extracted": 9,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N27",
+      "outlet": "VOV",
+      "url": "https://vov.vn/xa-hoi/tp-hcm-lai-mua-to-gay-ngap-nhieu-tuyen-duong-759945.vov",
+      "hand_streets": [
+        "Nguyễn Hữu Cảnh",
+        "Ung Văn Khiêm",
+        "Nguyễn Xí",
+        "Bình Quới",
+        "Lê Đức Thọ",
+        "Cây Trâm",
+        "Phạm Văn Chiêu"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Bình Quới",
+        "Lê Đức Thọ",
+        "Nguyễn Hữu Cảnh",
+        "Nguyễn Xí",
+        "Phạm Văn Chiêu",
+        "Ung Văn Khiêm"
+      ],
+      "streets_found": 6,
+      "streets_extracted": 6,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N28",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/tphcm-nhieu-phuong-tien-bi-un-u-do-mua-lon-post494823.html",
+      "hand_streets": [
+        "Hồ Học Lãm",
+        "Quốc Hương",
+        "Xuân Thủy",
+        "Nguyễn Oanh",
+        "Quang Trung",
+        "Lê Đức Thọ",
+        "Phạm Văn Chiêu",
+        "Phan Văn Hớn",
+        "Nguyễn Ảnh Thủ"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Nguyễn Oanh",
+        "Hồ Học Lãm",
+        "Võ Văn Kiệt",
+        "Quốc Hương",
+        "Xuân Thủy",
+        "Thảo Điền",
+        "Nguyễn Bá Huân",
+        "Nguyễn Văn Hưởng",
+        "Đường số 11",
+        "Quang Trung",
+        "Lê Đức Thọ",
+        "Phạm Văn Chiêu",
+        "Thống Nhất",
+        "Lê Văn Lượng",
+        "Nguyễn Xí",
+        "Đinh Tiên Hoàng",
+        "Phan Văn Hớn",
+        "Nguyễn Ảnh Thủ",
+        "Phan Văn Đối",
+        "Nguyễn Thị Sóc"
+      ],
+      "streets_found": 9,
+      "streets_extracted": 20,
+      "review_hints": []
+    },
+    {
+      "id": "N29",
+      "outlet": "Pháp Luật TP.HCM",
+      "url": "https://plo.vn/tphcm-nhieu-tuyen-duong-ngap-sau-sau-con-mua-lon-post757946.html",
+      "hand_streets": [
+        "Quốc lộ 1",
+        "Hồ Học Lãm"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Quốc lộ 1",
+        "Hồ Học Lãm"
+      ],
+      "streets_found": 2,
+      "streets_extracted": 2,
+      "review_hints": []
+    },
+    {
+      "id": "N30",
+      "outlet": "VTC News",
+      "url": "https://vtcnews.vn/nhieu-tuyen-duong-tp-hcm-ngap-gan-lut-banh-xe-trong-mua-lon-ar942463.html",
+      "hand_streets": [
+        "Sinco",
+        "Lê Cơ",
+        "Phan Văn Hớn",
+        "Phan Huy Ích",
+        "Phạm Văn Chiêu",
+        "Lê Văn Thọ"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Sinco",
+        "Lê Cơ",
+        "Lê Văn Thọ",
+        "Phan Huy Ích",
+        "Phan Văn Hớn",
+        "Phạm Văn Chiêu"
+      ],
+      "streets_found": 6,
+      "streets_extracted": 6,
+      "review_hints": []
+    },
+    {
+      "id": "N31",
+      "outlet": "VOH",
+      "url": "https://voh.com.vn/tin-tp-ho-chi-minh/tphcm-mua-trang-troi-gio-tan-tam-phuong-tien-loi-trong-bien-nuoc-527647.html",
+      "hand_streets": [
+        "Tô Ngọc Vân",
+        "Kha Vạn Cân",
+        "Dương Văn Cam",
+        "Nguyễn Văn Khối",
+        "Phạm Văn Chiêu",
+        "Lê Đức Thọ"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Dương Văn Cam",
+        "Kha Vạn Cân",
+        "Lê Đức Thọ",
+        "Nguyễn Văn Khối",
+        "Phạm Văn Chiêu",
+        "Tô Ngọc Vân"
+      ],
+      "streets_found": 6,
+      "streets_extracted": 6,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N32",
+      "outlet": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/tphcm-mua-lon-gay-ngap-nhieu-khu-vuc-co-ca-mua-da-post636986.vnp",
+      "hand_streets": [
+        "Nguyễn Văn Quá",
+        "Tân Kỳ Tân Quý"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Lê Văn Thọ",
+        "Nguyễn Văn Quá",
+        "Nam Định"
+      ],
+      "streets_found": 1,
+      "streets_extracted": 3,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N33",
+      "outlet": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tphcm-ngap-nang-trong-mua-nhieu-xe-tai-chet-may-551301.htm",
+      "hand_streets": [
+        "Bạch Đằng",
+        "Hòa Bình",
+        "Đồng Đen",
+        "Hồng Lạc"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Bạch Đằng",
+        "Hòa Bình",
+        "Đồng Đen",
+        "Âu Cơ",
+        "Hồng Lạc",
+        "Bàu Cát"
+      ],
+      "streets_found": 4,
+      "streets_extracted": 6,
+      "review_hints": []
+    },
+    {
+      "id": "N34",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/mua-lon-gay-ngap-nang-nhieu-tuyen-duong-o-tphcm-post364783.html",
+      "hand_streets": [
+        "Quốc lộ 50",
+        "Lê Văn Lương",
+        "Bùi Minh Trực",
+        "Huỳnh Tấn Phát"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Lê Văn Lương",
+        "Quốc lộ 50",
+        "Đường số 10",
+        "Nguyễn Văn Linh"
+      ],
+      "streets_found": 2,
+      "streets_extracted": 4,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N35",
+      "outlet": "VietNamNet",
+      "url": "https://vietnamnet.vn/mua-ket-hop-trieu-cuong-duong-sai-gon-ngap-nang-399619.html",
+      "hand_streets": [
+        "Huỳnh Tấn Phát"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Huỳnh Tấn Phát"
+      ],
+      "streets_found": 1,
+      "streets_extracted": 1,
+      "review_hints": []
+    },
+    {
+      "id": "N36",
+      "outlet": "Nông nghiệp & Môi trường",
+      "url": "https://nongnghiepmoitruong.vn/nhieu-con-duongtphcm-thanh-song-sau-con-mua-dau-mua-d218007.html",
+      "hand_streets": [
+        "Lê Văn Việt",
+        "Lã Xuân Oai",
+        "Nguyễn Hữu Cảnh",
+        "Tô Ngọc Vân"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Lê Văn Việt",
+        "Xa lộ Hà Nội",
+        "Lã Xuân Oai",
+        "Nguyễn Hữu Cảnh",
+        "Lê Lợi",
+        "Phạm Văn Đồng",
+        "Tô Ngọc Vân"
+      ],
+      "streets_found": 4,
+      "streets_extracted": 7,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N37",
+      "outlet": "VietNamNet",
+      "url": "https://vietnamnet.vn/xoi-xa-mua-chieu-sai-gon-xan-quan-vuot-ron-ngap-nguyen-huu-canh-646181.html",
+      "hand_streets": [
+        "Nguyễn Hữu Cảnh",
+        "Nguyễn Văn Hưởng",
+        "Quốc Hương"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Nguyễn Hữu Cảnh",
+        "Song Hành Xa",
+        "Nguyễn Văn Hưởng",
+        "Quốc Hương"
+      ],
+      "streets_found": 3,
+      "streets_extracted": 4,
+      "review_hints": []
+    },
+    {
+      "id": "N38",
+      "outlet": "VOV",
+      "url": "https://vov.vn/doi-song/tp-hcm-mua-lon-duong-pho-thanh-song-406845.vov",
+      "hand_streets": [
+        "Nguyễn Ảnh Thủ"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Song Hành QL22",
+        "Nguyễn Ảnh Thủ"
+      ],
+      "streets_found": 1,
+      "streets_extracted": 2,
+      "review_hints": []
+    },
+    {
+      "id": "N39",
+      "outlet": "SGGP",
+      "url": "https://www.sggp.org.vn/mua-lon-ngap-nhieu-noi-52105.html",
+      "hand_streets": [
+        "Châu Văn Liêm",
+        "Hồng Bàng"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Châu Văn Liêm",
+        "3 Tháng 2",
+        "Hồng Bàng",
+        "Thái Phiên",
+        "Phú Thọ"
+      ],
+      "streets_found": 2,
+      "streets_extracted": 5,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N40",
+      "outlet": "Báo Đầu tư (lại bài Dân trí)",
+      "url": "https://baodautu.vn/duong-nguyen-huu-canh-ngap-den-yen-xe-may-trong-dem-d82605.html",
+      "hand_streets": [
+        "Nguyễn Hữu Cảnh",
+        "Lê Lai",
+        "Đồng Khởi"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Nguyễn Hữu Cảnh",
+        "Lê Lai",
+        "Đồng Khởi"
+      ],
+      "streets_found": 3,
+      "streets_extracted": 3,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    },
+    {
+      "id": "N41",
+      "outlet": "VietTimes",
+      "url": "https://viettimes.vn/mua-lon-nhat-tu-dau-nam-nguoi-sai-gon-lan-dau-gap-lu-post37137.html",
+      "hand_streets": [
+        "Nguyễn Hữu Cảnh",
+        "Nguyễn Xí",
+        "Lương Định Của",
+        "Nguyễn Văn Hưởng",
+        "Quốc Hương",
+        "Tạ Quang Bửu"
+      ],
+      "status": "accepted",
+      "extracted_streets": [
+        "Nguyễn Hữu Cảnh",
+        "Trần Hưng Đạo",
+        "Nam Kỳ Khởi Nghĩa",
+        "Tạ Quang Bửu"
+      ],
+      "streets_found": 2,
+      "streets_extracted": 4,
+      "review_hints": [
+        "infrastructure: the article discusses flood-control works"
+      ]
+    }
+  ]
+}
