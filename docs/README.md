@@ -45,6 +45,8 @@ Nếu vẫn 503: thử lại sau 20–30 phút. Nếu đến khoảng 10/12 vẫ
 thầy rằng RQ2 sẽ có ở đợt sau. Sau khi có số: viết mục RQ2 vào luận văn, sửa Mục 7.2; Antigravity
 review nhánh; sếp quyết định merge vào `rq1_luanvan_final`.
 
+**Kế hoạch RQ2 đầy đủ cho giai đoạn 2:** [`RQ2_LUANVAN_PLAN.md`](RQ2_LUANVAN_PLAN.md). Lượt 08/12 là pilot, chưa đủ lực để kết luận H2.
+
 ## Cập nhật 03/12/2026 — RQ1 xong
 
 Hạn nộp: **14/12/2026**. `rq1_luanvan_final` là nhánh chuẩn của RQ1 luận văn: tách từ `rq1_final_project`, đã gộp
