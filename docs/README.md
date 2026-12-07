@@ -34,7 +34,7 @@ Chưa được Antigravity review, chưa merge.
 **Việc sáng 08/12:**
 
 ```bash
-git checkout claude/perception-cache          # đúng commit của tag rq2-run
+git checkout claude/perception-cache          # code giống hệt tag rq2-run; sau tag chỉ thêm docs
 docker compose up -d osrm
 ls data/results_rq2* .perception_cache_rq2    # phải không có gì
 .venv/bin/python -u scripts/run_rq2_ablation.py --scenarios data/scenarios_v2.json --yes
