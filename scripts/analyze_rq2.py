@@ -1,7 +1,7 @@
 """
 RQ2 analysis: effect of the Reflector's reflection budget (0-3 rounds) on avoidance and latency.
 
-Decision rule fixed before any RQ2 result exists (docs/RQ2_PROTOCOL.md, thesis Section 7.1):
+Decision rule fixed before any RQ2 result exists (docs/RQ2_PROTOCOL.md, thesis Section 7.2):
   * three adjacent comparisons 0-1, 1-2, 2-3 with exact two-sided McNemar, Bonferroni alpha = 0.05/3
   * H2 holds when 0 -> 1 is significant AND neither 1 -> 2 nor 2 -> 3 is.
 
