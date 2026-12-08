@@ -24,6 +24,23 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LEVELS = (0, 1, 2, 3)
 
 
+def check_pass(out, n):
+    """Stop the whole run unless the pass wrote one clean PROPOSED row per scenario.
+    tests/run_rq1_experiment.py exits 0 even when it stops early on a spent daily quota or when
+    Gemini answered 503, so the return code alone does not show a clean pass."""
+    import csv
+    with open(out, encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["system"] == "PROPOSED"]
+    errors = sorted({int(r["scenario_id"]) for r in rows if r["error"]})
+    if len(rows) != n or errors:
+        sys.exit(f"{out}: {len(rows)}/{n} PROPOSED rows, errors in scenarios {errors}. "
+                 "Stop here: do not run further passes or report these numbers.")
+
+
+def cache_entries(cache_dir):
+    return len([f for f in os.listdir(cache_dir) if f.endswith(".json")]) if os.path.isdir(cache_dir) else 0
+
+
 def benchmark(scenarios, budget, out, cache_dir):
     env = {**os.environ, "PERCEPTION_CACHE_ENABLED": "true", "PERCEPTION_CACHE_DIR": cache_dir}
     cmd = [sys.executable, os.path.join(ROOT, "tests", "run_rq1_experiment.py"), "--scenarios", scenarios,
@@ -46,14 +63,17 @@ def main():
     n = len(json.load(open(args.scenarios, encoding="utf-8")))
     cold = f"{args.prefix}_cold_k2.csv"
     plan = ([] if args.reuse_cache else [("cold", 2, cold)]) + [("warm", k, f"{args.prefix}_k{k}.csv") for k in LEVELS]
-    gemini = (0 if args.reuse_cache else n) + len(plan)
+    extractions = max(0, n - cache_entries(args.cache_dir)) if args.reuse_cache else n
+    gemini = extractions + len(plan)
     print(f"{n} scenarios, {len(plan)} passes, about {gemini} Gemini requests "
-          f"({0 if args.reuse_cache else n} extractions + {len(plan)} preflight pings)")
+          f"({extractions} extractions + {len(plan)} preflight pings)")
     for kind, k, out in plan:
         print(f"  {kind:<5} budget {k} -> {out}")
-    existing = [o for _, _, o in plan if os.path.exists(o)]
+    existing = [p for _, _, o in plan for p in (o, o[:-4] + "_summary.json") if os.path.exists(p)]
     if existing:
         sys.exit(f"refusing to overwrite: {existing}")
+    if args.reuse_cache and cache_entries(args.cache_dir) == 0:
+        sys.exit(f"--reuse-cache but {args.cache_dir} holds no cache entry; every scenario would call Gemini")
     if not args.reuse_cache and os.path.isdir(args.cache_dir) and os.listdir(args.cache_dir):
         sys.exit(f"{args.cache_dir} is not empty; the cold pass needs an empty cache (or use --reuse-cache)")
     if not args.yes:
@@ -62,7 +82,8 @@ def main():
 
     for _, k, out in plan:
         benchmark(args.scenarios, k, out, args.cache_dir)
-    entries = len([f for f in os.listdir(args.cache_dir) if f.endswith(".json")]) if os.path.isdir(args.cache_dir) else 0
+        check_pass(out, n)
+    entries = cache_entries(args.cache_dir)
     print(f"\nPerception cache: {entries} entries for {n} scenarios")
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "analyze_rq2.py"), "--prefix", args.prefix], cwd=ROOT)
 

@@ -116,6 +116,7 @@ def traffic_perception_agent(state: AgentState) -> AgentState:
                         logs.append("  [cache] Reused the stored Gemini extraction for this news text.")
                     except Exception:  # an entry that no longer fits the schema is a miss
                         extraction_result = None
+                        perception_cache.count_unusable_hit()
             if extraction_result is None:
                 extraction_result = invoke_with_retry(structured_extractor.invoke, prompt)
                 if settings.PERCEPTION_CACHE_ENABLED:

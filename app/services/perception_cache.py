@@ -44,7 +44,8 @@ def load(model: str, prompt: str) -> Optional[Dict[str, Any]]:
     try:
         with open(_path(key), encoding="utf-8") as f:
             entry = json.load(f)
-        if entry.get("key") != key or not isinstance(entry.get("extraction"), dict):
+        if (not isinstance(entry, dict) or entry.get("key") != key
+                or not isinstance(entry.get("extraction"), dict)):
             raise ValueError("malformed cache entry")
     except (OSError, ValueError):
         STATS["misses"] += 1
@@ -56,6 +57,7 @@ def load(model: str, prompt: str) -> Optional[Dict[str, Any]]:
 def store(model: str, prompt: str, extraction: Dict[str, Any]) -> None:
     """Writes one entry atomically. Failures are swallowed: a cache write must not fail a run."""
     key = cache_key(model, prompt)
+    tmp = None
     try:
         os.makedirs(settings.PERCEPTION_CACHE_DIR, exist_ok=True)
         entry = {"key": key, "model": model, "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -64,6 +66,19 @@ def store(model: str, prompt: str, extraction: Dict[str, Any]) -> None:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(entry, f, ensure_ascii=False)
         os.replace(tmp, _path(key))
+        tmp = None
         STATS["stores"] += 1
-    except OSError:
+    except (OSError, TypeError, ValueError):
         pass
+    finally:
+        if tmp is not None:  # a write that failed half-way leaves no stray .tmp file
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+
+
+def count_unusable_hit() -> None:
+    """Called by the agent when a loaded entry fails schema validation, so it is counted as a miss."""
+    STATS["hits"] -= 1
+    STATS["misses"] += 1

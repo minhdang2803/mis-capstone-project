@@ -88,7 +88,8 @@ def test_changed_model_is_a_miss(env, monkeypatch):
 
 
 @pytest.mark.parametrize("damage", ["not json", json.dumps({"key": "wrong", "extraction": {}}),
-                                    json.dumps({"key": None, "extraction": "x"})])
+                                    json.dumps({"key": None, "extraction": "x"}),
+                                    "null", "[]", "123"])  # valid JSON that is not an object
 def test_damaged_entry_is_a_miss_and_is_repaired(env, monkeypatch, damage):
     monkeypatch.setattr(settings, "PERCEPTION_CACHE_ENABLED", True)
     run_agent()

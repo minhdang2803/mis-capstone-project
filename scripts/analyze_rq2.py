@@ -33,8 +33,8 @@ def p95(values):
 
 def level_summary(rows, ids):
     ok = [rows[i] for i in ids if not rows[i]["error"]]
-    lat = [float(r["latency_ms"]) for r in ok if r["latency_ms"]]
-    over = [float(r["overhead_km"]) for r in ok if r["overhead_km"]]
+    lat = [float(r["latency_ms"]) for r in ok if r["latency_ms"] not in ("", None)]
+    over = [float(r["overhead_km"]) for r in ok if r["overhead_km"] not in ("", None)]
     refl = [int(float(r["reflections"])) for r in ok if r["reflections"] not in ("", None)]
     return {
         "n": len(ids),
@@ -51,8 +51,18 @@ def level_summary(rows, ids):
 def analyze(runs, cold=None, out=print, exclude=()):
     """runs: {level: {scenario_id: row}} for PROPOSED. Returns the structured result.
     exclude: scenario ids left out, e.g. (7, 39), where Perception finds nothing so no budget can matter."""
-    ids = sorted(set.intersection(*(set(runs[k]) for k in LEVELS)) - set(exclude))
-    result = {"n_scenarios": len(ids), "levels": {}, "pairs": {}}
+    sets = {k: set(runs[k]) for k in LEVELS}
+    full = sorted(set.intersection(*sets.values()))
+    ids = sorted(set(full) - set(exclude))
+    result = {"n_scenarios": len(ids), "excluded": sorted(exclude), "levels": {}, "pairs": {}}
+    missing = {k: sorted(set.union(*sets.values()) - s) for k, s in sets.items()}
+    missing = {k: v for k, v in missing.items() if v}
+    if missing:
+        out(f"!! budgets do not cover the same scenarios (missing {missing}); a pass ended early, rerun it.")
+    if not ids:
+        out("!! no scenario left to compare")
+        result.update(clean=False, h2_supported=False, k2_matches_rq1=None)
+        return result
     out(f"RQ2: {len(ids)} scenarios, PROPOSED with a reflection budget of 0, 1, 2, 3")
     out(f"\n{'budget':>6}{'avoided':>10}{'rate':>8}{'overhead km':>13}{'median ms':>11}{'p95 ms':>9}"
         f"{'refl used':>11}{'errors':>8}")
@@ -68,7 +78,7 @@ def analyze(runs, cold=None, out=print, exclude=()):
     if bad:
         out(f"\n!! rows with errors {bad}: errored scenarios count as not avoided, so the comparison is not clean; "
             "rerun before reporting.")
-    result["clean"] = not bad
+    result["clean"] = not bad and not missing
 
     out(f"\nAdjacent comparisons, exact McNemar, Bonferroni alpha = {ALPHA:.4f}")
     out(f"{'pair':>6}{'only higher':>13}{'only lower':>12}{'p':>10}  verdict")
@@ -78,13 +88,15 @@ def analyze(runs, cold=None, out=print, exclude=()):
         result["pairs"][f"{lo}-{hi}"] = {"only_higher": gain, "only_lower": loss, "p": p, "significant": sig}
         out(f"{lo}-{hi:>4}{gain:>13}{loss:>12}{p:>10.3g}  {'significant' if sig else 'not significant'}")
     pr = result["pairs"]
-    h2 = pr["0-1"]["significant"] and not pr["1-2"]["significant"] and not pr["2-3"]["significant"]
+    gain01 = pr["0-1"]["only_higher"] > pr["0-1"]["only_lower"]  # significant AND in the right direction
+    h2 = pr["0-1"]["significant"] and gain01 and not pr["1-2"]["significant"] and not pr["2-3"]["significant"]
     result["h2_supported"] = bool(h2 and result["clean"])
     out(f"\nH2 (0->1 significant, 1->2 and 2->3 not): {'SUPPORTED' if result['h2_supported'] else 'NOT supported'}")
 
-    k2 = result["levels"][2]["avoided"]
-    result["k2_matches_rq1"] = k2 == REPORTED_RQ1_K2 and len(ids) == 42
-    if len(ids) == 42:
+    # the RQ1 consistency check is on the full 42-scenario set, whatever was excluded above
+    k2 = level_summary(runs[2], full)["avoided"]
+    result["k2_matches_rq1"] = (k2 == REPORTED_RQ1_K2) if len(full) == 42 else None
+    if len(full) == 42:
         out(f"Sanity: budget 2 avoids {k2}/42; the frozen RQ1 run reported {REPORTED_RQ1_K2}/42 "
             f"-> {'consistent' if k2 == REPORTED_RQ1_K2 else 'DIFFERENT, find out why before using these numbers'}")
 
