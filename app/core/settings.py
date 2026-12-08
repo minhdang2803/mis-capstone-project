@@ -25,6 +25,9 @@ class AppSettings:
     DETOUR_RING_OFFSETS_M: tuple = (150.0, 300.0, 600.0, 1000.0)
     GOOGLE_API_KEY: str = os.getenv("GOOGLE_API_KEY", os.getenv("GEMINI_API_KEY", ""))
     GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+    # RQ2: reuse Gemini's extraction per (model, prompt). Off by default so the frozen RQ1 behaviour is unchanged.
+    PERCEPTION_CACHE_ENABLED: bool = os.getenv("PERCEPTION_CACHE_ENABLED", "false").lower() == "true"
+    PERCEPTION_CACHE_DIR: str = os.getenv("PERCEPTION_CACHE_DIR", ".perception_cache")
 
 settings = AppSettings()
 

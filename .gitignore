@@ -97,3 +97,4 @@ osrm/
 # Agent mailbox: messages stay local, only the README is tracked
 .postbox/*
 !.postbox/README.md
+.perception_cache*/

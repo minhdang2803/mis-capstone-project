@@ -5,6 +5,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.core.settings import settings
 from app.models.state import AgentState
+from app.services import perception_cache
 from app.services.llm import LLMDailyQuotaExhausted, invoke_with_retry
 from app.services.geocoding_service import HCMC_STREET_GAZETTEER, geocode_street, name_in_text
 
@@ -106,7 +107,20 @@ def traffic_perception_agent(state: AgentState) -> AgentState:
                 "Lưu ý: Chỉ trích xuất thông tin có thực trong văn bản, không tự bịa thêm tên đường hay số đo.\n\n"
                 f"--- BẢN TIN NGẬP LỤT ---\n{news_text}\n------------------------\n"
             )
-            extraction_result: FloodNewsExtraction = invoke_with_retry(structured_extractor.invoke, prompt)
+            extraction_result: Optional[FloodNewsExtraction] = None
+            if settings.PERCEPTION_CACHE_ENABLED:
+                cached = perception_cache.load(settings.GEMINI_MODEL, prompt)
+                if cached is not None:
+                    try:
+                        extraction_result = FloodNewsExtraction.model_validate(cached)
+                        logs.append("  [cache] Reused the stored Gemini extraction for this news text.")
+                    except Exception:  # an entry that no longer fits the schema is a miss
+                        extraction_result = None
+                        perception_cache.count_unusable_hit()
+            if extraction_result is None:
+                extraction_result = invoke_with_retry(structured_extractor.invoke, prompt)
+                if settings.PERCEPTION_CACHE_ENABLED:
+                    perception_cache.store(settings.GEMINI_MODEL, prompt, extraction_result.model_dump())
 
             for item in extraction_result.hazards:
                 geo_info = geocode_street(item.street, ward=item.ward, district=item.district)

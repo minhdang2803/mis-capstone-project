@@ -16,6 +16,37 @@ Chi tiết từng việc ở [`RQ1_LUANVAN_PLAN.md`](RQ1_LUANVAN_PLAN.md); báo 
 | Số liệu | `data/results_rq1_v2_reflector2.csv` (168 dòng) | Chạy lại toàn bộ trên bản đóng băng, cộng held-out |
 | Nơi viết | [Doc Claude Docs](https://claude.ai/artifact/JgNiYTXcuEiq1Z46xk8kzz) | Bản sao mới của doc MIS — không sửa lên bản đã nộp |
 
+## Cập nhật 07/12/2026 — RQ2 sẵn sàng, chưa chạy
+
+Nhánh `claude/perception-cache` (tách từ `rq1_luanvan_final`), tag `rq2-run` (`21c8c49`), đã push.
+Chưa được Antigravity review, chưa merge.
+
+- **Đã có:** cache Perception (`app/services/perception_cache.py`, mặc định tắt nên hành vi như
+  `rq1-frozen`), `scripts/run_rq2_ablation.py`, `scripts/analyze_rq2.py`, test (102 passed, 2 skipped).
+  Giao thức chốt trước khi chạy: [`RQ2_PROTOCOL.md`](RQ2_PROTOCOL.md).
+- **Sếp đã duyệt** khoảng 47 lượt Gemini (tối đa khoảng 53 nếu lượt ping bị lỗi).
+- **Đêm 07/12 chưa chạy được:** 4 lần thử (23:10–23:55) đều dừng ở bước ping vì Gemini trả `503
+  UNAVAILABLE` ("high demand"). Lỗi do máy chủ Google quá tải, không phải do quota: AI Studio cho thấy
+  lượt dùng hôm đó gần 0; đỉnh 299/500 là ngày 01/12 (giờ Mỹ), tức lượt held-out. Chưa ghi tệp kết quả
+  hay cache nào. Quyết định: giữ `gemini-3.1-flash-lite`, không đổi mô hình (đổi thì mất phép kiểm tra
+  35/42 với RQ1).
+
+**Việc sáng 08/12:**
+
+```bash
+git checkout claude/perception-cache          # code giống hệt tag rq2-run; sau tag chỉ thêm docs
+docker compose up -d osrm
+ls data/results_rq2* .perception_cache_rq2    # phải không có gì
+.venv/bin/python -u scripts/run_rq2_ablation.py --scenarios data/scenarios_v2.json --yes
+.venv/bin/python scripts/analyze_rq2.py --prefix data/results_rq2 --exclude 7,39   # bản 40 kịch bản
+```
+
+Nếu vẫn 503: thử lại sau 20–30 phút. Nếu đến khoảng 10/12 vẫn không chạy được: nộp RQ1, báo trước với
+thầy rằng RQ2 sẽ có ở đợt sau. Sau khi có số: viết mục RQ2 vào luận văn, sửa Mục 7.2; Antigravity
+review nhánh; sếp quyết định merge vào `rq1_luanvan_final`.
+
+**Kế hoạch RQ2 đầy đủ cho giai đoạn 2:** [`RQ2_LUANVAN_PLAN.md`](RQ2_LUANVAN_PLAN.md). Lượt 08/12 là pilot, chưa đủ lực để kết luận H2.
+
 ## Cập nhật 03/12/2026 — RQ1 xong
 
 Hạn nộp: **14/12/2026**. `rq1_luanvan_final` là nhánh chuẩn của RQ1 luận văn: tách từ `rq1_final_project`, đã gộp
