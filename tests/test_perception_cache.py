@@ -114,6 +114,7 @@ def test_entry_that_no_longer_fits_the_schema_is_a_miss(env, monkeypatch):
     json.dump(data, open(path, "w", encoding="utf-8"))
     run_agent()
     assert FakeGemini.calls == 2
+    assert perception_cache.STATS == {"hits": 0, "misses": 2, "stores": 2}
 
 
 def test_unwritable_cache_dir_does_not_fail_the_run(env, monkeypatch, tmp_path):
