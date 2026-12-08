@@ -16,6 +16,19 @@ Chi tiết từng việc ở [`RQ1_LUANVAN_PLAN.md`](RQ1_LUANVAN_PLAN.md); báo 
 | Số liệu | `data/results_rq1_v2_reflector2.csv` (168 dòng) | Chạy lại toàn bộ trên bản đóng băng, cộng held-out |
 | Nơi viết | [Doc Claude Docs](https://claude.ai/artifact/JgNiYTXcuEiq1Z46xk8kzz) | Bản sao mới của doc MIS — không sửa lên bản đã nộp |
 
+## Cập nhật 09/12/2026 — nhánh cuối của giai đoạn 1
+
+- **`rq1_luanvan_final` là nhánh cuối cùng của luận văn giai đoạn 1** (sếp chốt 09/12). Đã gộp
+  `claude/perception-cache` sau hai lượt review của Antigravity (lượt 1: 3 lỗi trung bình, 4 lỗi thấp;
+  sửa ở `367cd2a`, `b0c75c8`; lượt 2: merge được). Test: 113 passed, 2 skipped.
+- `app/agents` và `app/services` chỉ khác `rq1-frozen` ở lớp cache Perception, **mặc định tắt**; khi tắt,
+  Perception chạy giống hệt bản đóng băng.
+- Tag nộp bài (dự kiến `luanvan-2026-12-14`) gắn lên commit cuối của nhánh này khi sếp chốt bản nộp.
+- **Pilot RQ2 chưa có số dùng được:** lượt lạnh 08/12 có 11/42 dòng lỗi Gemini 503, lượt k = 0 ngày 09/12
+  còn 5/42 (#9, 20, 21, 29, 36). Cache có 37/42. Hai tệp kết quả lỗi (`results_rq2_cold_k2*`,
+  `results_rq2b_k0*`) không commit, không báo cáo. Lượt tiếp: k = 0–3 với `--reuse-cache` và tiền tố mới
+  (khoảng 9 lượt Gemini, cần sếp duyệt); driver nay tự dừng nếu một lượt có lỗi.
+
 ## Cập nhật 07/12/2026 — RQ2 sẵn sàng, chưa chạy
 
 Nhánh `claude/perception-cache` (tách từ `rq1_luanvan_final`), tag `rq2-run` (`21c8c49`), đã push.
