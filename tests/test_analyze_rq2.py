@@ -86,10 +86,12 @@ def test_driver_refuses_to_overwrite_existing_results(tmp_path):
 
 def test_significant_loss_from_0_to_1_does_not_support_h2():
     # budget 1 is significantly WORSE than budget 0: a two-sided test is significant, but H2 needs a gain
-    runs = {k: {i: row(k != 1, refl=0) for i in range(1, 11)} for k in ar.LEVELS}
+    runs = {k: {i: row(k == 0, refl=0) for i in range(1, 11)} for k in ar.LEVELS}
     result = ar.analyze(runs, out=lambda s: None)
     assert result["pairs"]["0-1"]["only_lower"] == 10 and result["pairs"]["0-1"]["significant"]
-    assert not result["h2_supported"]
+    # 1->2 and 2->3 are flat, so only the direction check can reject H2 here
+    assert not result["pairs"]["1-2"]["significant"] and not result["pairs"]["2-3"]["significant"]
+    assert result["clean"] and not result["h2_supported"]
 
 
 def test_gain_after_round_one_rejects_h2_when_0_to_1_is_significant():
