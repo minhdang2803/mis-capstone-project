@@ -7,7 +7,7 @@ Mục 5 của [`RQ1_LUANVAN_PLAN.md`](RQ1_LUANVAN_PLAN.md). Các mục đánh d�
 
 - **Đến 14/12 (giai đoạn 1):** chạy ablation 0–3 vòng hiện có như một **nghiên cứu thử (pilot)** trên 40
   kịch bản. Báo cáo số liệu như kết quả sơ bộ, không kết luận H2. Báo trước với thầy rằng RQ2 đầy đủ thuộc giai đoạn 2.
-- **Giai đoạn 2:** làm RQ2 đúng chuẩn, gồm ba việc mà bản pilot không làm được:
+- **Giai đoạn 2 (14/12/2026–24/01/2027, Mục 8):** làm RQ2 đúng chuẩn, gồm ba việc mà bản pilot không làm được:
   1. dựng bộ kịch bản đủ khó để số vòng phản tư thực sự tạo ra khác biệt;
   2. kiểm định bão hòa bằng **kiểm định tương đương**, không dựa vào việc "không có ý nghĩa thống kê";
   3. (nếu thầy đồng ý) so sánh **nguồn phản hồi**: bộ kiểm định hình học với LLM tự phê bình.
@@ -117,20 +117,33 @@ Không có H2b thì tổng dưới 400 lượt. Có H2b thì khoảng 1.200 lư�
 
 - [ ] 08/12: chạy pilot (giao thức hiện có, thêm ghi chú về lực kiểm định trước khi chạy).
 - [ ] 09–10/12: viết một mục ngắn "Kết quả sơ bộ RQ2" trong luận văn và sửa Mục 7.2 thành kế hoạch giai đoạn 2.
+  08/12 đã có: Mục 3.9 (thiết kế pilot), khung Mục 5.9, đề xuất sửa Mục 1.4, 1.5, 2.4, 7.2 chờ sếp duyệt.
+  Còn: điền số vào 5.9.
 - [ ] Antigravity review `claude/perception-cache`, sếp quyết định merge.
 - [ ] Gửi thầy: kết quả pilot, kế hoạch này, xin duyệt RQ2/H2 và việc có làm H2b không.
 
-**Giai đoạn 2 (khoảng 8 tuần, chừa thời gian cho RQ3):**
+**Giai đoạn 2: 6 tuần, 14/12/2026–24/01/2027** (sếp chốt 08/12; xong trước Tết 06/02/2027).
 
-| Tuần | Việc |
-|---|---|
-| 1 | Chốt RQ2/H2 với thầy; script lực kiểm định; ghi lý do dừng |
-| 2–3 | Dựng bộ khó và held-out RQ2; kiểm tra tọa độ; review |
-| 3 | (H2b) Code Reflector bằng LLM, test offline |
-| 4 | Viết `RQ2_PROTOCOL_v2.md`; đóng băng; tag |
-| 5 | Chạy thực nghiệm chính (H2a, rồi H2b nhiều ngày) |
-| 6 | Chạy held-out RQ2 một lần; phân tích |
-| 7–8 | Viết Chương 3 (phương pháp RQ2), Chương 5 (kết quả), Chương 6 (thảo luận, hạn chế) |
+Sếp có 12 tuần cho giai đoạn 2. Lịch dùng 6 tuần vì việc thực chỉ khoảng 18–20 ngày làm (chỉ làm H2a thì
+khoảng 3 tuần); 6 tuần còn lại để trống.
+
+| Tuần | Ngày | Việc | Gemini |
+|---|---|---|---|
+| 1 | 14–20/12 | Gửi thầy (kết quả pilot, kế hoạch này, xin chốt RQ2/H2, H2b, δ); ghi lý do dừng; `rq2_power.py`; TOST, Cochran's Q, Holm + test; bắt đầu dựng bộ khó | 0 |
+| 2 | 21–27/12 | Dựng xong bộ khó (≥ 60) và held-out RQ2 (20–25); kiểm tra tọa độ; review | 0 |
+| 3 | 28/12–03/01 | (H2b) Code Reflector bằng LLM, test offline; viết `RQ2_PROTOCOL_v2.md`; thầy duyệt; đóng băng; tag | ~10 |
+| 4 | 04–10/01 | Chạy thực nghiệm chính (H2a ~65, H2b ~600 chia 2–3 ngày); chạy held-out RQ2 một lần | ~950 |
+| 5 | 11–17/01 | Phân tích; viết Chương 3 (phương pháp RQ2), Chương 5 (kết quả), Chương 6 (thảo luận, hạn chế) | 0 |
+| 6 | 18–24/01 | Thầy góp ý, sửa; đệm cho Gemini 503 hoặc thiếu quota | 0 |
+
+Ước tính công sức (ngày làm): công cụ ~2, dựng bộ khó và held-out ~5, H2b 2–3, giao thức ~1, chạy 3–4 (giới
+hạn bởi quota ~500 lượt/ngày dùng chung, không quá ~400 lượt/ngày), phân tích và viết ~5.
+
+**Đường găng là hai lượt thầy duyệt, không phải công sức.** Thầy trả lời chậm một tuần thì cả lịch lùi một tuần.
+
+1. RQ2/H2 và có làm H2b không: cần trước 28/12 để code H2b ở tuần 3. Đến 03/01 chưa có thì chỉ làm H2a.
+2. Giao thức v2: duyệt trước khi chạy ở tuần 4, vì held-out phải đăng ký trước và chạy một lần. Muộn nhất
+   cuối tháng 1, trước khi thầy có thể khó liên lạc vì Tết.
 
 ## 9. Rủi ro
 
@@ -145,4 +158,4 @@ Không có H2b thì tổng dưới 400 lượt. Có H2b thì khoảng 1.200 lư�
 1. Nguyên văn RQ2/H2 trong đề cương (sếp dán vào).
 2. Có làm H2b (so nguồn phản hồi) không: đóng góp lớn hơn, tốn khoảng 800 lượt Gemini và 1–2 tuần.
 3. Biên tương đương δ: 5 điểm % (cần ≥ 60 kịch bản) hay 10 điểm % (khoảng 30).
-4. Ngày bắt đầu và kết thúc giai đoạn 2, để thay "tuần 1–8" bằng ngày cụ thể.
+4. ~~Ngày bắt đầu và kết thúc giai đoạn 2.~~ Đã chốt 08/12: 14/12/2026–24/01/2027 (Mục 8).
