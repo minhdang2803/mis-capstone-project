@@ -1,0 +1,72 @@
+{
+  "n_scenarios": 40,
+  "excluded": [
+    7,
+    39
+  ],
+  "levels": {
+    "0": {
+      "n": 40,
+      "avoided": 12,
+      "errors": 0,
+      "mean_overhead_km": 0.137,
+      "median_latency_ms": 25.1,
+      "p95_latency_ms": 2304.0,
+      "mean_reflections_used": 0,
+      "scenarios_that_used_a_reflection": 0
+    },
+    "1": {
+      "n": 40,
+      "avoided": 34,
+      "errors": 0,
+      "mean_overhead_km": 1.033,
+      "median_latency_ms": 107.8,
+      "p95_latency_ms": 1771.6,
+      "mean_reflections_used": 0.7,
+      "scenarios_that_used_a_reflection": 28
+    },
+    "2": {
+      "n": 40,
+      "avoided": 35,
+      "errors": 0,
+      "mean_overhead_km": 1.197,
+      "median_latency_ms": 110.2,
+      "p95_latency_ms": 1542.4,
+      "mean_reflections_used": 0.82,
+      "scenarios_that_used_a_reflection": 28
+    },
+    "3": {
+      "n": 40,
+      "avoided": 35,
+      "errors": 0,
+      "mean_overhead_km": 1.183,
+      "median_latency_ms": 108.1,
+      "p95_latency_ms": 1915.8,
+      "mean_reflections_used": 0.9,
+      "scenarios_that_used_a_reflection": 28
+    }
+  },
+  "pairs": {
+    "0-1": {
+      "only_higher": 22,
+      "only_lower": 0,
+      "p": 4.76837158203125e-07,
+      "significant": true
+    },
+    "1-2": {
+      "only_higher": 1,
+      "only_lower": 0,
+      "p": 1.0,
+      "significant": false
+    },
+    "2-3": {
+      "only_higher": 0,
+      "only_lower": 0,
+      "p": 1.0,
+      "significant": false
+    }
+  },
+  "clean": true,
+  "h2_supported": true,
+  "k2_matches_rq1": true
+}

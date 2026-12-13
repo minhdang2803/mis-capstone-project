@@ -1,0 +1,45 @@
+{
+  "scenarios": 42,
+  "feasible_scenarios": 42,
+  "runs": 1,
+  "max_reflections": 0,
+  "gemini_model": "gemini-3.1-flash-lite",
+  "osrm_server": "http://localhost:5001",
+  "strict_perception": true,
+  "systems": {
+    "B1_OSRM": {
+      "n_rows": 42,
+      "errors": 0,
+      "avoidance_rate_pct_all": 0.0,
+      "avoidance_rate_pct_feasible": 0.0,
+      "avoidance_rate_pct_sd_across_runs": 0.0,
+      "mean_overhead_km": 0.0,
+      "mean_latency_ms": 5.445238095238095,
+      "p95_latency_ms": 10.7,
+      "pct_under_latency_target": 100.0,
+      "mean_reflections": null,
+      "extraction_precision": null,
+      "extraction_recall": null,
+      "grounding_accuracy": null,
+      "perception_sources": []
+    },
+    "PROPOSED": {
+      "n_rows": 42,
+      "errors": 5,
+      "avoidance_rate_pct_all": 26.190476190476193,
+      "avoidance_rate_pct_feasible": 26.190476190476193,
+      "avoidance_rate_pct_sd_across_runs": 0.0,
+      "mean_overhead_km": 0.11389189189189189,
+      "mean_latency_ms": 49305.68918918919,
+      "p95_latency_ms": 60502.1,
+      "pct_under_latency_target": 72.97297297297297,
+      "mean_reflections": 0,
+      "extraction_precision": 0.9420810810810811,
+      "extraction_recall": 0.9459459459459459,
+      "grounding_accuracy": 0.9414324324324325,
+      "perception_sources": [
+        "gemini"
+      ]
+    }
+  }
+}
