@@ -102,21 +102,35 @@ def mcnemar_min_discordant(alpha):
     return m
 
 
+_REJECT_CACHE = {}
+
+
+def _reject_set(m, alpha):
+    """b values (0..m) for which the exact two-sided McNemar test rejects, given m discordant pairs."""
+    key = (m, alpha)
+    if key not in _REJECT_CACHE:
+        _REJECT_CACHE[key] = [b for b in range(m + 1) if _mcnemar_p(b, m - b) < alpha]
+    return _REJECT_CACHE[key]
+
+
 def mcnemar_power(n, p_only_higher, p_only_lower, alpha):
-    """Exact power of the two-sided McNemar test for n pairs (cell probabilities of the two discordant cells)."""
+    """Exact power of the two-sided McNemar test for n pairs (cell probabilities of the two discordant cells).
+    Only discordant counts within 8 standard deviations of the mean carry probability mass worth summing."""
     pd = p_only_higher + p_only_lower
     if not 0 <= pd <= 1:
         raise ValueError("discordant probabilities must sum to at most 1")
     if pd == 0:
         return 0.0
     share = p_only_higher / pd
+    sd = math.sqrt(n * pd * (1 - pd))
+    lo = max(1, int(n * pd - 8 * sd))
+    hi = min(n, int(n * pd + 8 * sd) + 1)
     power = 0.0
-    for m in range(1, n + 1):
+    for m in range(lo, hi + 1):
         pm = float(stats.binom.pmf(m, n, pd))
-        if pm < 1e-12:
-            continue
-        reject = sum(float(stats.binom.pmf(b, m, share)) for b in range(m + 1) if _mcnemar_p(b, m - b) < alpha)
-        power += pm * reject
+        rej = _reject_set(m, alpha)
+        if rej:
+            power += pm * float(stats.binom.pmf(rej, m, share).sum())
     return power
 
 
