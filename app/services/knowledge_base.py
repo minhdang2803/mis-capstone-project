@@ -90,6 +90,22 @@ class KBEntry:
         }
 
 
+def corridor_distance_m(point: Tuple[float, float], a: Tuple[float, float], b: Tuple[float, float]) -> float:
+    """Distance in metres from `point` to the segment a-b (local equirectangular projection, fine at city scale)."""
+    import math
+
+    lat0 = math.radians((a[0] + b[0]) / 2)
+
+    def xy(p: Tuple[float, float]) -> Tuple[float, float]:
+        return ((p[1] - a[1]) * 111320.0 * math.cos(lat0), (p[0] - a[0]) * 110540.0)
+
+    px, py = xy(point)
+    bx, by = xy(b)
+    seg2 = bx * bx + by * by
+    t = 0.0 if seg2 == 0 else max(0.0, min(1.0, (px * bx + py * by) / seg2))
+    return math.hypot(px - t * bx, py - t * by)
+
+
 @dataclass
 class Lookup:
     hit: bool
@@ -172,15 +188,30 @@ class KnowledgeBase:
         level = settings.KB_MAX_RELIABILITY if max_reliability is None else max_reliability
         return [e for e in self.entries if e.is_live(now, level)]
 
-    def lookup(self, streets: List[str], now: datetime, max_reliability: Optional[int] = None) -> Lookup:
-        """Hit only when there is at least one street and every street has a live approved entry.
-        Several live entries for one street: the newest report wins, then the better reliability."""
+    def _live_by_street(self, now: datetime, max_reliability: Optional[int]) -> Dict[str, KBEntry]:
         live: Dict[str, KBEntry] = {}
         for e in self.live_entries(now, max_reliability):
             key = fold_key(e.street)
             best = live.get(key)
             if best is None or (parse_time(e.posted_at), -e.reliability) > (parse_time(best.posted_at), -best.reliability):
                 live[key] = e
+        return live
+
+    def near(self, origin: Tuple[float, float], destination: Tuple[float, float], now: datetime,
+             margin_m: float = 1000.0, max_reliability: Optional[int] = None) -> List[Dict[str, Any]]:
+        """Realtime mode (not wired into Perception yet): live approved hazards whose circle comes within
+        `margin_m` of the straight origin-destination corridor. Needs no news text, so an expired entry simply
+        stops being returned. margin_m is a proposal to confirm."""
+        out = []
+        for e in self._live_by_street(now, max_reliability).values():
+            if corridor_distance_m((e.lat, e.lon), origin, destination) <= margin_m + e.radius_m:
+                out.append(e.to_hazard())
+        return out
+
+    def lookup(self, streets: List[str], now: datetime, max_reliability: Optional[int] = None) -> Lookup:
+        """Hit only when there is at least one street and every street has a live approved entry.
+        Several live entries for one street: the newest report wins, then the better reliability."""
+        live = self._live_by_street(now, max_reliability)
         wanted: List[str] = []
         for s in streets:
             k = fold_key(s)

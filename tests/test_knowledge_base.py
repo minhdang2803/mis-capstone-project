@@ -145,3 +145,55 @@ def test_a_broken_kb_file_cannot_fail_a_run(state, tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "GOOGLE_API_KEY", "")
     monkeypatch.setattr(kb, "_KB", None)
     assert traffic_perception_agent(state)["perception_source"] == "gazetteer_fallback"
+
+
+# --- realtime corridor mode ------------------------------------------------------------------
+
+def test_corridor_distance_is_zero_on_the_segment_and_grows_away_from_it():
+    a, b = (10.80, 106.70), (10.80, 106.80)
+    assert kb.corridor_distance_m((10.80, 106.75), a, b) < 1.0
+    d_north = kb.corridor_distance_m((10.81, 106.75), a, b)
+    assert 1000 < d_north < 1200                        # 0.01 degree of latitude is about 1.1 km
+    assert kb.corridor_distance_m((10.80, 106.60), a, b) > 10000   # beyond the end: distance to the end point
+
+
+def test_near_returns_live_hazards_in_the_corridor_and_drops_expired_ones(tmp_path):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    approved(base, "Quốc Hương", lat=10.8005, lon=106.75)    # on the corridor
+    approved(base, "Xa Xôi", lat=10.90, lon=106.75)          # about 11 km off
+    o, d = (10.80, 106.70), (10.80, 106.80)
+    got = base.near(o, d, T0)
+    assert [h["street"] for h in got] == ["Quốc Hương"]
+    assert base.near(o, d, T0 + timedelta(hours=7)) == []     # expired: the route returns to normal
+
+
+# --- the offline RQ3 experiments (scripts/run_rq3_kb.py) --------------------------------------
+
+def test_expiry_experiment_invariants_hold_on_the_real_scenarios():
+    import argparse
+    import os
+    import sys
+
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import run_rq3_kb as rq3
+
+    args = argparse.Namespace(scenarios=os.path.join(root, "data", "scenarios_v2.json"), margin_m=1000.0)
+    res = rq3.expiry(args)
+    assert res["invisible_before_approval"] == res["n"] and res["gone_after_ttl"] == res["n"]
+    assert res["gt_hazards_returned_after_approval"] <= res["gt_hazards_total"]
+
+
+def test_hitrate_leave_one_event_out_never_exceeds_the_self_seeded_rate():
+    import argparse
+    import os
+    import sys
+
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import run_rq3_kb as rq3
+
+    args = argparse.Namespace(scenarios=os.path.join(root, "data", "scenarios_v2.json"),
+                              candidates=os.path.join(root, "data", "news_candidates.json"))
+    res = rq3.hitrate(args)
+    assert res["hit_leave_one_event_out"] <= res["hit_self_seeded"] <= res["n"] == 42
