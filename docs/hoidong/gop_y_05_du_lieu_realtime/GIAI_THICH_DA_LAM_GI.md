@@ -25,7 +25,7 @@ Trên nhánh `claude/rq3-kb` (chưa review, chưa merge), `scripts/run_rq3_kb.py
 - `BAN_SAO_RQ3_PRELIM_2026-12-14.md` (bản sao, nguồn trên nhánh `claude/rq3-kb`), `rq3_e1b_hitrate.json`, `rq3_e3_expiry.json`.
 - Mã: nhánh `claude/rq3-kb`: `app/services/knowledge_base.py`, `scripts/run_rq3_kb.py`.
 
-## Kết quả E1 và E4 (chạy 15/12/2026 ở máy nhà, OSRM thật, 0 lượt Gemini)
+## Kết quả E1 và E4 (15/12/2026, do Claude Code chạy trên máy nhà, OSRM thật, 0 lượt Gemini)
 Lệnh: KB nạp từ cache 42 ca (77 mục), `PERCEPTION_CACHE_DIR` trỏ cache cũ, khóa giả `cache-only`, `--allow-fallback`. Không dòng nào có `perception_source = gazetteer_fallback` (28 dòng `kb`, 14 dòng `gemini` = đọc từ cache, 0 lỗi).
 
 **E4, không thoái lui.** PROPOSED qua KB: 35/42 an toàn (83,3%), B1 0/42. Từng ca trùng khớp với `data/results_rq2c_k2.csv` (0 ca khác kết quả). Trúng KB 28/42 (cao hơn 26/42 của E1b vì KB nạp từ chính 42 ca; đây là cận trên, không phải khả năng tổng quát).
@@ -33,4 +33,6 @@ Lưu ý: E4 là kiểm tra vòng tròn (KB nạp từ chính cache của 42 ca),
 
 **E1, độ trễ.** Trung vị: dòng trúng KB 88,8 ms (28 ca, trung bình 198,6 ms); dòng đọc cache 134,2 ms (14 ca, trung bình 744,2 ms). Cả hai nhánh đều là đọc từ ổ đĩa, chưa có lời gọi Gemini thật, nên đây **không** phải so sánh "KB so với Gemini". Độ trễ Gemini thật lấy từ lần chạy đóng băng: trung vị 2,0 s, p95 15,1 s. Đọc đúng: KB bỏ được bước gọi LLM, phần còn lại là định tuyến và vòng phản chiếu (p95 của cả lượt chạy này 1344 ms, nhưng đo khi cache ấm).
 
-**Chưa rõ:** ngoài lệnh trên còn có tệp `results_rq3_c3_20261215.csv` (cùng 35/42 nhưng trúng KB 36/42). Cấu hình của lần chạy c3 chưa được ghi lại ở đây nên chưa dùng làm bằng chứng.
+**Mốc thời gian (giờ VN):** 00:17:30 dựng KB (`kb_seed_20261215.jsonl`); 00:17:50 chạy xong (khoảng 20 giây), ghi `results_rq3_c2_20261215.csv`. Đây là lần Claude Code chạy trong phiên của nó, không phải lần dán lệnh ở terminal (lần đó thất bại vì khóa giả và đường dẫn cache). KB seed hết hạn TTL 6 giờ lúc khoảng 06:17 cùng ngày, muốn chạy lại phải dựng lại KB.
+
+**c3 (00:24:09):** `results_rq3_c3_20261215.csv` chạy sau khi Claude Code sửa bộ trích xuất của KB (35/42 như c2, trúng KB 36/42 thay vì 28/42). Phần sửa này nằm trên nhánh `claude/rq3-kb`, chưa review, và đổi hành vi truy vấn KB nên c3 là cấu hình khác c2. Báo cáo c2 là lần chạy đã ghi cấu hình; c3 chỉ dùng sau khi review diff của bộ trích xuất.
