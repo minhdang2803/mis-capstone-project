@@ -23,5 +23,6 @@ Perception trích 80 vùng ngập từ 41 kịch bản (1 kịch bản không c�
 - Chỉ đo 80 vùng của một hệ thống; khoảng tin cậy còn rộng (tới 6,8%).
 - "Không có trong bài" không luôn là lỗi: viết tắt hay đổi cách viết có thể khiến một tên đúng bị đánh dấu sai; các dòng bị đánh dấu đã được đọc tay ở trên.
 - Chưa đo ngược chiều (bài có vùng ngập mà Perception bỏ sót): đó là recall, đã nằm trong số liệu RQ1 (0,95).
+- Một tên đường chỉ là một phần nguyên từ của tên dài hơn trong bài (ví dụ "Quốc" trong "Quốc Hương") vẫn được tính là có trong bài, nên kiểm tra có thể bỏ sót loại lỗi này.
 - Kiểm tra khung giờ lỏng, và vùng độ sâu chỉ có 4 mẫu.
 - Chưa so với B2 hoặc B1+: cần thêm khoảng 42 lượt Gemini cho mỗi hệ thống và cần bạn đồng ý.
