@@ -45,3 +45,12 @@ Kết quả có hai cách chấm: theo bán kính đang thử (`matched`) và th
 ## 4. Người duyệt thứ hai (không cần máy)
 Gửi hai phiếu `docs/review/review_20261214_step1_blind.csv` và `review_20261214_step2_verify.csv` (nhánh
 `claude/rq2-analysis-tools`). Giữ lại file `_ANSWER_KEY_author_only.csv`. Khi có phiếu đã điền: `scripts/score_review.py`.
+
+## 5. Góp ý 4: sự cố khác ngoài ngập và ràng buộc một chiều (không gọi LLM)
+```
+cd $R   # nhánh claude/hoi-dong-28-12
+$R/.venv/bin/python scripts/other_hazards_routing.py --scenarios data/scenarios_v2.json --n 10 \
+    --out data/other_hazards_routing_20261215.json
+```
+Phần 1: 10 vùng sự cố TỔNG HỢP (tai nạn 150 m, cấm đường 250 m, đều là giả định) đặt ở giữa đường ngắn nhất, chỉ kiểm tầng định tuyến.
+Phần 2: so đường A→B với B→A cho 42 kịch bản để xem OSRM có áp dụng đường một chiều không.

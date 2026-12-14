@@ -2,7 +2,8 @@
 
 Script: `scripts/hallucination_metric.py`. Dữ liệu thô: `data/hallucination_cached_20261215.json`. 0 lượt Gemini
 (phát lại Perception từ cache, khoá giả, chế độ strict; thiếu cache sẽ dừng).
-Phạm vi: chỉ hệ thống đề xuất, 42 kịch bản bộ chính (cache RQ2). B1+, B2, B2+ và bộ giữ riêng chưa được đo.
+Nguồn: cache Perception `.perception_cache_rq2` (42 mục, mỗi mục là một phản hồi của Gemini cho một kịch bản, tạo ngày 08/12/2026 trong đợt chạy thử RQ2).
+Phạm vi: chỉ hệ thống đề xuất, 42 kịch bản bộ chính. "80" là số vùng ngập Perception trích ra (ground truth của 42 kịch bản có 74 vùng), không phải số ca. B1+, B2, B2+ và bộ giữ riêng chưa được đo.
 
 ## Kết quả
 Perception trích 80 vùng ngập từ 41 kịch bản (1 kịch bản không có vùng nào).
