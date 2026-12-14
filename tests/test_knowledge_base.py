@@ -1,0 +1,147 @@
+"""Offline tests for the RQ3 knowledge base and its Perception hook (no network, no Gemini)."""
+import json
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from app.agents.perception import traffic_perception_agent
+from app.core.settings import settings
+from app.services import knowledge_base as kb
+
+T0 = datetime(2026, 12, 14, 8, 0, tzinfo=timezone.utc)
+
+
+def hz(street, lat=10.85, lon=106.75, reason="mưa lớn", radius=350.0):
+    return {"street": street, "lat": lat, "lon": lon, "radius_m": radius, "reason": reason,
+            "depth_cm": 30, "severity": "ngập sâu", "ward": "Linh Đông", "district": "TP Thủ Đức"}
+
+
+def approved(base, street, now=T0, reliability=2, **kw):
+    e = base.add_pending(hz(street, **kw), posted_at=now.isoformat(), source_url="https://example.test/a")
+    base.approve(e.id, "tester", reliability, now)
+    return e
+
+
+def test_fold_key_ignores_accents_case_and_prefix():
+    assert kb.fold_key("Đường Lý Tế Xuyên") == kb.fold_key("ly te xuyen") == "ly te xuyen"
+
+
+def test_pending_and_rejected_entries_never_reach_a_query(tmp_path):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    p = base.add_pending(hz("Quốc Hương"), T0.isoformat())
+    r = base.add_pending(hz("Đinh Bộ Lĩnh"), T0.isoformat())
+    base.reject(r.id, "tester", T0)
+    assert not base.lookup(["Quốc Hương"], T0).hit
+    assert not base.lookup(["Đinh Bộ Lĩnh"], T0).hit
+    base.approve(p.id, "tester", 2, T0)
+    assert base.lookup(["Quốc Hương"], T0).hit
+
+
+def test_entries_expire_with_the_ttl_of_their_cause(tmp_path):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    approved(base, "Quốc Hương", reason="mưa lớn")
+    approved(base, "Nguyễn Hữu Cảnh", reason="triều cường dâng cao")
+    after_7h = T0 + timedelta(hours=7)
+    assert not base.lookup(["Quốc Hương"], after_7h).hit            # rain: 6 h
+    assert base.lookup(["Nguyễn Hữu Cảnh"], after_7h).hit            # tide: 12 h
+    assert not base.lookup(["Nguyễn Hữu Cảnh"], T0 + timedelta(hours=13)).hit
+    assert base.lookup(["Quốc Hương"], T0 + timedelta(hours=5, minutes=59)).hit
+
+
+def test_a_query_is_a_hit_only_when_every_street_is_covered(tmp_path):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    approved(base, "Quốc Hương")
+    res = base.lookup(["Quốc Hương", "Đinh Bộ Lĩnh"], T0)
+    assert not res.hit and res.hazards == [] and res.missing == ["dinh bo linh"]
+    assert not base.lookup([], T0).hit  # no street found: never a hit
+
+
+def test_reliability_filter_and_newest_report_wins(tmp_path):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    approved(base, "Quốc Hương", reliability=3)
+    assert not base.lookup(["Quốc Hương"], T0).hit                   # level 3 is below the default cut-off (2)
+    approved(base, "Quốc Hương", now=T0, reliability=2, lat=10.1)
+    approved(base, "Quốc Hương", now=T0 + timedelta(hours=1), reliability=2, lat=10.2)
+    res = base.lookup(["Quốc Hương"], T0 + timedelta(hours=2))
+    assert res.hit and res.hazards[0]["lat"] == 10.2
+
+
+def test_hazard_shape_matches_what_perception_builds(tmp_path):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    approved(base, "Quốc Hương", lat=10.8, lon=106.7, radius=300.0)
+    h = base.lookup(["Quốc Hương"], T0).hazards[0]
+    assert (h["street"], h["lat"], h["lon"], h["radius_m"]) == ("Quốc Hương", 10.8, 106.7, 300.0)
+    assert h["geocode_source"] == "kb" and h["severity"] == "ngập sâu"
+
+
+def test_save_load_roundtrip_and_broken_lines_are_skipped(tmp_path):
+    path = tmp_path / "kb.jsonl"
+    base = kb.KnowledgeBase(str(path))
+    e = approved(base, "Quốc Hương")
+    base.save()
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("not json\n" + json.dumps({"unexpected": 1}) + "\n")
+    again = kb.KnowledgeBase(str(path))
+    assert [x.id for x in again.entries] == [e.id] and again.lookup(["Quốc Hương"], T0).hit
+    assert kb.KnowledgeBase(str(tmp_path / "missing.jsonl")).entries == []  # missing file = empty KB
+
+
+def test_rule_extractor_finds_a_street_in_a_flood_sentence():
+    streets = kb.extract_query_streets("Mưa lớn khiến đường Quốc Hương ngập sâu chiều nay, TPHCM.")
+    assert "Quốc Hương" in streets
+
+
+# --- the Perception hook ---------------------------------------------------------------------
+
+@pytest.fixture
+def state():
+    return {"scenario_id": 1, "user_query": "", "news_context": "Mưa lớn khiến đường Quốc Hương ngập sâu, TPHCM.",
+            "origin": [10.77, 106.69], "destination": [10.73, 106.72], "perceived_hazards": [], "avoid_points": [],
+            "current_route": None, "reflection_count": 0, "max_reflections": 2, "is_safe": False, "violations": [],
+            "waypoints": [], "logs": [], "should_retry": False, "detours": {}, "history": [], "best_attempt": None,
+            "perception_source": "none", "strict_perception": False, "detour_strategy": "ring"}
+
+
+@pytest.fixture
+def kb_file(tmp_path, monkeypatch):
+    path = tmp_path / "kb.jsonl"
+    monkeypatch.setattr(settings, "KB_PATH", str(path))
+    monkeypatch.setattr(settings, "GOOGLE_API_KEY", "")  # no Gemini in tests
+    monkeypatch.setattr(kb, "_KB", None)
+    base = kb.KnowledgeBase(str(path))
+    now = datetime.now(timezone.utc)
+    approved(base, "Quốc Hương", now=now, lat=10.123, lon=106.456)
+    base.save()
+    return path
+
+
+def test_flag_off_leaves_perception_exactly_as_before(state, kb_file, monkeypatch):
+    monkeypatch.setattr(settings, "KB_ENABLED", False)
+    out = traffic_perception_agent(state)
+    assert out["perception_source"] == "gazetteer_fallback"
+    assert all(h.get("geocode_source") != "kb" for h in out["avoid_points"])
+
+
+def test_flag_on_hit_skips_the_llm_and_uses_the_stored_hazard(state, kb_file, monkeypatch):
+    monkeypatch.setattr(settings, "KB_ENABLED", True)
+    out = traffic_perception_agent(state)
+    assert out["perception_source"] == "kb"
+    assert [(h["street"], h["lat"], h["lon"]) for h in out["avoid_points"]] == [("Quốc Hương", 10.123, 106.456)]
+    assert out["perceived_hazards"] == out["avoid_points"]
+
+
+def test_flag_on_miss_takes_the_normal_path(state, kb_file, monkeypatch):
+    monkeypatch.setattr(settings, "KB_ENABLED", True)
+    state["news_context"] = "Mưa lớn khiến đường Quốc Hương và đường Đinh Bộ Lĩnh ngập sâu, TPHCM."
+    out = traffic_perception_agent(state)
+    assert out["perception_source"] == "gazetteer_fallback"  # Đinh Bộ Lĩnh is not in the KB: no mixing
+
+
+def test_a_broken_kb_file_cannot_fail_a_run(state, tmp_path, monkeypatch):
+    bad = tmp_path / "kb.jsonl"
+    bad.write_text("garbage\n", encoding="utf-8")
+    monkeypatch.setattr(settings, "KB_PATH", str(bad))
+    monkeypatch.setattr(settings, "KB_ENABLED", True)
+    monkeypatch.setattr(settings, "GOOGLE_API_KEY", "")
+    monkeypatch.setattr(kb, "_KB", None)
+    assert traffic_perception_agent(state)["perception_source"] == "gazetteer_fallback"

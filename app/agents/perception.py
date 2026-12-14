@@ -5,7 +5,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.core.settings import settings
 from app.models.state import AgentState
-from app.services import perception_cache
+from app.services import knowledge_base, perception_cache
 from app.services.llm import LLMDailyQuotaExhausted, invoke_with_retry
 from app.services.geocoding_service import HCMC_STREET_GAZETTEER, geocode_street, name_in_text
 
@@ -79,6 +79,17 @@ def traffic_perception_agent(state: AgentState) -> AgentState:
         state["avoid_points"] = []
         logs.append("  [!] Warning: Empty news_context, nothing to extract.")
         return state
+
+    # RQ3: knowledge base first. A hit needs every street of the news to have a live, approved entry; then
+    # no LLM call is made. Off by default (settings.KB_ENABLED), so the frozen RQ1 behaviour is unchanged.
+    if settings.KB_ENABLED:
+        kb_result = knowledge_base.try_lookup(news_text)
+        if kb_result.hit:
+            state["perceived_hazards"] = kb_result.hazards
+            state["avoid_points"] = kb_result.hazards
+            state["perception_source"] = "kb"
+            logs.append(f"  -> [Knowledge Base] hit: {len(kb_result.hazards)} live approved hazards, no LLM call.")
+            return state
 
     if strict and not settings.GOOGLE_API_KEY:
         raise PerceptionError("strict perception requires GOOGLE_API_KEY / GEMINI_API_KEY")

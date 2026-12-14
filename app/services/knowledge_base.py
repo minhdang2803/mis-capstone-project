@@ -1,0 +1,220 @@
+"""
+Knowledge base of reviewed flood reports (RQ3 prototype, docs/RQ3_KB_DESIGN.md).
+
+Why: the Perception agent is the only LLM call, and it re-extracts the same reviewed news on every
+query. The KB stores reviewed hazards with their source, posting time, reliability and an expiry, so
+a query whose streets are all covered by live, approved entries skips the LLM, and an expired report
+stops being avoided.
+
+Rules fixed in the design:
+  * only `approved` entries are ever used; `pending` and `rejected` never reach a query;
+  * a query is a KB hit only when the rules find at least one street and EVERY street has a live,
+    approved entry; otherwise the whole query goes down the normal Gemini path (no mixing);
+  * an entry is live while now < expires_at, and its reliability is within the configured level.
+
+Off by default (settings.KB_ENABLED = false), so the frozen RQ1 behaviour is untouched. A broken or
+unreadable KB file is treated as empty; the KB can never fail a run. Time is always passed in, so
+tests and experiments can use a fake clock.
+"""
+import json
+import os
+import tempfile
+import unicodedata
+import uuid
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional, Tuple
+
+from app.core.settings import settings
+
+PENDING, APPROVED, REJECTED = "pending", "approved", "rejected"
+
+
+def fold_key(name: str) -> str:
+    """Accent-free, lower-case street key without the 'đường/phố/tuyến' prefix."""
+    text = unicodedata.normalize("NFD", (name or "").lower().replace("đ", "d"))
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
+    text = " ".join(text.split())
+    for prefix in ("duong ", "pho ", "tuyen "):
+        if text.startswith(prefix):
+            text = text[len(prefix):]
+    return text
+
+
+def parse_time(value: str) -> datetime:
+    dt = datetime.fromisoformat(value)
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def ttl_hours(reason: Optional[str]) -> float:
+    """Default time-to-live from the stated cause (tide floods last longer than rain floods)."""
+    return settings.KB_TTL_TIDE_H if "trieu" in fold_key(reason or "") else settings.KB_TTL_DEFAULT_H
+
+
+@dataclass
+class KBEntry:
+    street: str
+    lat: float
+    lon: float
+    posted_at: str
+    expires_at: str
+    radius_m: float = settings.DEFAULT_HAZARD_RADIUS_M
+    ward: Optional[str] = None
+    district: Optional[str] = None
+    location_description: Optional[str] = None
+    depth_cm: Optional[float] = None
+    severity: Optional[str] = None
+    reason: Optional[str] = None
+    time_window: Optional[str] = None
+    source_url: Optional[str] = None
+    outlet: Optional[str] = None
+    excerpt: Optional[str] = None
+    reliability: int = 3  # 1 official or >= 2 sources, 2 one major outlet, 3 social or unchecked
+    review_status: str = PENDING
+    reviewer: Optional[str] = None
+    reviewed_at: Optional[str] = None
+    id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
+
+    def is_live(self, now: datetime, max_reliability: int) -> bool:
+        return (self.review_status == APPROVED and self.reliability <= max_reliability
+                and now < parse_time(self.expires_at))
+
+    def to_hazard(self) -> Dict[str, Any]:
+        """Same shape as the hazards Perception builds, so Reasoning and Reflector see no difference."""
+        return {
+            "street": self.street, "lat": self.lat, "lon": self.lon, "radius_m": self.radius_m,
+            "geocode_source": "kb", "ward": self.ward, "district": self.district,
+            "location_description": self.location_description, "depth_cm": self.depth_cm,
+            "time_window": self.time_window, "severity": self.severity, "reason": self.reason,
+            "kb_id": self.id,
+        }
+
+
+@dataclass
+class Lookup:
+    hit: bool
+    hazards: List[Dict[str, Any]]
+    missing: List[str]  # streets of the query with no live approved entry
+
+
+class KnowledgeBase:
+    def __init__(self, path: str):
+        self.path = path
+        self.entries: List[KBEntry] = []
+        self._load()
+
+    # --- storage ---------------------------------------------------------------------------
+    def _load(self) -> None:
+        self.entries = []
+        try:
+            with open(self.path, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        self.entries.append(KBEntry(**json.loads(line)))
+                    except (ValueError, TypeError):
+                        continue  # a broken line is skipped, never fatal
+        except OSError:
+            pass
+
+    def save(self) -> None:
+        """Atomic rewrite of the whole file."""
+        folder = os.path.dirname(os.path.abspath(self.path))
+        os.makedirs(folder, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=folder, suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                for e in self.entries:
+                    f.write(json.dumps(asdict(e), ensure_ascii=False) + "\n")
+            os.replace(tmp, self.path)
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+
+    # --- review workflow -------------------------------------------------------------------
+    def add_pending(self, hazard: Dict[str, Any], posted_at: str, *, source_url: Optional[str] = None,
+                    outlet: Optional[str] = None, excerpt: Optional[str] = None) -> KBEntry:
+        """New entries are always pending; they influence nothing until a person approves them."""
+        entry = KBEntry(
+            street=hazard["street"], lat=float(hazard["lat"]), lon=float(hazard["lon"]),
+            radius_m=float(hazard.get("radius_m") or settings.DEFAULT_HAZARD_RADIUS_M),
+            ward=hazard.get("ward"), district=hazard.get("district"),
+            location_description=hazard.get("location_description"), depth_cm=hazard.get("depth_cm"),
+            severity=hazard.get("severity"), reason=hazard.get("reason"), time_window=hazard.get("time_window"),
+            source_url=source_url, outlet=outlet, excerpt=excerpt, posted_at=posted_at,
+            expires_at=(parse_time(posted_at) + timedelta(hours=ttl_hours(hazard.get("reason")))).isoformat(),
+        )
+        self.entries.append(entry)
+        return entry
+
+    def _get(self, entry_id: str) -> KBEntry:
+        for e in self.entries:
+            if e.id == entry_id:
+                return e
+        raise KeyError(entry_id)
+
+    def approve(self, entry_id: str, reviewer: str, reliability: int, now: datetime) -> KBEntry:
+        if reliability not in (1, 2, 3):
+            raise ValueError("reliability must be 1, 2 or 3")
+        e = self._get(entry_id)
+        e.review_status, e.reviewer, e.reliability, e.reviewed_at = APPROVED, reviewer, reliability, now.isoformat()
+        return e
+
+    def reject(self, entry_id: str, reviewer: str, now: datetime) -> KBEntry:
+        e = self._get(entry_id)
+        e.review_status, e.reviewer, e.reviewed_at = REJECTED, reviewer, now.isoformat()
+        return e
+
+    # --- query -----------------------------------------------------------------------------
+    def live_entries(self, now: datetime, max_reliability: Optional[int] = None) -> List[KBEntry]:
+        level = settings.KB_MAX_RELIABILITY if max_reliability is None else max_reliability
+        return [e for e in self.entries if e.is_live(now, level)]
+
+    def lookup(self, streets: List[str], now: datetime, max_reliability: Optional[int] = None) -> Lookup:
+        """Hit only when there is at least one street and every street has a live approved entry.
+        Several live entries for one street: the newest report wins, then the better reliability."""
+        live: Dict[str, KBEntry] = {}
+        for e in self.live_entries(now, max_reliability):
+            key = fold_key(e.street)
+            best = live.get(key)
+            if best is None or (parse_time(e.posted_at), -e.reliability) > (parse_time(best.posted_at), -best.reliability):
+                live[key] = e
+        wanted: List[str] = []
+        for s in streets:
+            k = fold_key(s)
+            if k and k not in wanted:
+                wanted.append(k)
+        missing = [k for k in wanted if k not in live]
+        if not wanted or missing:
+            return Lookup(False, [], missing)
+        return Lookup(True, [live[k].to_hazard() for k in wanted], [])
+
+
+def extract_query_streets(text: str) -> List[str]:
+    """Streets named in the news text by the rule extractor of the collection layer (no LLM)."""
+    from app.ingestion import news_collector as nc  # lazy: the collector pulls in `requests`
+
+    sents = nc.sentences([p for p in text.splitlines() if p.strip()])
+    return nc.find_streets(sents, nc.load_gazetteer_names())
+
+
+_KB: Optional[Tuple[str, KnowledgeBase]] = None
+
+
+def get_kb() -> KnowledgeBase:
+    """Process-wide KB for the configured path (reloaded when the path setting changes)."""
+    global _KB
+    if _KB is None or _KB[0] != settings.KB_PATH:
+        _KB = (settings.KB_PATH, KnowledgeBase(settings.KB_PATH))
+    return _KB[1]
+
+
+def try_lookup(news_text: str, now: Optional[datetime] = None) -> Lookup:
+    """Perception's single entry point. Never raises: any failure is a miss."""
+    try:
+        streets = extract_query_streets(news_text)
+        return get_kb().lookup(streets, now or datetime.now(timezone.utc))
+    except Exception:
+        return Lookup(False, [], [])
