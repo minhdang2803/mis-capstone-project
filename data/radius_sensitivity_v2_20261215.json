@@ -1,0 +1,1334 @@
+{
+  "scenarios_file": "data/scenarios_v2.json",
+  "strategy": "ring",
+  "max_reflections": 2,
+  "oracle": true,
+  "radii": {
+    "250": {
+      "summary": {
+        "n": 42,
+        "feasible": 42,
+        "matched_all": 36,
+        "matched_feasible": 36,
+        "vs_std_all": 16,
+        "vs_std_feasible": 16,
+        "unsolved_matched_ids": [
+          1,
+          8,
+          11,
+          16,
+          18,
+          42
+        ]
+      },
+      "per_scenario": [
+        {
+          "id": 1,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 2.812,
+          "latency_ms": 816.8
+        },
+        {
+          "id": 2,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 1.7
+        },
+        {
+          "id": 3,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.063,
+          "latency_ms": 43.9
+        },
+        {
+          "id": 4,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 2.2
+        },
+        {
+          "id": 5,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 1.4
+        },
+        {
+          "id": 6,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 1.7
+        },
+        {
+          "id": 7,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.829,
+          "latency_ms": 153.3
+        },
+        {
+          "id": 8,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 2.069,
+          "latency_ms": 379.8
+        },
+        {
+          "id": 9,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.398,
+          "latency_ms": 66.9
+        },
+        {
+          "id": 10,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 3.2
+        },
+        {
+          "id": 11,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": -0.322,
+          "latency_ms": 486.0
+        },
+        {
+          "id": 12,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.231,
+          "latency_ms": 3.9
+        },
+        {
+          "id": 13,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 3.003,
+          "latency_ms": 225.2
+        },
+        {
+          "id": 14,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.103,
+          "latency_ms": 227.5
+        },
+        {
+          "id": 15,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.445,
+          "latency_ms": 79.1
+        },
+        {
+          "id": 16,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": -0.0,
+          "latency_ms": 660.6
+        },
+        {
+          "id": 17,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.119,
+          "latency_ms": 4.3
+        },
+        {
+          "id": 18,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 1.086,
+          "latency_ms": 717.0
+        },
+        {
+          "id": 19,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.231,
+          "latency_ms": 3.3
+        },
+        {
+          "id": 20,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 2.7
+        },
+        {
+          "id": 21,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.713,
+          "latency_ms": 77.1
+        },
+        {
+          "id": 22,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 1.946,
+          "latency_ms": 102.0
+        },
+        {
+          "id": 23,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 1.773,
+          "latency_ms": 80.0
+        },
+        {
+          "id": 24,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.602,
+          "latency_ms": 3.7
+        },
+        {
+          "id": 25,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.411,
+          "latency_ms": 241.0
+        },
+        {
+          "id": 26,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.245,
+          "latency_ms": 168.8
+        },
+        {
+          "id": 27,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.677,
+          "latency_ms": 3.6
+        },
+        {
+          "id": 28,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": -0.193,
+          "latency_ms": 74.8
+        },
+        {
+          "id": 29,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.054,
+          "latency_ms": 147.4
+        },
+        {
+          "id": 30,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.373,
+          "latency_ms": 87.8
+        },
+        {
+          "id": 31,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": -0.02,
+          "latency_ms": 3.8
+        },
+        {
+          "id": 32,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.849,
+          "latency_ms": 4.8
+        },
+        {
+          "id": 33,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.201,
+          "latency_ms": 4.2
+        },
+        {
+          "id": 34,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 3.1
+        },
+        {
+          "id": 35,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 3.7
+        },
+        {
+          "id": 36,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 3.3
+        },
+        {
+          "id": 37,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": -0.42,
+          "latency_ms": 3.4
+        },
+        {
+          "id": 38,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": -0.262,
+          "latency_ms": 4.0
+        },
+        {
+          "id": 39,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.078,
+          "latency_ms": 2.6
+        },
+        {
+          "id": 40,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.426,
+          "latency_ms": 61.8
+        },
+        {
+          "id": 41,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": -0.004,
+          "latency_ms": 55.2
+        },
+        {
+          "id": 42,
+          "radius_m": 250.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 1.254,
+          "latency_ms": 544.3
+        }
+      ]
+    },
+    "350": {
+      "summary": {
+        "n": 42,
+        "feasible": 42,
+        "matched_all": 37,
+        "matched_feasible": 37,
+        "vs_std_all": 29,
+        "vs_std_feasible": 29,
+        "unsolved_matched_ids": [
+          1,
+          3,
+          8,
+          16,
+          42
+        ]
+      },
+      "per_scenario": [
+        {
+          "id": 1,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 2.867,
+          "latency_ms": 1487.8
+        },
+        {
+          "id": 2,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 4.1
+        },
+        {
+          "id": 3,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 0.037,
+          "latency_ms": 445.6
+        },
+        {
+          "id": 4,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.515,
+          "latency_ms": 266.2
+        },
+        {
+          "id": 5,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.15,
+          "latency_ms": 238.9
+        },
+        {
+          "id": 6,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 3.2
+        },
+        {
+          "id": 7,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 2.793,
+          "latency_ms": 612.1
+        },
+        {
+          "id": 8,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 3.093,
+          "latency_ms": 616.5
+        },
+        {
+          "id": 9,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.061,
+          "latency_ms": 65.9
+        },
+        {
+          "id": 10,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 3.1
+        },
+        {
+          "id": 11,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 6.891,
+          "latency_ms": 171.6
+        },
+        {
+          "id": 12,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.231,
+          "latency_ms": 2.3
+        },
+        {
+          "id": 13,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.805,
+          "latency_ms": 146.8
+        },
+        {
+          "id": 14,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.44,
+          "latency_ms": 162.6
+        },
+        {
+          "id": 15,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.761,
+          "latency_ms": 55.5
+        },
+        {
+          "id": 16,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.0,
+          "latency_ms": 145.3
+        },
+        {
+          "id": 17,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.95,
+          "latency_ms": 100.4
+        },
+        {
+          "id": 18,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 3.43,
+          "latency_ms": 497.6
+        },
+        {
+          "id": 19,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.231,
+          "latency_ms": 3.1
+        },
+        {
+          "id": 20,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.467,
+          "latency_ms": 59.2
+        },
+        {
+          "id": 21,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 4.457,
+          "latency_ms": 209.5
+        },
+        {
+          "id": 22,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 1.83,
+          "latency_ms": 104.2
+        },
+        {
+          "id": 23,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 1.657,
+          "latency_ms": 75.1
+        },
+        {
+          "id": 24,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.602,
+          "latency_ms": 3.0
+        },
+        {
+          "id": 25,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.84,
+          "latency_ms": 107.7
+        },
+        {
+          "id": 26,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.515,
+          "latency_ms": 88.0
+        },
+        {
+          "id": 27,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.677,
+          "latency_ms": 1.9
+        },
+        {
+          "id": 28,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": -0.193,
+          "latency_ms": 45.2
+        },
+        {
+          "id": 29,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.626,
+          "latency_ms": 77.3
+        },
+        {
+          "id": 30,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.484,
+          "latency_ms": 39.1
+        },
+        {
+          "id": 31,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.741,
+          "latency_ms": 74.5
+        },
+        {
+          "id": 32,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.849,
+          "latency_ms": 1.5
+        },
+        {
+          "id": 33,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.201,
+          "latency_ms": 1.8
+        },
+        {
+          "id": 34,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 0,
+          "overhead_km": 0.0,
+          "latency_ms": 1.6
+        },
+        {
+          "id": 35,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 1.443,
+          "latency_ms": 2.4
+        },
+        {
+          "id": 36,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 1.256,
+          "latency_ms": 2.0
+        },
+        {
+          "id": 37,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": -0.42,
+          "latency_ms": 1.9
+        },
+        {
+          "id": 38,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.383,
+          "latency_ms": 206.4
+        },
+        {
+          "id": 39,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.23,
+          "latency_ms": 69.4
+        },
+        {
+          "id": 40,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": 0.428,
+          "latency_ms": 77.9
+        },
+        {
+          "id": 41,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": false,
+          "reflections": 1,
+          "overhead_km": -0.003,
+          "latency_ms": 74.4
+        },
+        {
+          "id": 42,
+          "radius_m": 350.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 1.254,
+          "latency_ms": 693.4
+        }
+      ]
+    },
+    "500": {
+      "summary": {
+        "n": 42,
+        "feasible": 38,
+        "matched_all": 29,
+        "matched_feasible": 29,
+        "vs_std_all": 37,
+        "vs_std_feasible": 34,
+        "unsolved_matched_ids": [
+          1,
+          3,
+          4,
+          7,
+          8,
+          12,
+          16,
+          18,
+          19,
+          26,
+          29,
+          30,
+          42
+        ]
+      },
+      "per_scenario": [
+        {
+          "id": 1,
+          "radius_m": 500.0,
+          "feasible": false,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 3.825,
+          "latency_ms": 1077.5
+        },
+        {
+          "id": 2,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.167,
+          "latency_ms": 56.2
+        },
+        {
+          "id": 3,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 1.196,
+          "latency_ms": 416.7
+        },
+        {
+          "id": 4,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 2.369,
+          "latency_ms": 843.5
+        },
+        {
+          "id": 5,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.15,
+          "latency_ms": 109.0
+        },
+        {
+          "id": 6,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 3.607,
+          "latency_ms": 49.1
+        },
+        {
+          "id": 7,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 3.736,
+          "latency_ms": 305.4
+        },
+        {
+          "id": 8,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 3.529,
+          "latency_ms": 614.1
+        },
+        {
+          "id": 9,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.325,
+          "latency_ms": 50.2
+        },
+        {
+          "id": 10,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.521,
+          "latency_ms": 46.2
+        },
+        {
+          "id": 11,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 6.891,
+          "latency_ms": 229.6
+        },
+        {
+          "id": 12,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 0.062,
+          "latency_ms": 673.2
+        },
+        {
+          "id": 13,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.708,
+          "latency_ms": 329.2
+        },
+        {
+          "id": 14,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.509,
+          "latency_ms": 137.0
+        },
+        {
+          "id": 15,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.1,
+          "latency_ms": 239.5
+        },
+        {
+          "id": 16,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": -0.0,
+          "latency_ms": 413.5
+        },
+        {
+          "id": 17,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.226,
+          "latency_ms": 49.6
+        },
+        {
+          "id": 18,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 0.571,
+          "latency_ms": 550.4
+        },
+        {
+          "id": 19,
+          "radius_m": 500.0,
+          "feasible": false,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.231,
+          "latency_ms": 433.7
+        },
+        {
+          "id": 20,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.499,
+          "latency_ms": 338.2
+        },
+        {
+          "id": 21,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 4.457,
+          "latency_ms": 274.9
+        },
+        {
+          "id": 22,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.787,
+          "latency_ms": 98.0
+        },
+        {
+          "id": 23,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.774,
+          "latency_ms": 81.6
+        },
+        {
+          "id": 24,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.602,
+          "latency_ms": 3.6
+        },
+        {
+          "id": 25,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.84,
+          "latency_ms": 80.0
+        },
+        {
+          "id": 26,
+          "radius_m": 500.0,
+          "feasible": false,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 1.032,
+          "latency_ms": 899.3
+        },
+        {
+          "id": 27,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.346,
+          "latency_ms": 193.5
+        },
+        {
+          "id": 28,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 0.697,
+          "latency_ms": 86.9
+        },
+        {
+          "id": 29,
+          "radius_m": 500.0,
+          "feasible": false,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 1.164,
+          "latency_ms": 1108.1
+        },
+        {
+          "id": 30,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": true,
+          "reflections": 2,
+          "overhead_km": 0.063,
+          "latency_ms": 693.2
+        },
+        {
+          "id": 31,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.741,
+          "latency_ms": 79.3
+        },
+        {
+          "id": 32,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 0.849,
+          "latency_ms": 3.4
+        },
+        {
+          "id": 33,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 3.124,
+          "latency_ms": 255.9
+        },
+        {
+          "id": 34,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 3.905,
+          "latency_ms": 95.9
+        },
+        {
+          "id": 35,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.44,
+          "latency_ms": 382.9
+        },
+        {
+          "id": 36,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 0,
+          "overhead_km": 1.256,
+          "latency_ms": 4.7
+        },
+        {
+          "id": 37,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": -0.036,
+          "latency_ms": 108.9
+        },
+        {
+          "id": 38,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.465,
+          "latency_ms": 184.6
+        },
+        {
+          "id": 39,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 1.104,
+          "latency_ms": 82.1
+        },
+        {
+          "id": 40,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": 2.017,
+          "latency_ms": 230.7
+        },
+        {
+          "id": 41,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": true,
+          "avoided_vs_std": true,
+          "reflections": 1,
+          "overhead_km": -0.006,
+          "latency_ms": 97.3
+        },
+        {
+          "id": 42,
+          "radius_m": 500.0,
+          "feasible": true,
+          "avoided_matched": false,
+          "avoided_vs_std": false,
+          "reflections": 2,
+          "overhead_km": 1.254,
+          "latency_ms": 585.5
+        }
+      ]
+    }
+  }
+}

@@ -13,16 +13,16 @@
 - [x] Bảng lực kiểm định, ghi chú Hạn chế và hallucination (đã đối chiếu: phần lớn có sẵn trong luận văn)
 
 ### Việc của bạn (máy nhà, cần OSRM)
-- [ ] Bật OSRM (`docker compose up -d osrm`)
-- [ ] Chạy kiểm 4 ca #1, #8, #16, #42 (`routing_ceiling.py`, `--out` mới)
-- [ ] Chạy độ nhạy bán kính (`radius_sensitivity.py`, `--out` mới)
+- [x] Bật OSRM (`docker compose up -d osrm`)
+- [x] Chạy kiểm 4 ca #1, #8, #16, #42 (`routing_ceiling.py`, `--out` mới)
+- [x] Chạy độ nhạy bán kính (`radius_sensitivity.py`, `--out` mới)
 - [ ] Chạy E1 và E4 (nhánh `claude/rq3-kb`, nạp KB ngay trước khi chạy)
 - [ ] Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền
 - [ ] Quyết định có chạy E2 hay không (khoảng 41 lượt Gemini, cần bạn đồng ý số lượt)
 
 ### Việc của Claude (sau khi bạn gửi kết quả)
-- [ ] Đọc kết quả 4 ca, ghi lý do từng ca
-- [ ] Phân tích độ nhạy bán kính
+- [x] Đọc kết quả 4 ca, ghi lý do từng ca
+- [x] Phân tích độ nhạy bán kính
 - [ ] Phân tích E1/E4 và cập nhật `docs/RQ3_PRELIM_2026-12-14.md`
 - [ ] Chấm phiếu người duyệt thứ hai
 - [ ] Kiểm tra bộ thu thập tin có đủ bài mới không
