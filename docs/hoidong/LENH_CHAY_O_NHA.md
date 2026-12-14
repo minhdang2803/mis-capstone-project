@@ -22,7 +22,8 @@ Chạy trong worktree của nhánh `claude/rq3-kb` (chứa module KB; chưa revi
 ```
 cd $R/.worktrees/rq3-kb
 $R/.venv/bin/python scripts/kb_build.py --out .knowledge_base/kb_seed_20261215.jsonl
-KB_ENABLED=true KB_PATH=.knowledge_base/kb_seed_20261215.jsonl PERCEPTION_CACHE_ENABLED=true \
+GOOGLE_API_KEY=cache-only GEMINI_API_KEY=cache-only \
+  KB_ENABLED=true KB_PATH=.knowledge_base/kb_seed_20261215.jsonl PERCEPTION_CACHE_ENABLED=true \
   PERCEPTION_CACHE_DIR=$R/.perception_cache_rq2 \
   $R/.venv/bin/python tests/run_rq1_experiment.py --scenarios data/scenarios_v2.json \
   --systems B1_OSRM,PROPOSED --max-reflections 2 --out data/results_rq3_c2_20261215.csv
@@ -31,6 +32,7 @@ KB_ENABLED=true KB_PATH=.knowledge_base/kb_seed_20261215.jsonl PERCEPTION_CACHE_
 - So với `data/results_rq2c_k2.csv` (ngân sách 2, cache ấm, 35/42).
 - Lưu ý khi đọc: KB nạp từ chính cache của 42 ca nên E4 chỉ là kiểm tra không thoái lui, không chứng minh KB tốt hơn.
 - `kb_build.py` cần mạng để geocode tên đường ngoài bảng 118 điểm.
+- Hai biến `GOOGLE_API_KEY=cache-only GEMINI_API_KEY=cache-only` là khóa giả: nếu có ca nào không có trong cache thì lệnh báo lỗi thay vì tiêu lượt Gemini. Nếu báo lỗi về khóa, dán lỗi cho Claude.
 - Nếu trong log thấy lệnh gọi Gemini bất ngờ, dừng lại và báo mình.
 
 ## 3. Góp ý 3: độ nhạy bán kính vùng ngập 250/350/500 m (không gọi LLM)
