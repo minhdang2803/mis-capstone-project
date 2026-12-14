@@ -11,6 +11,7 @@
 - [x] KB bản thử nghiệm: module, kiểm tra khi nạp, E1b, E3, test (nhánh `claude/rq3-kb`, chưa review)
 - [x] Script độ nhạy bán kính 250/350/500 m + test, chưa chạy với OSRM (`scripts/radius_sensitivity.py`, nhánh này)
 - [x] Bảng lực kiểm định, ghi chú Hạn chế và hallucination (đã đối chiếu: phần lớn có sẵn trong luận văn)
+- [x] Thước đo trực tiếp hallucination trên cache (góp ý 9): 1/80 tên đường, 1/6 phường, 1/4 độ sâu, 0/29 khung giờ không có trong bài (`scripts/hallucination_metric.py`)
 
 ### Việc của bạn (máy nhà, cần OSRM)
 - [x] Bật OSRM (`docker compose up -d osrm`)

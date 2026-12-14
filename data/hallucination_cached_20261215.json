@@ -1,0 +1,511 @@
+{
+  "scenarios_with_hazards": 41,
+  "hazards": 80,
+  "street_not_in_text": 1,
+  "street_not_in_text_ci95": [
+    0.0022,
+    0.0675
+  ],
+  "scenarios_with_street_not_in_text": 1,
+  "scenarios_ci95": [
+    0.0043,
+    0.126
+  ],
+  "scenario_ids_street_not_in_text": [
+    7
+  ],
+  "ward": {
+    "checked": 6,
+    "not_in_text": 1
+  },
+  "depth": {
+    "checked": 4,
+    "not_matched": 1
+  },
+  "time_window": {
+    "with_value": 29,
+    "ok": 29,
+    "fail": 0,
+    "unchecked_no_digit": 0
+  },
+  "rows": [
+    {
+      "street": "Lý Tế Xuyên",
+      "street_ok": true,
+      "time_window": "chiều tối 18-9",
+      "time_status": "ok",
+      "scenario_id": 1
+    },
+    {
+      "street": "Linh Đông",
+      "street_ok": true,
+      "time_window": "chiều tối 18-9",
+      "time_status": "ok",
+      "scenario_id": 1
+    },
+    {
+      "street": "Phan Huy Ích",
+      "street_ok": true,
+      "ward": "Tân Sơn",
+      "ward_ok": true,
+      "time_window": "đêm 22-9",
+      "time_status": "ok",
+      "scenario_id": 2
+    },
+    {
+      "street": "Xô Viết Nghệ Tĩnh",
+      "street_ok": true,
+      "time_window": "chiều tối 22-9",
+      "time_status": "ok",
+      "scenario_id": 3
+    },
+    {
+      "street": "Nguyễn Thái Sơn",
+      "street_ok": true,
+      "time_window": "chiều tối 7-10, giờ cao điểm",
+      "time_status": "ok",
+      "scenario_id": 4
+    },
+    {
+      "street": "Nguyễn Oanh",
+      "street_ok": true,
+      "time_window": "chiều tối 7-10, giờ cao điểm",
+      "time_status": "ok",
+      "scenario_id": 4
+    },
+    {
+      "street": "Phạm Đức Sơn",
+      "street_ok": true,
+      "scenario_id": 5
+    },
+    {
+      "street": "Phan Huy Ích",
+      "street_ok": true,
+      "ward": "Tân Sơn",
+      "ward_ok": true,
+      "depth_cm": 100.0,
+      "depth_ok": true,
+      "time_window": "rạng sáng 1/10",
+      "time_status": "ok",
+      "scenario_id": 6
+    },
+    {
+      "street": "Huỳnh Tấn Phát",
+      "street_ok": false,
+      "depth_cm": 30.0,
+      "depth_ok": false,
+      "scenario_id": 7
+    },
+    {
+      "street": "Võ Nguyên Giáp",
+      "street_ok": true,
+      "scenario_id": 8
+    },
+    {
+      "street": "Sinco",
+      "street_ok": true,
+      "scenario_id": 9
+    },
+    {
+      "street": "Lê Cơ",
+      "street_ok": true,
+      "scenario_id": 9
+    },
+    {
+      "street": "Phan Văn Hớn",
+      "street_ok": true,
+      "scenario_id": 9
+    },
+    {
+      "street": "Phan Huy Ích",
+      "street_ok": true,
+      "scenario_id": 9
+    },
+    {
+      "street": "Phạm Văn Chiêu",
+      "street_ok": true,
+      "scenario_id": 9
+    },
+    {
+      "street": "Phạm Văn Chiêu",
+      "street_ok": true,
+      "time_window": "sau khi mưa trút xuống khoảng 15 phút",
+      "time_status": "ok",
+      "scenario_id": 10
+    },
+    {
+      "street": "Phan Huy Ích",
+      "street_ok": true,
+      "time_window": "sau khi mưa trút xuống khoảng 15 phút",
+      "time_status": "ok",
+      "scenario_id": 10
+    },
+    {
+      "street": "Nguyễn Duy Trinh",
+      "street_ok": true,
+      "scenario_id": 11
+    },
+    {
+      "street": "Đỗ Xuân Hợp",
+      "street_ok": true,
+      "scenario_id": 11
+    },
+    {
+      "street": "các tuyến đường quanh chợ Thủ Đức",
+      "street_ok": true,
+      "scenario_id": 11
+    },
+    {
+      "street": "Kha Vạn Cân",
+      "street_ok": true,
+      "scenario_id": 12
+    },
+    {
+      "street": "Tô Ngọc Vân",
+      "street_ok": true,
+      "scenario_id": 12
+    },
+    {
+      "street": "Quốc Hương",
+      "street_ok": true,
+      "scenario_id": 12
+    },
+    {
+      "street": "Lê Văn Việt",
+      "street_ok": true,
+      "scenario_id": 12
+    },
+    {
+      "street": "Dương Đình Hội",
+      "street_ok": true,
+      "scenario_id": 12
+    },
+    {
+      "street": "Tây Hòa",
+      "street_ok": true,
+      "scenario_id": 12
+    },
+    {
+      "street": "Lê Văn Thọ",
+      "street_ok": true,
+      "scenario_id": 13
+    },
+    {
+      "street": "Phan Huy Ích",
+      "street_ok": true,
+      "scenario_id": 13
+    },
+    {
+      "street": "Phạm Văn Chiêu",
+      "street_ok": true,
+      "scenario_id": 13
+    },
+    {
+      "street": "Kha Vạn Cân",
+      "street_ok": true,
+      "scenario_id": 13
+    },
+    {
+      "street": "Đặng Thị Rành",
+      "street_ok": true,
+      "scenario_id": 13
+    },
+    {
+      "street": "Trần Xuân Soạn",
+      "street_ok": true,
+      "scenario_id": 14
+    },
+    {
+      "street": "Huỳnh Tấn Phát",
+      "street_ok": true,
+      "scenario_id": 14
+    },
+    {
+      "street": "Lê Văn Lương",
+      "street_ok": true,
+      "scenario_id": 14
+    },
+    {
+      "street": "Nguyễn Văn Khối",
+      "street_ok": true,
+      "time_window": "hơn 2 giờ đồng hồ",
+      "time_status": "ok",
+      "scenario_id": 15
+    },
+    {
+      "street": "Lã Xuân Oai",
+      "street_ok": true,
+      "scenario_id": 16
+    },
+    {
+      "street": "Lê Lợi",
+      "street_ok": true,
+      "time_window": "chiều ngày 15-8",
+      "time_status": "ok",
+      "scenario_id": 17
+    },
+    {
+      "street": "Điện Biên Phủ",
+      "street_ok": true,
+      "time_window": "chiều 1/6",
+      "time_status": "ok",
+      "scenario_id": 18
+    },
+    {
+      "street": "Nguyễn Hữu Cảnh",
+      "street_ok": true,
+      "time_window": "chiều 1/6",
+      "time_status": "ok",
+      "scenario_id": 18
+    },
+    {
+      "street": "Ung Văn Khiêm",
+      "street_ok": true,
+      "time_window": "chiều 1/6",
+      "time_status": "ok",
+      "scenario_id": 18
+    },
+    {
+      "street": "Nguyễn Văn Hưởng",
+      "street_ok": true,
+      "scenario_id": 19
+    },
+    {
+      "street": "Quốc Hương",
+      "street_ok": true,
+      "scenario_id": 19
+    },
+    {
+      "street": "Song Hành Xa lộ Hà Nội",
+      "street_ok": true,
+      "scenario_id": 19
+    },
+    {
+      "street": "Nguyễn Oanh",
+      "street_ok": true,
+      "scenario_id": 20
+    },
+    {
+      "street": "Nguyễn Hữu Cảnh",
+      "street_ok": true,
+      "scenario_id": 21
+    },
+    {
+      "street": "Nguyễn Hữu Cảnh",
+      "street_ok": true,
+      "scenario_id": 22
+    },
+    {
+      "street": "Ung Văn Khiêm",
+      "street_ok": true,
+      "scenario_id": 22
+    },
+    {
+      "street": "Nguyễn Xí",
+      "street_ok": true,
+      "scenario_id": 22
+    },
+    {
+      "street": "Bình Quới",
+      "street_ok": true,
+      "scenario_id": 22
+    },
+    {
+      "street": "Nguyễn Hữu Cảnh",
+      "street_ok": true,
+      "ward": "Phường 22",
+      "ward_ok": true,
+      "scenario_id": 23
+    },
+    {
+      "street": "Huỳnh Tấn Phát",
+      "street_ok": true,
+      "scenario_id": 24
+    },
+    {
+      "street": "Huỳnh Tấn Phát",
+      "street_ok": true,
+      "scenario_id": 25
+    },
+    {
+      "street": "Nguyễn Hữu Cảnh",
+      "street_ok": true,
+      "scenario_id": 26
+    },
+    {
+      "street": "D2",
+      "street_ok": true,
+      "scenario_id": 26
+    },
+    {
+      "street": "Nguyễn Xí",
+      "street_ok": true,
+      "scenario_id": 26
+    },
+    {
+      "street": "Lương Đình Của",
+      "street_ok": true,
+      "scenario_id": 26
+    },
+    {
+      "street": "Nguyễn Văn Hưởng",
+      "street_ok": true,
+      "scenario_id": 26
+    },
+    {
+      "street": "Quốc Hương",
+      "street_ok": true,
+      "scenario_id": 26
+    },
+    {
+      "street": "Tạ Quang Bửu",
+      "street_ok": true,
+      "scenario_id": 26
+    },
+    {
+      "street": "Nguyễn Ảnh Thủ",
+      "street_ok": true,
+      "scenario_id": 27
+    },
+    {
+      "street": "Song Hành QL22",
+      "street_ok": true,
+      "scenario_id": 27
+    },
+    {
+      "street": "Hòa Bình",
+      "street_ok": true,
+      "depth_cm": 50.0,
+      "depth_ok": true,
+      "scenario_id": 28
+    },
+    {
+      "street": "Châu Văn Liêm",
+      "street_ok": true,
+      "scenario_id": 29
+    },
+    {
+      "street": "3 Tháng 2",
+      "street_ok": true,
+      "scenario_id": 29
+    },
+    {
+      "street": "Hồng Bàng",
+      "street_ok": true,
+      "scenario_id": 29
+    },
+    {
+      "street": "Quốc Hương",
+      "street_ok": true,
+      "ward": "Thảo Điền",
+      "ward_ok": false,
+      "time_window": "chiều 10-9",
+      "time_status": "ok",
+      "scenario_id": 30
+    },
+    {
+      "street": "Tô Ngọc Vân",
+      "street_ok": true,
+      "time_window": "chiều tối 10-9",
+      "time_status": "ok",
+      "scenario_id": 31
+    },
+    {
+      "street": "chợ Thủ Đức",
+      "street_ok": true,
+      "time_window": "chiều tối 10-9",
+      "time_status": "ok",
+      "scenario_id": 31
+    },
+    {
+      "street": "Bình Chiểu",
+      "street_ok": true,
+      "ward": "Tam Bình",
+      "ward_ok": true,
+      "time_window": "trưa 20-9",
+      "time_status": "ok",
+      "scenario_id": 32
+    },
+    {
+      "street": "Nguyễn Văn Khối",
+      "street_ok": true,
+      "time_window": "chiều 25-9",
+      "time_status": "ok",
+      "scenario_id": 33
+    },
+    {
+      "street": "Lê Văn Thọ",
+      "street_ok": true,
+      "time_window": "chiều 25-9",
+      "time_status": "ok",
+      "scenario_id": 33
+    },
+    {
+      "street": "Phan Huy Ích",
+      "street_ok": true,
+      "time_window": "tối 30-9",
+      "time_status": "ok",
+      "scenario_id": 34
+    },
+    {
+      "street": "Đường số 11",
+      "street_ok": true,
+      "depth_cm": 100.0,
+      "depth_ok": true,
+      "time_window": "khuya 30-9",
+      "time_status": "ok",
+      "scenario_id": 35
+    },
+    {
+      "street": "Phan Huy Ích",
+      "street_ok": true,
+      "time_window": "tối 1-10",
+      "time_status": "ok",
+      "scenario_id": 36
+    },
+    {
+      "street": "Mã Lò",
+      "street_ok": true,
+      "ward": "Bình Trị Đông",
+      "ward_ok": true,
+      "time_window": "khuya 5-10",
+      "time_status": "ok",
+      "scenario_id": 37
+    },
+    {
+      "street": "Lê Lợi",
+      "street_ok": true,
+      "time_window": "trưa 6-10",
+      "time_status": "ok",
+      "scenario_id": 38
+    },
+    {
+      "street": "Bùi Viện",
+      "street_ok": true,
+      "time_window": "trưa 6-10",
+      "time_status": "ok",
+      "scenario_id": 38
+    },
+    {
+      "street": "Nguyễn Văn Khối",
+      "street_ok": true,
+      "time_window": "sáng 8-10, giờ đi làm",
+      "time_status": "ok",
+      "scenario_id": 40
+    },
+    {
+      "street": "Nguyễn Bình",
+      "street_ok": true,
+      "time_window": "chiều 10-10",
+      "time_status": "ok",
+      "scenario_id": 41
+    },
+    {
+      "street": "Bình Quới",
+      "street_ok": true,
+      "time_window": "Chiều tối 10-10 và 11-10",
+      "time_status": "ok",
+      "scenario_id": 42
+    }
+  ]
+}
