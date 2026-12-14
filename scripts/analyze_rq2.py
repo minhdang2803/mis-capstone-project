@@ -20,6 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 
 from compare_b2plus import load, mcnemar_exact, safe  # noqa: E402
+import rq2_stats  # noqa: E402
 
 LEVELS = (0, 1, 2, 3)
 ALPHA = 0.05 / 3
@@ -111,11 +112,52 @@ def analyze(runs, cold=None, out=print, exclude=()):
     return result
 
 
+def paired_table(higher, lower, ids):
+    """(a, b, c, d) for the paired 2x2: both avoid, only higher, only lower, neither."""
+    a = sum(1 for i in ids if safe(higher[i]) and safe(lower[i]))
+    b = sum(1 for i in ids if safe(higher[i]) and not safe(lower[i]))
+    c = sum(1 for i in ids if safe(lower[i]) and not safe(higher[i]))
+    return a, b, c, len(ids) - a - b - c
+
+
+def extended(runs, ids, delta, out=print):
+    """Phase-2 additions (docs/RQ2_LUANVAN_PLAN.md section 5). Not part of the pilot's pre-registered rule.
+    Every k >= 1 is compared with the top budget by a 90% Newcombe CI (equivalence within +-delta); adjacent
+    McNemar p-values get Holm adjustment; Cochran's Q tests all budgets together."""
+    top = max(LEVELS)
+    res = {"delta": delta, "vs_top": {}, "holm_adjacent": {}}
+    out(f"\nExtended: equivalence to budget {top} within +-{delta:.2f} (90% Newcombe CI of the paired difference)")
+    out(f"{'k':>3}{'only k':>8}{'only top':>10}{'diff':>8}{'CI90 low':>10}{'CI90 high':>11}  verdict")
+    for k in LEVELS:
+        if k == top:
+            continue
+        a, b, c, d = paired_table(runs[k], runs[top], ids)
+        eq = rq2_stats.equivalence_test(a, b, c, d, delta)
+        res["vs_top"][k] = {"only_k": b, "only_top": c, **eq}
+        out(f"{k:>3}{b:>8}{c:>10}{eq['diff']:>8.3f}{eq['ci90_low']:>10.3f}{eq['ci90_high']:>11.3f}  "
+            f"{'equivalent' if eq['equivalent'] else 'not shown equivalent'}")
+    keys = ("0-1", "1-2", "2-3")
+    raw = []
+    for lo, hi in ((0, 1), (1, 2), (2, 3)):
+        raw.append(mcnemar_exact(runs[hi], runs[lo], ids)[2])
+    adj = rq2_stats.holm(raw)
+    out("Holm-adjusted adjacent McNemar p: " + ", ".join(f"{k} {a:.3g}" for k, a in zip(keys, adj)))
+    res["holm_adjacent"] = dict(zip(keys, adj))
+    cols = [[1 if safe(runs[k][i]) else 0 for i in ids] for k in LEVELS]
+    q, df, p = rq2_stats.cochran_q(cols)
+    res["cochran_q"] = {"Q": q, "df": df, "p": p}
+    out(f"Cochran's Q over budgets 0-3: Q = {q:.2f}, df = {df}, p = {p:.3g}")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--prefix", required=True)
     ap.add_argument("--json", default="")
     ap.add_argument("--exclude", default="", help="comma-separated scenario ids to leave out, e.g. 7,39")
+    ap.add_argument("--extended", action="store_true",
+                    help="also print the phase-2 analyses (equivalence, Holm, Cochran's Q); needs --delta")
+    ap.add_argument("--delta", type=float, default=None, help="equivalence margin as a proportion, e.g. 0.10")
     args = ap.parse_args()
     exclude = tuple(int(x) for x in args.exclude.split(",") if x.strip())
     if args.json and os.path.exists(args.json):
@@ -124,6 +166,11 @@ def main():
     cold_path = f"{args.prefix}_cold_k2.csv"
     cold = load(cold_path)["PROPOSED"] if os.path.exists(cold_path) else None
     result = analyze(runs, cold, exclude=exclude)
+    if args.extended:
+        if args.delta is None:
+            sys.exit("--extended needs --delta (the equivalence margin is fixed in the protocol, not chosen here)")
+        ids = sorted(set.intersection(*(set(runs[k]) for k in LEVELS)) - set(exclude))
+        result["extended"] = extended(runs, ids, args.delta)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
