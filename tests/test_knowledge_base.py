@@ -60,10 +60,10 @@ def test_reliability_filter_and_newest_report_wins(tmp_path):
     base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
     approved(base, "Quốc Hương", reliability=3)
     assert not base.lookup(["Quốc Hương"], T0).hit                   # level 3 is below the default cut-off (2)
-    approved(base, "Quốc Hương", now=T0, reliability=2, lat=10.1)
-    approved(base, "Quốc Hương", now=T0 + timedelta(hours=1), reliability=2, lat=10.2)
+    approved(base, "Quốc Hương", now=T0, reliability=2, lat=10.81)
+    approved(base, "Quốc Hương", now=T0 + timedelta(hours=1), reliability=2, lat=10.82)
     res = base.lookup(["Quốc Hương"], T0 + timedelta(hours=2))
-    assert res.hit and res.hazards[0]["lat"] == 10.2
+    assert res.hit and res.hazards[0]["lat"] == 10.82
 
 
 def test_hazard_shape_matches_what_perception_builds(tmp_path):
@@ -110,7 +110,7 @@ def kb_file(tmp_path, monkeypatch):
     monkeypatch.setattr(kb, "_KB", None)
     base = kb.KnowledgeBase(str(path))
     now = datetime.now(timezone.utc)
-    approved(base, "Quốc Hương", now=now, lat=10.123, lon=106.456)
+    approved(base, "Quốc Hương", now=now, lat=10.823, lon=106.656)
     base.save()
     return path
 
@@ -126,7 +126,7 @@ def test_flag_on_hit_skips_the_llm_and_uses_the_stored_hazard(state, kb_file, mo
     monkeypatch.setattr(settings, "KB_ENABLED", True)
     out = traffic_perception_agent(state)
     assert out["perception_source"] == "kb"
-    assert [(h["street"], h["lat"], h["lon"]) for h in out["avoid_points"]] == [("Quốc Hương", 10.123, 106.456)]
+    assert [(h["street"], h["lat"], h["lon"]) for h in out["avoid_points"]] == [("Quốc Hương", 10.823, 106.656)]
     assert out["perceived_hazards"] == out["avoid_points"]
 
 
@@ -197,3 +197,25 @@ def test_hitrate_leave_one_event_out_never_exceeds_the_self_seeded_rate():
                               candidates=os.path.join(root, "data", "news_candidates.json"))
     res = rq3.hitrate(args)
     assert res["hit_leave_one_event_out"] <= res["hit_self_seeded"] <= res["n"] == 42
+
+
+# --- checks run when a hazard is added ---------------------------------------------------------
+
+def test_validate_hazard_flags_each_problem():
+    ok = hz("Quốc Hương", lat=10.85, lon=106.75)
+    assert kb.validate_hazard(ok, "Mưa lớn làm đường Quốc Hương ngập sâu.") == []
+    assert "empty street" in kb.validate_hazard({**ok, "street": " "})
+    assert "coordinates outside Ho Chi Minh City" in kb.validate_hazard({**ok, "lat": 21.03, "lon": 105.85})
+    assert "missing or invalid coordinates" in kb.validate_hazard({"street": "A"})
+    assert any("radius" in p for p in kb.validate_hazard({**ok, "radius_m": 5000}))
+    assert "street name not in the source text" in kb.validate_hazard(ok, "Mưa lớn làm đường Đinh Bộ Lĩnh ngập.")
+    assert kb.validate_hazard(ok) == []   # no source text given: the text check is skipped
+
+
+def test_add_pending_refuses_a_hazard_that_fails_and_stores_nothing(tmp_path):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    with pytest.raises(kb.KBValidationError) as err:
+        base.add_pending(hz("Huỳnh Tấn Phát"), T0.isoformat(), source_text="Ngập từ cầu Ông Đội đến đường Hoàng Quốc Việt.")
+    assert "street name not in the source text" in err.value.problems and base.entries == []
+    base.add_pending(hz("Hoàng Quốc Việt"), T0.isoformat(), source_text="Ngập từ cầu Ông Đội đến đường Hoàng Quốc Việt.")
+    assert len(base.entries) == 1

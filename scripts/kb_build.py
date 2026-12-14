@@ -48,6 +48,7 @@ def main():
     with open(args.scenarios, encoding="utf-8") as f:
         scenarios = json.load(f)
     base = kb.KnowledgeBase(args.out)
+    rejected = []
     for sc in scenarios:
         state = {"scenario_id": sc["id"], "user_query": sc["user_query"], "news_context": sc["news_context"],
                  "origin": [], "destination": [], "perceived_hazards": [], "avoid_points": [], "current_route": None,
@@ -57,12 +58,21 @@ def main():
         out = traffic_perception_agent(state)
         if out["perception_source"] != "gemini":      # "gemini" also covers a cache hit
             sys.exit(f"scenario {sc['id']}: perception_source={out['perception_source']}; stop, the cache is incomplete")
+        stored = 0
         for h in out["avoid_points"]:
-            e = base.add_pending(h, posted, source_url=sc.get("source_url"), excerpt=(sc["news_context"] or "")[:200])
+            try:
+                e = base.add_pending(h, posted, source_url=sc.get("source_url"), excerpt=(sc["news_context"] or "")[:200],
+                                     source_text=sc["news_context"])
+            except kb.KBValidationError as err:
+                rejected.append((sc["id"], h["street"], err.problems))
+                continue
             base.approve(e.id, "experiment-seed", 2, now)
-        print(f"scenario {sc['id']}: {len(out['avoid_points'])} hazards", flush=True)
+            stored += 1
+        print(f"scenario {sc['id']}: {stored}/{len(out['avoid_points'])} hazards stored", flush=True)
     base.save()
-    print(f"wrote {args.out}: {len(base.entries)} entries")
+    print(f"wrote {args.out}: {len(base.entries)} entries, {len(rejected)} rejected by the ingest checks")
+    for sid, street, problems in rejected:
+        print(f"  rejected scenario {sid}: {street} ({'; '.join(problems)})")
 
 
 if __name__ == "__main__":

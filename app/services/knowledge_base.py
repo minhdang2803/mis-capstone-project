@@ -18,6 +18,7 @@ tests and experiments can use a fake clock.
 """
 import json
 import os
+import re
 import tempfile
 import unicodedata
 import uuid
@@ -39,6 +40,47 @@ def fold_key(name: str) -> str:
         if text.startswith(prefix):
             text = text[len(prefix):]
     return text
+
+
+class KBValidationError(ValueError):
+    """A hazard failed the checks run when it is added to the KB; nothing is stored."""
+
+    def __init__(self, problems: List[str]):
+        super().__init__("; ".join(problems))
+        self.problems = problems
+
+
+MAX_RADIUS_M = 2000.0
+
+
+def validate_hazard(hazard: Dict[str, Any], source_text: Optional[str] = None) -> List[str]:
+    """Problems that keep a hazard out of the KB: no street, coordinates missing or outside Ho Chi Minh City,
+    a radius that is not in (0, MAX_RADIUS_M], and, when the source text is given, a street name that does not
+    appear in it verbatim (accent- and case-insensitive). The last check is the anti-hallucination gate: a name the
+    article never wrote is not stored. An abbreviated but correct name is also refused; a person can add it by hand."""
+    from app.services.geocoding_service import _in_hcmc  # lazy: keeps this module light to import
+
+    problems: List[str] = []
+    street = (hazard.get("street") or "").strip()
+    if not street:
+        problems.append("empty street")
+    try:
+        lat, lon = float(hazard["lat"]), float(hazard["lon"])
+        if not _in_hcmc(lat, lon):
+            problems.append("coordinates outside Ho Chi Minh City")
+    except (KeyError, TypeError, ValueError):
+        problems.append("missing or invalid coordinates")
+    try:
+        radius = float(hazard.get("radius_m") or settings.DEFAULT_HAZARD_RADIUS_M)
+        if not 0 < radius <= MAX_RADIUS_M:
+            problems.append(f"radius {radius:g} m outside (0, {MAX_RADIUS_M:g}]")
+    except (TypeError, ValueError):
+        problems.append("invalid radius")
+    if source_text is not None and street:
+        pattern = rf"(?<!\w){re.escape(fold_key(street))}(?!\w)"
+        if not re.search(pattern, fold_key(source_text)):
+            problems.append("street name not in the source text")
+    return problems
 
 
 def parse_time(value: str) -> datetime:
@@ -151,8 +193,14 @@ class KnowledgeBase:
 
     # --- review workflow -------------------------------------------------------------------
     def add_pending(self, hazard: Dict[str, Any], posted_at: str, *, source_url: Optional[str] = None,
-                    outlet: Optional[str] = None, excerpt: Optional[str] = None) -> KBEntry:
-        """New entries are always pending; they influence nothing until a person approves them."""
+                    outlet: Optional[str] = None, excerpt: Optional[str] = None,
+                    source_text: Optional[str] = None) -> KBEntry:
+        """New entries are always pending; they influence nothing until a person approves them.
+        Raises KBValidationError (and stores nothing) when validate_hazard finds a problem; pass the article text as
+        `source_text` to also require that the street name appears in it."""
+        problems = validate_hazard(hazard, source_text)
+        if problems:
+            raise KBValidationError(problems)
         entry = KBEntry(
             street=hazard["street"], lat=float(hazard["lat"]), lon=float(hazard["lon"]),
             radius_m=float(hazard.get("radius_m") or settings.DEFAULT_HAZARD_RADIUS_M),
