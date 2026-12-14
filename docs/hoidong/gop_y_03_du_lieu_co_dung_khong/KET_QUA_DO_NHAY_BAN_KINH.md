@@ -1,15 +1,9 @@
-# Kết quả 15/12/2026 (chạy ở máy nhà, OSRM, 0 lượt Gemini)
+# Kết quả độ nhạy bán kính, 15/12/2026 (máy nhà, OSRM, 0 lượt Gemini)
 
 Tệp thô: `data/routing_ceiling_v2_recheck_20261215.json`, `data/radius_sensitivity_v2_20261215.json`.
 Cả hai là phép đo oracle (đưa vùng ngập chuẩn cho Reasoning + Reflector), không đo chất lượng Perception.
 
-## 1. Kiểm 4 ca định tuyến (góp ý 2)
-- Chạy lại cho kết quả giống hệt `data/routing_ceiling_v2.json` cũ ở cả 42 ca (né được, lề an toàn, số vòng, quãng đi thêm). Chỉ độ trễ khác.
-- `ring` (mặc định): 38/42 (90,5%), không giải được #1, #8, #16, #42. `perpendicular`: 21/42 (50,0%).
-- Ca #16: sau 1 vòng đường đi thêm bằng 0, tức không có điểm vòng nào qua được kiểm tra. Ca #1, #8, #42 có thử vòng nhưng vẫn vào vùng ngập.
-- Kết quả này chưa chứng minh "không có lối vòng": nó chỉ cho thấy bộ quét 64 điểm (4 vòng tới 1 km) không tìm ra. Cần xem tay trên bản đồ.
-
-## 2. Độ nhạy bán kính (góp ý 3), chiến lược `ring`, ngân sách 2 vòng
+## Độ nhạy bán kính (góp ý 3), chiến lược `ring`, ngân sách 2 vòng
 Mọi vùng ngập đặt cùng một bán kính r. `matched`: chấm theo r. `vs_std`: chấm theo bán kính gốc của từng vùng.
 
 | r (m) | Ca khả thi | Né được (matched) | Né được vs bán kính gốc | Ca không giải (matched) | Đi thêm trung vị / trung bình trên ca né được (km) |

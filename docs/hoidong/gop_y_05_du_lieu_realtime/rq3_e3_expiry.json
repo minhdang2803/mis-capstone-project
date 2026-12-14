@@ -1,0 +1,393 @@
+{
+  "n": 42,
+  "margin_m": 1000.0,
+  "ttl_hours": 6.0,
+  "invisible_before_approval": 42,
+  "gt_hazards_total": 74,
+  "gt_hazards_returned_after_approval": 53,
+  "gone_after_ttl": 42,
+  "median_approve_to_visible_ms": 0.006,
+  "extras_median": 1.0,
+  "extras_max": 6,
+  "scenarios_with_extras": 25,
+  "rows": [
+    {
+      "scenario_id": 1,
+      "gt_hazards": 2,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.023,
+      "extra_hazards_when_kb_is_busy": 4
+    },
+    {
+      "scenario_id": 2,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.008,
+      "extra_hazards_when_kb_is_busy": 3
+    },
+    {
+      "scenario_id": 3,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.007,
+      "extra_hazards_when_kb_is_busy": 6
+    },
+    {
+      "scenario_id": 4,
+      "gt_hazards": 2,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.011,
+      "extra_hazards_when_kb_is_busy": 1
+    },
+    {
+      "scenario_id": 5,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.008,
+      "extra_hazards_when_kb_is_busy": 1
+    },
+    {
+      "scenario_id": 6,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 3
+    },
+    {
+      "scenario_id": 7,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 8,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 9,
+      "gt_hazards": 5,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.025,
+      "extra_hazards_when_kb_is_busy": 2
+    },
+    {
+      "scenario_id": 10,
+      "gt_hazards": 2,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.01,
+      "extra_hazards_when_kb_is_busy": 1
+    },
+    {
+      "scenario_id": 11,
+      "gt_hazards": 2,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.011,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 12,
+      "gt_hazards": 5,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.023,
+      "extra_hazards_when_kb_is_busy": 3
+    },
+    {
+      "scenario_id": 13,
+      "gt_hazards": 5,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.023,
+      "extra_hazards_when_kb_is_busy": 1
+    },
+    {
+      "scenario_id": 14,
+      "gt_hazards": 3,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.015,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 15,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 2
+    },
+    {
+      "scenario_id": 16,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 17,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.005,
+      "extra_hazards_when_kb_is_busy": 1
+    },
+    {
+      "scenario_id": 18,
+      "gt_hazards": 3,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.015,
+      "extra_hazards_when_kb_is_busy": 1
+    },
+    {
+      "scenario_id": 19,
+      "gt_hazards": 2,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.011,
+      "extra_hazards_when_kb_is_busy": 2
+    },
+    {
+      "scenario_id": 20,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 2
+    },
+    {
+      "scenario_id": 21,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 3
+    },
+    {
+      "scenario_id": 22,
+      "gt_hazards": 4,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.018,
+      "extra_hazards_when_kb_is_busy": 3
+    },
+    {
+      "scenario_id": 23,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 4
+    },
+    {
+      "scenario_id": 24,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 25,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 26,
+      "gt_hazards": 6,
+      "visible_before_approval": 0,
+      "returned_after_approval": 3,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.028,
+      "extra_hazards_when_kb_is_busy": 1
+    },
+    {
+      "scenario_id": 27,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 28,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.005,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 29,
+      "gt_hazards": 2,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.01,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 30,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 3
+    },
+    {
+      "scenario_id": 31,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 5
+    },
+    {
+      "scenario_id": 32,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.005,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 33,
+      "gt_hazards": 2,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.01,
+      "extra_hazards_when_kb_is_busy": 1
+    },
+    {
+      "scenario_id": 34,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 35,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.007,
+      "extra_hazards_when_kb_is_busy": 5
+    },
+    {
+      "scenario_id": 36,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.005,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 37,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.005,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 38,
+      "gt_hazards": 2,
+      "visible_before_approval": 0,
+      "returned_after_approval": 2,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.009,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 39,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.011,
+      "extra_hazards_when_kb_is_busy": 2
+    },
+    {
+      "scenario_id": 40,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 3
+    },
+    {
+      "scenario_id": 41,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.006,
+      "extra_hazards_when_kb_is_busy": 0
+    },
+    {
+      "scenario_id": 42,
+      "gt_hazards": 1,
+      "visible_before_approval": 0,
+      "returned_after_approval": 1,
+      "visible_after_ttl": 0,
+      "approve_to_visible_ms": 0.005,
+      "extra_hazards_when_kb_is_busy": 0
+    }
+  ]
+}
