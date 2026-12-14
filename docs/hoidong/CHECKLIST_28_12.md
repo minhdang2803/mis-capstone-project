@@ -17,7 +17,7 @@
 - [x] Bật OSRM (`docker compose up -d osrm`)
 - [x] Chạy kiểm 4 ca #1, #8, #16, #42 (`routing_ceiling.py`, `--out` mới)
 - [x] Chạy độ nhạy bán kính (`radius_sensitivity.py`, `--out` mới)
-- [ ] Chạy E1 và E4 (nhánh `claude/rq3-kb`, nạp KB ngay trước khi chạy)
+- [x] Chạy E1 và E4 (nhánh `claude/rq3-kb`, nạp KB ngay trước khi chạy): 35/42 như cũ, trúng KB 28/42
 - [x] Chạy script sự cố khác + một chiều (mục 5 trong `LENH_CHAY_O_NHA.md`, góp ý 4)
 - [ ] Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền
 - [ ] Quyết định có chạy E2 hay không (khoảng 41 lượt Gemini, cần bạn đồng ý số lượt)
@@ -25,7 +25,7 @@
 ### Việc của Claude (sau khi bạn gửi kết quả)
 - [x] Đọc kết quả 4 ca, ghi lý do từng ca
 - [x] Phân tích độ nhạy bán kính
-- [ ] Phân tích E1/E4 và cập nhật `docs/RQ3_PRELIM_2026-12-14.md`
+- [x] Phân tích E1/E4 (trong `gop_y_05` và `gop_y_08`); còn lại: cập nhật `docs/RQ3_PRELIM_2026-12-14.md` trên nhánh `claude/rq3-kb`
 - [ ] Chấm phiếu người duyệt thứ hai
 - [ ] Kiểm tra bộ thu thập tin có đủ bài mới không
 - [ ] Tổng hợp `docs/hoidong/KET_QUA_BO_SUNG.md`

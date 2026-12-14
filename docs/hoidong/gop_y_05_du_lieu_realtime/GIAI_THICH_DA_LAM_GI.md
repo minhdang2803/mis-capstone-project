@@ -18,9 +18,19 @@ Trên nhánh `claude/rq3-kb` (chưa review, chưa merge), `scripts/run_rq3_kb.py
 
 ## Chưa khắc phục được (nói thẳng)
 - "Hết hạn thì biến mất" và "độ trễ gần 0" đúng theo cấu tạo, không phải bằng chứng chất lượng. Độ trễ cập nhật thật của hệ thống triển khai là độ trễ duyệt của con người.
-- E1 (độ trễ khi trúng/trượt KB) và E4 (42 ca qua KB so với 35/42) **chưa chạy**: cần OSRM ở máy nhà. Cập nhật tệp này sau khi có kết quả.
+- E1 và E4 đã chạy ngày 15/12 (xem mục cuối). Độ trễ so với Gemini thật chưa đo (cache ấm).
 - Chỉ có 1/3 truy vấn trúng KB; `near()` (truy vấn hành lang) chưa nối vào luồng; không có dữ liệu thời gian thực thật.
 
 ## Tệp liên quan
 - `BAN_SAO_RQ3_PRELIM_2026-12-14.md` (bản sao, nguồn trên nhánh `claude/rq3-kb`), `rq3_e1b_hitrate.json`, `rq3_e3_expiry.json`.
 - Mã: nhánh `claude/rq3-kb`: `app/services/knowledge_base.py`, `scripts/run_rq3_kb.py`.
+
+## Kết quả E1 và E4 (chạy 15/12/2026 ở máy nhà, OSRM thật, 0 lượt Gemini)
+Lệnh: KB nạp từ cache 42 ca (77 mục), `PERCEPTION_CACHE_DIR` trỏ cache cũ, khóa giả `cache-only`, `--allow-fallback`. Không dòng nào có `perception_source = gazetteer_fallback` (28 dòng `kb`, 14 dòng `gemini` = đọc từ cache, 0 lỗi).
+
+**E4, không thoái lui.** PROPOSED qua KB: 35/42 an toàn (83,3%), B1 0/42. Từng ca trùng khớp với `data/results_rq2c_k2.csv` (0 ca khác kết quả). Trúng KB 28/42 (cao hơn 26/42 của E1b vì KB nạp từ chính 42 ca; đây là cận trên, không phải khả năng tổng quát).
+Lưu ý: E4 là kiểm tra vòng tròn (KB nạp từ chính cache của 42 ca), chỉ chứng minh thêm KB không làm hỏng kết quả, không chứng minh KB tốt hơn.
+
+**E1, độ trễ.** Trung vị: dòng trúng KB 88,8 ms (28 ca, trung bình 198,6 ms); dòng đọc cache 134,2 ms (14 ca, trung bình 744,2 ms). Cả hai nhánh đều là đọc từ ổ đĩa, chưa có lời gọi Gemini thật, nên đây **không** phải so sánh "KB so với Gemini". Độ trễ Gemini thật lấy từ lần chạy đóng băng: trung vị 2,0 s, p95 15,1 s. Đọc đúng: KB bỏ được bước gọi LLM, phần còn lại là định tuyến và vòng phản chiếu (p95 của cả lượt chạy này 1344 ms, nhưng đo khi cache ấm).
+
+**Chưa rõ:** ngoài lệnh trên còn có tệp `results_rq3_c3_20261215.csv` (cùng 35/42 nhưng trúng KB 36/42). Cấu hình của lần chạy c3 chưa được ghi lại ở đây nên chưa dùng làm bằng chứng.
