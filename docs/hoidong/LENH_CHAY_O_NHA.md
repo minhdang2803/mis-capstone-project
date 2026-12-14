@@ -10,7 +10,7 @@ cd $R && docker compose up -d osrm
 
 ## 1. Góp ý 2: kiểm 4 ca định tuyến #1, #8, #16, #42 (không gọi LLM)
 ```
-cd $R/.worktrees/hoi-dong-28-12
+cd $R   # đang ở nhánh claude/hoi-dong-28-12
 $R/.venv/bin/python scripts/routing_ceiling.py --scenarios data/scenarios_v2.json \
     --out data/routing_ceiling_v2_recheck_20261215.json
 ```
@@ -33,10 +33,14 @@ KB_ENABLED=true KB_PATH=.knowledge_base/kb_seed_20261215.jsonl PERCEPTION_CACHE_
 - `kb_build.py` cần mạng để geocode tên đường ngoài bảng 118 điểm.
 - Nếu trong log thấy lệnh gọi Gemini bất ngờ, dừng lại và báo mình.
 
-## 3. Góp ý 3: độ nhạy bán kính vùng ngập 250/350/500 m
-**Chưa có script.** Bán kính mặc định là `settings.DEFAULT_HAZARD_RADIUS_M = 350` và được gán lúc geocode, không đọc từ biến
-môi trường. Cần viết một script ghi đè bán kính trên các vùng đã trích rồi chạy lại Reasoning + Reflector (không sửa `app/`).
-Việc này làm sau khi mục 1 và 2 chạy xong.
+## 3. Góp ý 3: độ nhạy bán kính vùng ngập 250/350/500 m (không gọi LLM)
+```
+cd $R   # nhánh claude/hoi-dong-28-12
+$R/.venv/bin/python scripts/radius_sensitivity.py --scenarios data/scenarios_v2.json \
+    --radii 250,350,500 --out data/radius_sensitivity_v2_20261218.json
+```
+Đây là phép đo oracle (đưa vùng ngập chuẩn cho Reasoning + Reflector, chỉ đổi bán kính), không đo chất lượng Perception.
+Kết quả có hai cách chấm: theo bán kính đang thử (`matched`) và theo bán kính gốc (`vs_std`).
 
 ## 4. Người duyệt thứ hai (không cần máy)
 Gửi hai phiếu `docs/review/review_20261214_step1_blind.csv` và `review_20261214_step2_verify.csv` (nhánh
