@@ -18,7 +18,7 @@
 - [x] Chạy kiểm 4 ca #1, #8, #16, #42 (`routing_ceiling.py`, `--out` mới)
 - [x] Chạy độ nhạy bán kính (`radius_sensitivity.py`, `--out` mới)
 - [ ] Chạy E1 và E4 (nhánh `claude/rq3-kb`, nạp KB ngay trước khi chạy)
-- [ ] Chạy script sự cố khác + một chiều (mục 5 trong `LENH_CHAY_O_NHA.md`, góp ý 4)
+- [x] Chạy script sự cố khác + một chiều (mục 5 trong `LENH_CHAY_O_NHA.md`, góp ý 4)
 - [ ] Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền
 - [ ] Quyết định có chạy E2 hay không (khoảng 41 lượt Gemini, cần bạn đồng ý số lượt)
 
