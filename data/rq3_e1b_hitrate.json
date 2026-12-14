@@ -1,0 +1,523 @@
+{
+  "n": 42,
+  "distinct_events": 40,
+  "hit_leave_one_event_out": 14,
+  "hit_self_seeded": 26,
+  "no_street_found": 8,
+  "rows": [
+    {
+      "scenario_id": 1,
+      "event": "https://tuoitre.vn/video/video-nuoc-cuon-cuon-xo-nga-nguoi-di-xe-may-o-phuong-hiep-binh-tphcm-202683.htm",
+      "rule_streets": [
+        "Lý Tế Xuyên",
+        "Linh Đông"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "ly te xuyen",
+        "linh dong"
+      ]
+    },
+    {
+      "scenario_id": 2,
+      "event": "https://tuoitre.vn/22h-dem-xe-chet-may-la-liet-tren-duong-phan-huy-ich-nguoi-dan-met-moi-dat-xe-loi-nuoc-ve-nha-100260922223327389.htm",
+      "rule_streets": [
+        "Phan Huy Ích"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 3,
+      "event": "https://tuoitre.vn/video/mua-lon-chieu-toi-nhieu-tuyen-duong-tphcm-thanh-song-202929.htm",
+      "rule_streets": [],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "no_street_found",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 4,
+      "event": "https://tuoitre.vn/video/video-mua-lon-luc-chieu-toi-nhieu-tuyen-duong-trung-tam-tphcm-ngap-nuoc-ket-xe-203323.htm",
+      "rule_streets": [
+        "Nguyễn Thái Sơn",
+        "Nguyễn Oanh"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "nguyen thai son"
+      ]
+    },
+    {
+      "scenario_id": 5,
+      "event": "2026-10-15",
+      "rule_streets": [
+        "Phạm Đức Sơn"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "pham duc son"
+      ]
+    },
+    {
+      "scenario_id": 6,
+      "event": "2026-09-30",
+      "rule_streets": [
+        "Phan Huy Ích"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 7,
+      "event": "2026-09-28",
+      "rule_streets": [
+        "Hoàng Quốc Việt"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "hoang quoc viet"
+      ]
+    },
+    {
+      "scenario_id": 8,
+      "event": "2025-06-04",
+      "rule_streets": [
+        "Võ Nguyên Giáp"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "vo nguyen giap"
+      ]
+    },
+    {
+      "scenario_id": 9,
+      "event": "2025-05-10",
+      "rule_streets": [],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "no_street_found",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 10,
+      "event": "2024-08-25",
+      "rule_streets": [],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "no_street_found",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 11,
+      "event": "2024-06-07",
+      "rule_streets": [],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "no_street_found",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 12,
+      "event": "2024-05-20",
+      "rule_streets": [
+        "Kha Vạn Cân",
+        "Tô Ngọc Vân",
+        "Quốc Hương",
+        "Lê Văn Việt",
+        "Dương Đình Hội",
+        "Tây Hòa"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "le van viet",
+        "dinh hoi",
+        "tay hoa"
+      ]
+    },
+    {
+      "scenario_id": 13,
+      "event": "2024-05-15",
+      "rule_streets": [],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "no_street_found",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 14,
+      "event": "2023-11-27",
+      "rule_streets": [
+        "Trần Xuân Soạn",
+        "Huỳnh Tấn Phát",
+        "Lê Văn Lương"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "tran xuan soan",
+        "le van luong"
+      ]
+    },
+    {
+      "scenario_id": 15,
+      "event": "2023-08-29",
+      "rule_streets": [
+        "Nguyễn Văn Khối"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 16,
+      "event": "2023-08-14",
+      "rule_streets": [
+        "Lã Xuân Oai"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "la xuan oai"
+      ]
+    },
+    {
+      "scenario_id": 17,
+      "event": "2022-08-15",
+      "rule_streets": [
+        "Lê Lợi"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 18,
+      "event": "2021-06-01",
+      "rule_streets": [
+        "Điện Biên Phủ",
+        "Nguyễn Hữu Cảnh",
+        "Ung Văn Khiêm"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "dien bien phu"
+      ]
+    },
+    {
+      "scenario_id": 19,
+      "event": "2020-06-03",
+      "rule_streets": [
+        "Song Hành Xa",
+        "Nguyễn Văn Hưởng",
+        "Quốc Hương"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "song hanh xa"
+      ]
+    },
+    {
+      "scenario_id": 20,
+      "event": "2018-10-02",
+      "rule_streets": [
+        "Nguyễn Oanh"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 21,
+      "event": "2018-06-01",
+      "rule_streets": [
+        "Nguyễn Hữu Cảnh"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 22,
+      "event": "2018-05-08",
+      "rule_streets": [],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "no_street_found",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 23,
+      "event": "2018-05-07",
+      "rule_streets": [
+        "Nguyễn Hữu Cảnh"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 24,
+      "event": "2017-09-19",
+      "rule_streets": [
+        "Huỳnh Tấn Phát"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 25,
+      "event": "2017-05-20",
+      "rule_streets": [
+        "Huỳnh Tấn Phát",
+        "Nguyễn Thị Thập"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "nguyen thi thap"
+      ]
+    },
+    {
+      "scenario_id": 26,
+      "event": "2016-09-26",
+      "rule_streets": [],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "no_street_found",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 27,
+      "event": "2015-06-10",
+      "rule_streets": [
+        "Song Hành QL22",
+        "Nguyễn Ảnh Thủ"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "song hanh ql22",
+        "nguyen anh thu"
+      ]
+    },
+    {
+      "scenario_id": 28,
+      "event": "2013-05-31",
+      "rule_streets": [
+        "Hòa Bình"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "hoa binh"
+      ]
+    },
+    {
+      "scenario_id": 29,
+      "event": "2011-05-28",
+      "rule_streets": [
+        "Châu Văn Liêm",
+        "3 Tháng 2",
+        "Hồng Bàng"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "chau van liem",
+        "3 thang 2",
+        "hong bang"
+      ]
+    },
+    {
+      "scenario_id": 30,
+      "event": "https://ngoisao.vnexpress.net/tp-hcm-tiep-tuc-mua-lon-ba-ngay-toi-5119259.html",
+      "rule_streets": [
+        "Quốc Hương"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 31,
+      "event": "https://tuoitre.vn/duong-to-ngoc-van.html",
+      "rule_streets": [],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "no_street_found",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 32,
+      "event": "https://tuoitre.vn/video/vi-dau-cu-mua-la-nuoc-cuon-cuon-do-ve-duong-ly-te-xuyen-linh-dong-tphcm-202844.htm",
+      "rule_streets": [
+        "Bình Chiểu"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "binh chieu"
+      ]
+    },
+    {
+      "scenario_id": 33,
+      "event": "https://tuoitre.vn/nga-tu-nguyen-van-khoi-le-van-tho-o-tphcm-bi-ngap-hoc-sinh-dat-xe-loi-nuoc-ve-nha-100260925175324604.htm",
+      "rule_streets": [
+        "Nguyễn Văn Khối",
+        "Lê Văn Thọ"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 34,
+      "event": "https://tuoitre.vn/duong-phan-huy-ich-ngap-nang-ky-luc-nuoc-tran-vao-khien-xe-buyt-chet-may-la-liet-10026093021260881.htm",
+      "rule_streets": [
+        "Phan Huy Ích"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 35,
+      "event": "https://tuoitre.vn/nguyen-nhan-nao-khien-khu-dan-cu-duong-so-11-phuong-thu-duc-ngap-nang-10026100416210625.htm",
+      "rule_streets": [
+        "Đường số 11"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "so 11"
+      ]
+    },
+    {
+      "scenario_id": 36,
+      "event": "https://tuoitre.vn/duong-phan-huy-ich-ngap-sau-bat-thuong-da-thay-nguyen-nhan-dang-tap-trung-xu-ly-100261002151227903.htm",
+      "rule_streets": [
+        "Phan Huy Ích"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 37,
+      "event": "https://tuoitre.vn/mua-ngap-e1535.htm",
+      "rule_streets": [
+        "Mã Lò"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "ma lo"
+      ]
+    },
+    {
+      "scenario_id": 38,
+      "event": "https://tuoitre.vn/mua-ngap-e1535.htm",
+      "rule_streets": [
+        "Tây Bùi Viện",
+        "Bùi Viện",
+        "Lê Lợi"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "tay bui vien",
+        "bui vien"
+      ]
+    },
+    {
+      "scenario_id": 39,
+      "event": "https://tuoitre.vn/biet-thu-cityland-ngap-tang-ham-hon-1m-sau-mua-lon-nguoi-dan-boi-vao-cuu-do-100261008110113722.htm",
+      "rule_streets": [
+        "CityLand"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": false,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "cityland"
+      ]
+    },
+    {
+      "scenario_id": 40,
+      "event": "https://tuoitre.vn/mua-ca-dem-sang-nay-duong-nguyen-van-khoi-tphcm-nuoc-ngap-menh-mong-10026100808374636.htm",
+      "rule_streets": [
+        "Nguyễn Văn Khối"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    },
+    {
+      "scenario_id": 41,
+      "event": "https://tuoitre.vn/trieu-cuong-171m-nhieu-tuyen-duong-tphcm-ngap-gan-lut-banh-xe-100261010150026581.htm",
+      "rule_streets": [
+        "Nguyễn Bình"
+      ],
+      "hit_leave_one_event_out": false,
+      "hit_self_seeded": true,
+      "reason": "street_not_in_kb",
+      "missing_streets": [
+        "nguyen binh"
+      ]
+    },
+    {
+      "scenario_id": 42,
+      "event": "https://tuoitre.vn/trieu-cuong-171m-nhieu-tuyen-duong-tphcm-ngap-gan-lut-banh-xe-100261010150026581.htm",
+      "rule_streets": [
+        "Bình Quới"
+      ],
+      "hit_leave_one_event_out": true,
+      "hit_self_seeded": true,
+      "reason": "hit",
+      "missing_streets": []
+    }
+  ]
+}
