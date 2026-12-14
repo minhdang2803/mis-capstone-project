@@ -20,20 +20,23 @@ Chỉ xem 4 ca trên trong file kết quả: còn đường vòng không, và d�
 ## 2. Góp ý 5 và 8: E1 (độ trễ khi trúng/trượt KB) và E4 (42 ca qua KB, so 35/42)
 Chạy trong worktree của nhánh `claude/rq3-kb` (chứa module KB; chưa review, chưa merge):
 ```
+cd /Users/minhdang2803/Documents/final_capstone_project
+R=$(pwd)
 cd $R/.worktrees/rq3-kb
-$R/.venv/bin/python scripts/kb_build.py --out .knowledge_base/kb_seed_20261215.jsonl
+$R/.venv/bin/python scripts/kb_build.py --cache-dir $R/.perception_cache_rq2 --out .knowledge_base/kb_seed_20261215.jsonl
 GOOGLE_API_KEY=cache-only GEMINI_API_KEY=cache-only \
   KB_ENABLED=true KB_PATH=.knowledge_base/kb_seed_20261215.jsonl PERCEPTION_CACHE_ENABLED=true \
   PERCEPTION_CACHE_DIR=$R/.perception_cache_rq2 \
-  $R/.venv/bin/python tests/run_rq1_experiment.py --scenarios data/scenarios_v2.json \
+  $R/.venv/bin/python tests/run_rq1_experiment.py --scenarios data/scenarios_v2.json --allow-fallback \
   --systems B1_OSRM,PROPOSED --max-reflections 2 --out data/results_rq3_c2_20261215.csv
 ```
+- `--cache-dir` bắt buộc vì worktree không có thư mục cache (nó nằm ở thư mục gốc repo).
+- `--allow-fallback` chỉ để bỏ bước kiểm tra Gemini đầu chương trình (khóa giả không qua được). Hệ quả: nếu một ca không có trong cache và không trúng KB thì hệ thống rơi về bảng 118 điểm thay vì báo lỗi. Cột `perception_source` trong CSV cho biết: `kb` (trúng KB), `gemini` (đọc từ cache), `gazetteer_fallback` (trượt cache: kết quả ca đó không dùng được).
+- Khóa giả `cache-only`: Google từ chối khóa, nên không tiêu lượt Gemini nào.
 - Nạp KB ngay trước khi chạy vì TTL mặc định 6 giờ.
 - So với `data/results_rq2c_k2.csv` (ngân sách 2, cache ấm, 35/42).
 - Lưu ý khi đọc: KB nạp từ chính cache của 42 ca nên E4 chỉ là kiểm tra không thoái lui, không chứng minh KB tốt hơn.
 - `kb_build.py` cần mạng để geocode tên đường ngoài bảng 118 điểm.
-- Hai biến `GOOGLE_API_KEY=cache-only GEMINI_API_KEY=cache-only` là khóa giả: nếu có ca nào không có trong cache thì lệnh báo lỗi thay vì tiêu lượt Gemini. Nếu báo lỗi về khóa, dán lỗi cho Claude.
-- Nếu trong log thấy lệnh gọi Gemini bất ngờ, dừng lại và báo mình.
 
 ## 3. Góp ý 3: độ nhạy bán kính vùng ngập 250/350/500 m (không gọi LLM)
 ```
