@@ -24,6 +24,9 @@ Phần **bắt buộc** soi kỹ vì chạm `app/`:
 
 Cảnh báo trung thực cần giữ trong mọi nhận xét: E4 mang tính vòng tròn (KB nạp từ chính cache của 42 ca); độ trễ c2/c3 đo khi cache ấm, chưa có lời gọi Gemini thật; E1b leave-one-event-out là 14/42.
 
+## Nhánh 3: `claude/rq3-e2-replay` (so với `claude/rq3-kb`: 4 tệp, 2 commit `8919a2c`, `156cdd8`, không đụng `app/`)
+Kiểm tra `scripts/run_rq3_e2_replay.py` và `tests/test_rq3_e2_replay.py`: định nghĩa "vùng cũ" (khác `event_group` và đường không thuộc bài), "bỏ sót nêu đích danh", TTL áp đồng nhất ghi đè TTL theo nguyên nhân, trần Gemini 16 lượt và chế độ `--dry-run`, từ chối ghi đè. Đối chiếu bảng trong `docs/RQ3_E2_REPLAY_2026-12-15.md` với `data/results_rq3_e2_20261215.json` (C2 không hạn: 40/41 truy vấn có vùng cũ, trung bình 36,5; C2 TTL ≤72 giờ: 0 vùng cũ, 0 lần trúng; bỏ sót nêu đích danh 4/81). Hỏi riêng: có chỗ nào kết quả "0" là do lỗi đo thay vì do dữ liệu không.
+
 ## Con số cần đối chiếu với tệp kết quả
 - RQ1: 42 ca, Proposed 35 (83,3%), B2+ 26, B1+ 12, B2 4, B1 0; McNemar vs B2+: 12/3, p=0,035. Held-out 20 ca: Proposed 17, B2+ 11, 6/0, p=0,031.
 - RQ3 thử nghiệm: `data/results_rq3_c2_20261215.csv` và `_c3_`.

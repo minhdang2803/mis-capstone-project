@@ -36,3 +36,10 @@ Lưu ý: E4 là kiểm tra vòng tròn (KB nạp từ chính cache của 42 ca),
 **Mốc thời gian (giờ VN):** 00:17:30 dựng KB (`kb_seed_20261215.jsonl`); 00:17:50 chạy xong (khoảng 20 giây), ghi `results_rq3_c2_20261215.csv`. Đây là lần Claude Code chạy trong phiên của nó, không phải lần dán lệnh ở terminal (lần đó thất bại vì khóa giả và đường dẫn cache). KB seed hết hạn TTL 6 giờ lúc khoảng 06:17 cùng ngày, muốn chạy lại phải dựng lại KB.
 
 **c3 (00:24:09):** `results_rq3_c3_20261215.csv` chạy sau khi Claude Code sửa bộ trích xuất của KB (35/42 như c2, trúng KB 36/42 thay vì 28/42). Phần sửa này nằm trên nhánh `claude/rq3-kb`, chưa review, và đổi hành vi truy vấn KB nên c3 là cấu hình khác c2. Báo cáo c2 là lần chạy đã ghi cấu hình; c3 chỉ dùng sau khi review diff của bộ trích xuất.
+
+## Kết quả E2: phát lại 41 bài có ngày đăng (15/12/2026, nhánh `claude/rq3-e2-replay`, chưa review)
+16 lượt Gemini (được duyệt), 25 bài dùng lại cache. Mức tập vùng tránh, không định tuyến. Bản sao báo cáo: `BAN_SAO_RQ3_E2_REPLAY_2026-12-15.md`.
+- **Hết hạn là cần thiết:** KB không hạn thì 40/41 truy vấn mang vùng cũ (trung bình 36,5 vùng/truy vấn); 10 lần "trúng KB" đều dựa mục cũ (tuổi trung vị 355 ngày). KB có hạn (TTL 6, 12, 72 giờ): 0 vùng cũ.
+- **E2 không cho thấy KB có lợi:** với TTL thật, KB trúng 0/41 lần, vì các bài cách nhau nhiều năm (2011-2026); chỉ 6 cặp bài nằm trong 24 giờ, đều cùng sự kiện. Kết quả "0 vùng cũ" là hệ quả của dữ liệu và cấu tạo TTL.
+- **KB không cứu lỗi Perception:** bỏ sót đường nêu đích danh 4/81 ở mọi điều kiện; gazetteer tĩnh bỏ sót 10/81 và luôn mang 118 vùng.
+- Giới hạn: `posted_at` là ngày đăng; TTL là giả định; người duyệt là `experiment-seed`; 41 bài chỉ mô tả; không đo km đi vòng.
