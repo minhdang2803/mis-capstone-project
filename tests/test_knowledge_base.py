@@ -91,6 +91,33 @@ def test_rule_extractor_finds_a_street_in_a_flood_sentence():
     assert "Quốc Hương" in streets
 
 
+def test_rule_extractor_reads_a_list_without_a_flood_keyword_and_drops_parentheses():
+    # no "ngập" in the sentence, a "như:" list, and "(quận …)" asides between the names
+    text = "Nhiều tuyến đường như: Sinco, Lê Cơ (quận Bình Tân), Phan Văn Hớn (Quận 12) và Phạm Văn Chiêu nước lênh láng."
+    assert kb.extract_query_streets(text) == ["Sinco", "Lê Cơ", "Phan Văn Hớn", "Phạm Văn Chiêu"]
+
+
+def test_rule_extractor_unfolds_a_list_after_a_noun_and_a_colon():
+    text = "Các tuyến đường như: đường Lê Văn Thọ, Phan Huy Ích, Kha Vạn Cân…"
+    assert kb.extract_query_streets(text) == ["Lê Văn Thọ", "Phan Huy Ích", "Kha Vạn Cân"]
+
+
+def test_collector_still_reads_only_flood_sentences_by_default():
+    from app.ingestion import news_collector as nc
+    sents = ["Đường Quốc Hương đông xe.", "Mưa lớn, đường Nguyễn Xí ngập."]
+    assert nc.find_streets(sents, []) == ["Nguyễn Xí"]
+    assert nc.find_streets(sents, [], flood_only=False) == ["Quốc Hương", "Nguyễn Xí"]
+
+
+def test_lookup_still_misses_when_a_named_street_is_not_in_the_kb(tmp_path, monkeypatch):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    base.approve(base.add_pending({"street": "Quốc Hương", "lat": 10.8055, "lon": 106.73, "radius_m": 350},
+                                  T0.isoformat()).id, "t", 2, T0)
+    streets = kb.extract_query_streets("Mưa lớn làm đường Quốc Hương và đường Song Hành ngập nặng.")
+    assert "Quốc Hương" in streets and len(streets) == 2
+    assert not base.lookup(streets, T0).hit  # an unknown street goes to Perception, not silently ignored
+
+
 # --- the Perception hook ---------------------------------------------------------------------
 
 @pytest.fixture

@@ -271,12 +271,25 @@ class KnowledgeBase:
         return Lookup(True, [live[k].to_hazard() for k in wanted], [])
 
 
+_PAREN_RE = re.compile(r"\([^)]*\)")  # "(quận Bình Tân)": an administrative aside, never part of a street name
+# "các tuyến đường như: A, B và C": a list the collector's rules only read when the noun is followed by a name
+_LIST_INTRO_RE = re.compile(r"\b(tuyến đường|đường|phố|tuyến)\s+(?:như|gồm có|gồm|là)\s*:?\s*", re.IGNORECASE)
+
+
+def _for_street_rules(sentence: str) -> str:
+    return _LIST_INTRO_RE.sub(r"\1 ", _PAREN_RE.sub(" ", sentence))
+
+
 def extract_query_streets(text: str) -> List[str]:
-    """Streets named in the news text by the rule extractor of the collection layer (no LLM)."""
+    """Streets named in the news text by the rule extractor of the collection layer (no LLM).
+
+    The text is a flood report the user supplied, so every sentence is read (the collector reads only sentences that
+    contain a flood keyword), and "đường như: A, B (quận X), C" lists are unfolded. A street that is named but not
+    in the KB still makes the lookup miss, by design: Perception then decides whether it is a hazard."""
     from app.ingestion import news_collector as nc  # lazy: the collector pulls in `requests`
 
-    sents = nc.sentences([p for p in text.splitlines() if p.strip()])
-    return nc.find_streets(sents, nc.load_gazetteer_names())
+    sents = [_for_street_rules(s) for s in nc.sentences([p for p in text.splitlines() if p.strip()])]
+    return nc.find_streets(sents, nc.load_gazetteer_names(), flood_only=False)
 
 
 _KB: Optional[Tuple[str, KnowledgeBase]] = None

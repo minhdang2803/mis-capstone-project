@@ -308,8 +308,11 @@ def load_gazetteer_names(path: Optional[str] = None) -> List[str]:
         return sorted({s["street"] for s in json.load(f)["blackspots"]})
 
 
-def find_streets(sents: List[str], gazetteer: List[str]) -> List[str]:
-    """Streets named in flood sentences: rule matches first, then gazetteer names found verbatim."""
+def find_streets(sents: List[str], gazetteer: List[str], flood_only: bool = True) -> List[str]:
+    """Streets named in flood sentences: rule matches first, then gazetteer names found verbatim.
+
+    flood_only=False reads every sentence: for text already known to be a flood report (a user's news context),
+    where a sentence may say "nước lênh láng" or "biển nước" without the keyword the collector filters on."""
     found: List[str] = []
     seen = set()
 
@@ -320,7 +323,7 @@ def find_streets(sents: List[str], gazetteer: List[str]) -> List[str]:
             seen.add(key)
             found.append(name)
 
-    flood_sents = [s for s in sents if is_flood_text(s)]
+    flood_sents = [s for s in sents if is_flood_text(s)] if flood_only else list(sents)
     for s in flood_sents:
         for name in rule_streets(s):
             add(name)
