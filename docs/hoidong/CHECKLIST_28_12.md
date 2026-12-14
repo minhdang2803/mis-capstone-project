@@ -1,0 +1,49 @@
+# Checklist trước hội đồng 28/12/2026 (cập nhật 14/12/2026, 23:40)
+
+Đánh dấu `[x]` khi xong. Chi tiết theo ngày: `KE_HOACH_TUNG_NGAY_15_27_12.md`. Lệnh chạy: `LENH_CHAY_O_NHA.md`.
+
+## Nhóm 1: Kỹ thuật
+
+### Đã xong
+- [x] Công cụ thống kê RQ2 (Newcombe, tương đương, Cochran Q, Holm) và bảng cỡ mẫu RQ1 (nhánh `claude/rq2-analysis-tools`)
+- [x] Mẫu 12 ca cho người duyệt thứ hai và script chấm `score_review.py` (nhánh `claude/rq2-analysis-tools`)
+- [x] Phân tích cache Perception: 4/80 vùng có độ sâu, 0/80 nhãn nhẹ, 1/80 tên không có trong bài (nhánh `claude/rq3-kb`)
+- [x] KB bản thử nghiệm: module, kiểm tra khi nạp, E1b, E3, test (nhánh `claude/rq3-kb`, chưa review)
+- [x] Script độ nhạy bán kính 250/350/500 m + test, chưa chạy với OSRM (`scripts/radius_sensitivity.py`, nhánh này)
+- [x] Bảng lực kiểm định, ghi chú Hạn chế và hallucination (đã đối chiếu: phần lớn có sẵn trong luận văn)
+
+### Việc của bạn (máy nhà, cần OSRM)
+- [ ] Bật OSRM (`docker compose up -d osrm`)
+- [ ] Chạy kiểm 4 ca #1, #8, #16, #42 (`routing_ceiling.py`, `--out` mới)
+- [ ] Chạy độ nhạy bán kính (`radius_sensitivity.py`, `--out` mới)
+- [ ] Chạy E1 và E4 (nhánh `claude/rq3-kb`, nạp KB ngay trước khi chạy)
+- [ ] Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền
+- [ ] Quyết định có chạy E2 hay không (khoảng 41 lượt Gemini, cần bạn đồng ý số lượt)
+
+### Việc của Claude (sau khi bạn gửi kết quả)
+- [ ] Đọc kết quả 4 ca, ghi lý do từng ca
+- [ ] Phân tích độ nhạy bán kính
+- [ ] Phân tích E1/E4 và cập nhật `docs/RQ3_PRELIM_2026-12-14.md`
+- [ ] Chấm phiếu người duyệt thứ hai
+- [ ] Kiểm tra bộ thu thập tin có đủ bài mới không
+- [ ] Tổng hợp `docs/hoidong/KET_QUA_BO_SUNG.md`
+
+### Quy trình và dự phòng
+- [ ] Antigravity review hai nhánh `claude/rq2-analysis-tools` và `claude/rq3-kb` (chạm `app/agents/perception.py`)
+- [ ] Bạn quyết định merge (không có merge hay push khi chưa có bạn đồng ý)
+- [ ] (Nếu còn thời gian) thêm ca mới hoặc nối `near()` vào luồng: nếu trễ thì dời sang giai đoạn 2
+
+## Nhóm 2: Thuyết trình và slide
+
+- [ ] Slide kiến trúc tổng thể: thành phần, luồng dữ liệu, nơi gọi LLM (góp ý 10)
+- [ ] Slide kết quả bổ sung: 4 ca, bán kính, người duyệt thứ hai, E1/E4
+- [ ] Slide hạn chế và hướng phát triển (góp ý 1, 4, 7)
+- [ ] Slide KB và RQ3, ghi rõ là bản thử nghiệm
+- [ ] Câu hỏi dự kiến 11 câu theo 11 góp ý của thầy, kèm câu trả lời (Claude soạn, bạn duyệt)
+- [ ] Câu trả lời cho phép gộp 62 ca (p riêng của bộ giữ riêng 20 ca là bằng chứng độc lập, 62 ca chỉ bổ trợ)
+- [ ] Nhấn mạnh bộ giữ riêng chỉ chạy một lần (góp ý 6)
+- [ ] Rà lại số liệu trên slide với file kết quả
+- [ ] Canva: duyệt 20 slide đã viết lại (chưa lưu), xóa slide mẫu 29 và 30
+- [ ] Tập trình bày, đo thời gian
+
+Ghi chú: bạn đã bảo tạm bỏ qua slide ở 23:01. Nhóm này vẫn đặt ở đây để theo dõi, làm sau nhóm kỹ thuật.
