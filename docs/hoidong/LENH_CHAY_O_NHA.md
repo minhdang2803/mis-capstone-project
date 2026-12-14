@@ -1,0 +1,43 @@
+# Lệnh chạy ở máy nhà (cần OSRM) cho các góp ý của thầy
+
+Chỉ chạy trên máy nhà (không dùng máy công ty). Không lệnh nào gọi Gemini nếu cache đủ. Không ghi đè file kết quả cũ:
+mỗi lệnh dùng `--out` mới. Đặt `R=/Users/minhdang2803/Documents/final_capstone_project` (repo chính, có `.venv` và `.env`).
+
+## 0. Bật OSRM (một lần)
+```
+cd $R && docker compose up -d osrm
+```
+
+## 1. Góp ý 2: kiểm 4 ca định tuyến #1, #8, #16, #42 (không gọi LLM)
+```
+cd $R/.worktrees/hoi-dong-28-12
+$R/.venv/bin/python scripts/routing_ceiling.py --scenarios data/scenarios_v2.json \
+    --out data/routing_ceiling_v2_recheck_20261215.json
+```
+Chỉ xem 4 ca trên trong file kết quả: còn đường vòng không, và dùng chiến lược nào (`perpendicular` hay `ring`).
+`data/routing_ceiling_v2.json` cũ không bị đụng.
+
+## 2. Góp ý 5 và 8: E1 (độ trễ khi trúng/trượt KB) và E4 (42 ca qua KB, so 35/42)
+Chạy trong worktree của nhánh `claude/rq3-kb` (chứa module KB; chưa review, chưa merge):
+```
+cd $R/.worktrees/rq3-kb
+$R/.venv/bin/python scripts/kb_build.py --out .knowledge_base/kb_seed_20261215.jsonl
+KB_ENABLED=true KB_PATH=.knowledge_base/kb_seed_20261215.jsonl PERCEPTION_CACHE_ENABLED=true \
+  PERCEPTION_CACHE_DIR=$R/.perception_cache_rq2 \
+  $R/.venv/bin/python tests/run_rq1_experiment.py --scenarios data/scenarios_v2.json \
+  --systems B1_OSRM,PROPOSED --max-reflections 2 --out data/results_rq3_c2_20261215.csv
+```
+- Nạp KB ngay trước khi chạy vì TTL mặc định 6 giờ.
+- So với `data/results_rq2c_k2.csv` (ngân sách 2, cache ấm, 35/42).
+- Lưu ý khi đọc: KB nạp từ chính cache của 42 ca nên E4 chỉ là kiểm tra không thoái lui, không chứng minh KB tốt hơn.
+- `kb_build.py` cần mạng để geocode tên đường ngoài bảng 118 điểm.
+- Nếu trong log thấy lệnh gọi Gemini bất ngờ, dừng lại và báo mình.
+
+## 3. Góp ý 3: độ nhạy bán kính vùng ngập 250/350/500 m
+**Chưa có script.** Bán kính mặc định là `settings.DEFAULT_HAZARD_RADIUS_M = 350` và được gán lúc geocode, không đọc từ biến
+môi trường. Cần viết một script ghi đè bán kính trên các vùng đã trích rồi chạy lại Reasoning + Reflector (không sửa `app/`).
+Việc này làm sau khi mục 1 và 2 chạy xong.
+
+## 4. Người duyệt thứ hai (không cần máy)
+Gửi hai phiếu `docs/review/review_20261214_step1_blind.csv` và `review_20261214_step2_verify.csv` (nhánh
+`claude/rq2-analysis-tools`). Giữ lại file `_ANSWER_KEY_author_only.csv`. Khi có phiếu đã điền: `scripts/score_review.py`.
