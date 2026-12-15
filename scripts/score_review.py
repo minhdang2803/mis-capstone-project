@@ -28,7 +28,7 @@ _PREFIXES = ("tuyến đường ", "đường ", "phố ", "tuyến ")
 def fold(name):
     """Lower-case, drop one leading 'đường'-type word, then drop accents. The prefix is cut BEFORE accents are
     removed, otherwise a surname such as 'Dương' would be mistaken for 'đường'."""
-    t = " ".join(name.lower().split())
+    t = " ".join(unicodedata.normalize("NFC", name.lower()).split())      # a sheet typed on macOS may be NFD
     for p in _PREFIXES:
         if t.startswith(p):
             t = t[len(p):]

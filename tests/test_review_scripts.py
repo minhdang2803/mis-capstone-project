@@ -73,3 +73,13 @@ def test_fold_keeps_surname_duong():
     assert score_review.fold("Đường Dương Văn Cam") == "duong van cam"
     assert score_review.fold("tuyến đường Quốc Hương") == "quoc huong"
     assert score_review.fold("Đường Nguyễn Hữu Cảnh") == "nguyen huu canh"
+
+
+def test_fold_accepts_decomposed_unicode():
+    """The same name typed as NFD (separate accent marks) must fold like the NFC form the answer key uses."""
+    import unicodedata
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import score_review
+    for name in ("Đường Nguyễn Hữu Cảnh", "tuyến đường Quốc Hương", "Dương Đình Hội"):
+        assert score_review.fold(unicodedata.normalize("NFD", name)) == score_review.fold(name)
+    assert score_review.fold(unicodedata.normalize("NFD", "Đường Nguyễn Hữu Cảnh")) == "nguyen huu canh"
