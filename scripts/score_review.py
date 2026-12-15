@@ -22,11 +22,20 @@ sys.path.insert(0, os.path.dirname(__file__))
 import rq2_stats  # noqa: E402
 
 
+_PREFIXES = ("tuyến đường ", "đường ", "phố ", "tuyến ")
+
+
 def fold(name):
-    t = unicodedata.normalize("NFD", name.lower().replace("đ", "d"))
+    """Lower-case, drop one leading 'đường'-type word, then drop accents. The prefix is cut BEFORE accents are
+    removed, otherwise a surname such as 'Dương' would be mistaken for 'đường'."""
+    t = " ".join(name.lower().split())
+    for p in _PREFIXES:
+        if t.startswith(p):
+            t = t[len(p):]
+            break
+    t = unicodedata.normalize("NFD", t.replace("đ", "d"))
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
-    t = " ".join(t.split())
-    return t[len("duong "):] if t.startswith("duong ") else t
+    return " ".join(t.split())
 
 
 def rows(path):
@@ -45,10 +54,13 @@ def main():
     args = ap.parse_args()
     key = {r[0]: {fold(s) for s in r[2].split("|") if s} for r in rows(f"{args.prefix}_ANSWER_KEY_author_only.csv")}
     both = rev_total = auth_total = 0
-    for r in rows(f"{args.prefix}_step1_blind.csv"):
+    with open(f"{args.prefix}_step1_blind.csv", encoding="utf-8-sig", newline="") as f:
+        step1 = list(csv.reader(f))
+    col = next(i for i, h in enumerate(step1[0]) if h.startswith("STEP 1"))      # by header, not by position
+    for r in step1[1:]:
         sid = r[0]
-        reviewer = {fold(s) for s in r[5].replace(";", ",").replace("\n", ",").split(",") if s.strip()}
-        if not reviewer and not any(c.strip() for c in r[5:6]):
+        reviewer = {fold(s) for s in r[col].replace(";", ",").replace("\n", ",").split(",") if s.strip()}
+        if not reviewer and not r[col].strip():
             print(f"scenario {sid}: step 1 left empty, skipped")
             continue
         both += len(reviewer & key[sid])

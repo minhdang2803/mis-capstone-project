@@ -2,7 +2,8 @@
 Build the sheet for a second reviewer of the scenario data (thesis limitation 6.3: only the author reviewed).
 
 Draws a stratified sample of scenarios with a fixed seed and writes two files:
-  * a reviewer sheet (CSV): the article excerpt and link, the origin and destination, and EMPTY columns.
+  * a reviewer sheet (CSV): the article excerpt and link, and EMPTY columns. It must not carry the origin or destination:
+    the scenario builder named those points after the author's hazard streets, so they would give the answer away.
     Step 1 is blind: the reviewer lists the flooded streets they find in the text before seeing the author's list.
     Step 2 (second file) shows the author's hazards, and the reviewer marks each as right, wrong or unclear.
   * an answer key (CSV) kept by the author: scenario id and the author's hazards. Do not give it to the reviewer.
@@ -67,10 +68,9 @@ def main():
     picked = draw(scenarios, args.n, args.seed)
 
     write_new(f"{args.out_prefix}_step1_blind.csv",
-              ["scenario_id", "article_link", "excerpt", "origin", "destination",
+              ["scenario_id", "article_link", "excerpt",
                "STEP 1: flooded streets you find in the text (list them)", "your notes"],
-              [[sc["id"], sc.get("source_url", ""), sc["news_context"], sc["origin"]["name"], sc["destination"]["name"], "", ""]
-               for sc in picked])
+              [[sc["id"], sc.get("source_url", ""), sc["news_context"], "", ""] for sc in picked])
     write_new(f"{args.out_prefix}_step2_verify.csv",
               ["scenario_id", "street", "lat", "lon", "radius_m", "map link",
                "STEP 2: is this a flooded place described in the article? (right / wrong / unclear)",

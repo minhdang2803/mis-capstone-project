@@ -40,11 +40,36 @@ def test_sheets_are_written_once_and_scored(tmp_path):
         sheet = list(csv.reader(f))
     for row in sheet[1:]:
         streets = dict((k[0], k[2].split("|")) for k in key)[row[0]]
-        row[5] = ", ".join(streets)
-    sheet[1][5] += ", Đường Lạ"
+        row[3] = ", ".join(streets)
+    sheet[1][3] += ", Đường Lạ"
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         csv.writer(f).writerows(sheet)
     out = run([os.path.join(ROOT, "scripts", "score_review.py"), "--prefix", prefix])
     assert out.returncode == 0 and "recall of the author's streets: " in out.stdout
     assert "100%" in out.stdout.split("precision")[0]          # every author street was found
     assert "precision of the reviewer's streets" in out.stdout and "no data" in out.stdout  # step 2 still empty
+
+
+def test_blind_sheet_does_not_leak_the_answer(tmp_path):
+    """The blind sheet must not carry origin/destination (they were named after the hazard streets) nor any author street."""
+    prefix = str(tmp_path / "rev")
+    assert run([os.path.join(ROOT, "scripts", "make_review_sample.py"), "--n", "12", "--out-prefix", prefix]).returncode == 0
+    with open(f"{prefix}_step1_blind.csv", encoding="utf-8-sig", newline="") as f:
+        sheet = list(csv.reader(f))
+    assert [h.lower() for h in sheet[0] if h.lower() in ("origin", "destination")] == []
+    assert len(sheet[0]) == 5
+    with open(f"{prefix}_ANSWER_KEY_author_only.csv", encoding="utf-8-sig", newline="") as f:
+        key = {r[0]: r[2].split("|") for r in list(csv.reader(f))[1:]}
+    for row in sheet[1:]:
+        text = " ".join(row[:2] + row[3:])          # every cell except the article excerpt itself
+        for street in key[row[0]]:
+            assert street not in text
+
+
+def test_fold_keeps_surname_duong():
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import score_review
+    assert score_review.fold("Dương Đình Hội") == "duong dinh hoi"
+    assert score_review.fold("Đường Dương Văn Cam") == "duong van cam"
+    assert score_review.fold("tuyến đường Quốc Hương") == "quoc huong"
+    assert score_review.fold("Đường Nguyễn Hữu Cảnh") == "nguyen huu canh"
