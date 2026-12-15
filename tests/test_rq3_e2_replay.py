@@ -233,3 +233,15 @@ def test_newest_per_street_counts_a_street_once():
     assert len(raw) == 2
     kept = E2._newest_per_street(raw)
     assert len(kept) == 1 and kept[0].posted_at.startswith("2026-06-05")
+
+
+def test_a_kb_zone_for_a_street_the_article_itself_extracted_is_not_added_twice():
+    """Second half of the dedup fix: A stored Quoc Huong; D (later, another event) extracts Quoc Huong itself. The set must
+    hold it once (D's own zone), so no KB zone, no stale zone, and n_zones equals the number of own zones."""
+    arts = [dict(art("A", 1, "g1", ["Quốc Hương"], "Mưa lớn làm đường Quốc Hương ngập sâu."), t=E2.parse_posted("01/06/2026")),
+            dict(art("D", 2, "g2", ["Quốc Hương"], "Đường Quốc Hương lại ngập."), t=E2.parse_posted("02/06/2026"))]
+    ext = {"A": [zone("Quốc Hương", 10.8055, 106.73)], "D": [zone("Quốc Hương", 10.8055, 106.73)]}
+    res = E2.run_conditions(arts, ext, [])
+    for c in ("C2_ttl72h", "C2_no_expiry"):
+        d = cond(res, "D", c)
+        assert d["n_kb_zones"] == 0 and d["n_zones"] == 1 and d["n_stale"] == 0, c
