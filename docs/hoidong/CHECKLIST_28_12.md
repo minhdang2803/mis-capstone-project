@@ -20,7 +20,7 @@
 - [x] Chạy E1 và E4 (nhánh `claude/rq3-kb`, nạp KB ngay trước khi chạy): 35/42 như cũ, trúng KB 28/42
 - [x] Chạy script sự cố khác + một chiều (mục 5 trong `LENH_CHAY_O_NHA.md`, góp ý 4)
 - [ ] Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền
-- [x] E2 phát lại 41 bài (nhánh `claude/rq3-e2-replay`, 16 lượt Gemini): KB không hạn 40/41 truy vấn có vùng cũ; KB có hạn 0 vùng cũ nhưng trúng 0/41
+- [x] E2 phát lại 42 bài (nhánh `claude/rq3-e2-replay`, 17 lượt Gemini): KB không hạn 41/42 truy vấn có vùng cũ; KB có hạn 0 vùng cũ nhưng trúng 0/42
 
 ### Việc của Claude (sau khi bạn gửi kết quả)
 - [x] Đọc kết quả 4 ca, ghi lý do từng ca
