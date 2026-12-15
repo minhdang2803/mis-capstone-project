@@ -42,7 +42,11 @@ def newcombe_paired_diff_ci(a, b, c, d, z=Z95):
     p1, l1, u1 = wilson(a + b, n, z)  # higher
     p2, l2, u2 = wilson(a + c, n, z)  # lower
     denom = (a + b) * (c + d) * (a + c) * (b + d)
-    phi = (a * d - b * c) / math.sqrt(denom) if denom > 0 else 0.0
+    # Newcombe's corrected phi: A = ad - bc, C = A - n/2 if A > n/2, 0 if 0 <= A <= n/2, A if A < 0. Without the
+    # -n/2 term, phi reaches 1 when b = c = 0 and the interval collapses (e.g. 15/0/0/15 gave [0, 0]).
+    A = a * d - b * c
+    C = A - n / 2 if A > n / 2 else (0.0 if A >= 0 else float(A))
+    phi = C / math.sqrt(denom) if denom > 0 else 0.0
     diff = p1 - p2
     low = diff - math.sqrt(max(0.0, (p1 - l1) ** 2 + (u2 - p2) ** 2 - 2 * phi * (p1 - l1) * (u2 - p2)))
     high = diff + math.sqrt(max(0.0, (u1 - p1) ** 2 + (p2 - l2) ** 2 - 2 * phi * (u1 - p1) * (p2 - l2)))

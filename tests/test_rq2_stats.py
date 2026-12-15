@@ -39,6 +39,15 @@ def test_newcombe_interval_properties():
     assert abs(l_a + h_a) < 1e-9 and (h_b - l_b) < (h_a - l_a)
 
 
+def test_newcombe_phi_is_corrected_when_there_are_no_discordant_pairs():
+    """Without Newcombe's -n/2 correction the interval of a table with b = c = 0 and a = d collapsed to [0, 0]."""
+    diff, low, high = rs.newcombe_paired_diff_ci(15, 0, 0, 15)
+    assert diff == 0 and low < -0.05 and high > 0.05
+    # pilot-like table: 35 both avoid, 5 neither, no discordant pair; 90% interval is NOT inside +-5 points
+    r = rs.equivalence_test(35, 0, 0, 5, 0.05)
+    assert r["ci90_high"] > 0.05 and r["equivalent"] is False
+
+
 def test_newcombe_coverage_is_near_nominal():
     rng = random.Random(7)
     n, hits, reps = 60, 0, 600
