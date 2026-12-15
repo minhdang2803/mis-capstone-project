@@ -149,7 +149,7 @@ def _store(base, art: Dict[str, Any], hazards: List[Dict[str, Any]], expires: Op
 
 def _newest_per_street(entries: List[Any]) -> List[Any]:
     """One entry per street (the most recently posted), like KnowledgeBase._live_by_street. Counting every raw entry
-    counted a street once for each article that mentioned it (first E2 run: 80 stale zones on 52 distinct streets)."""
+    counted a street once for each article that mentioned it (first E2 run: 80 stale zones on 51 distinct streets)."""
     best: Dict[str, Any] = {}
     for e in entries:
         k = kb.fold_key(e.street)

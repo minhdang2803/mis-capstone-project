@@ -224,7 +224,7 @@ def test_call_counter_stops_at_the_cap_and_disables_client_retries(tmp_path, mon
 
 
 def test_newest_per_street_counts_a_street_once():
-    """Two articles naming the same street leave one KB zone for it, the later one (first run counted 80 zones on 52 streets)."""
+    """Two articles naming the same street leave one KB zone for it, the later one (first run counted 80 stale zones on 51 streets)."""
     base = E2.new_kb()
     owner = {}
     E2._store(base, dict(art("A", 1, "g1", ["Nguyễn Hữu Cảnh"], "Đường Nguyễn Hữu Cảnh ngập"), t=E2.parse_posted("01/06/2026")), [zone("Nguyễn Hữu Cảnh")], "2999-01-01T00:00:00+07:00", None, owner)
