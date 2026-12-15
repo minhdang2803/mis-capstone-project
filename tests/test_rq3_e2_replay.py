@@ -221,3 +221,15 @@ def test_call_counter_stops_at_the_cap_and_disables_client_retries(tmp_path, mon
     # a repeat of an answered text is served from the cache and costs nothing, even at the cap
     perceive("Mưa làm đường Quốc Hương ngập, lần 1.", "a2")
     assert counter["calls"] == 2 and len(calls) == 2
+
+
+def test_newest_per_street_counts_a_street_once():
+    """Two articles naming the same street leave one KB zone for it, the later one (first run counted 80 zones on 52 streets)."""
+    base = E2.new_kb()
+    owner = {}
+    E2._store(base, dict(art("A", 1, "g1", ["Nguyễn Hữu Cảnh"], "Đường Nguyễn Hữu Cảnh ngập"), t=E2.parse_posted("01/06/2026")), [zone("Nguyễn Hữu Cảnh")], "2999-01-01T00:00:00+07:00", None, owner)
+    E2._store(base, dict(art("B", 5, "g2", ["Nguyễn Hữu Cảnh"], "Đường Nguyễn Hữu Cảnh ngập"), t=E2.parse_posted("05/06/2026")), [zone("Nguyễn Hữu Cảnh")], "2999-01-01T00:00:00+07:00", None, owner)
+    raw = base.live_entries(E2.parse_posted("20/06/2026"))
+    assert len(raw) == 2
+    kept = E2._newest_per_street(raw)
+    assert len(kept) == 1 and kept[0].posted_at.startswith("2026-06-05")

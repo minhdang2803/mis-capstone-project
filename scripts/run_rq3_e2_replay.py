@@ -1,5 +1,5 @@
 """
-RQ3 experiment E2: replay of the 41 dated news articles (docs/RQ3_KB_DESIGN.md, section 5).
+RQ3 experiment E2: replay of the 42 dated news articles (docs/RQ3_KB_DESIGN.md, section 5).
 
 The articles are sorted by posting date; each one is a query at that moment, and its input text is the `excerpt`.
 For every query the script builds the set of avoid zones that each condition would hold and measures it. There is no
@@ -10,14 +10,14 @@ routing and no detour length: the articles have no origin/destination pair, so E
   C2-no-expiry     as C2 but entries never expire
   gazetteer        all 118 static points of data/hcmc_flood_blackspots.json, always on
 
-Measures per condition over the 41 queries:
+Measures per condition over the 42 queries:
   stale   zones in the set that come from another event (other event_group) and whose street the article does not
           name at all. Reported: queries with >= 1 stale zone, mean stale zones per query.
   missed  streets of the article that the set does not contain. Main figure: streets listed for the article that
           its excerpt actually names (the model only reads the excerpt); secondary: every listed street.
   hits    C2 only: queries where the KB lookup would answer without Gemini, versus queries that still need Gemini.
 
-Gemini (AGENTS.md rule 1): the default mode is --dry-run, which makes no network call and prints the exact number of
+Gemini (AGENTS.md rule 1): the default mode is a dry run (there is no --dry-run flag; --execute turns it off), which makes no network call and prints the exact number of
 Gemini calls a real run needs (articles whose extraction is not in the cache). A real run needs --execute, refuses
 to start if the need exceeds --max-calls (default 45), counts every call before it is made, and stops at the cap.
 There are no retries (retries=0, client max_retries=0): a failed article stops the run, and the cache keeps the
@@ -147,6 +147,17 @@ def _store(base, art: Dict[str, Any], hazards: List[Dict[str, Any]], expires: Op
     return rejected
 
 
+def _newest_per_street(entries: List[Any]) -> List[Any]:
+    """One entry per street (the most recently posted), like KnowledgeBase._live_by_street. Counting every raw entry
+    counted a street once for each article that mentioned it (first E2 run: 80 stale zones on 52 distinct streets)."""
+    best: Dict[str, Any] = {}
+    for e in entries:
+        k = kb.fold_key(e.street)
+        if k not in best or kb.parse_time(e.posted_at) > kb.parse_time(best[k].posted_at):
+            best[k] = e
+    return list(best.values())
+
+
 def run_conditions(arts: List[Dict[str, Any]], extractions: Dict[str, List[Dict[str, Any]]],
                    gazetteer: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Replay in time order. `extractions[id]` are the zones Perception produced for that article."""
@@ -165,8 +176,9 @@ def run_conditions(arts: List[Dict[str, Any]], extractions: Dict[str, List[Dict[
         row["conditions"]["C0_C1"] = measure(art, own, own_zones)
         for c in conds:
             base = bases[c]
-            live = base.live_entries(art["t"])
-            kb_zones = [_zone(e.to_hazard(), "kb", owners[c][e.id]) for e in live]
+            live = _newest_per_street(base.live_entries(art["t"]))      # as KnowledgeBase.lookup/near do: one entry per street
+            own_keys = {kb.fold_key(z["street"]) for z in own_zones}
+            kb_zones = [_zone(e.to_hazard(), "kb", owners[c][e.id]) for e in live if kb.fold_key(e.street) not in own_keys]
             m = measure(art, own, own_zones + kb_zones)
             m["n_kb_zones"] = len(kb_zones)
             lookup = base.lookup(kb.extract_query_streets(art["excerpt"]), art["t"])
@@ -253,6 +265,7 @@ def probe_cache(arts: List[Dict[str, Any]], cache_dir: str) -> Dict[str, Dict[st
         return r
 
     def miss(*_a, **_k):
+        found["hit"] = False        # a cache file that is read but unusable still needs a Gemini call
         raise _DryRunMiss()
 
     try:
