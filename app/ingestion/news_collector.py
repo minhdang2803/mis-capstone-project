@@ -308,18 +308,23 @@ def load_gazetteer_names(path: Optional[str] = None) -> List[str]:
         return sorted({s["street"] for s in json.load(f)["blackspots"]})
 
 
+_SHORT_CODE_RE = re.compile(r"[a-z]\d{1,2}|\d{1,2}[a-z]")  # folded road codes such as "d2", "n1", "3a"
+
+
 def find_streets(sents: List[str], gazetteer: List[str], flood_only: bool = True) -> List[str]:
     """Streets named in flood sentences: rule matches first, then gazetteer names found verbatim.
 
     flood_only=False reads every sentence: for text already known to be a flood report (a user's news context),
-    where a sentence may say "nước lênh láng" or "biển nước" without the keyword the collector filters on."""
+    where a sentence may say "nước lênh láng" or "biển nước" without the keyword the collector filters on. Only then
+    is a two-character road code ("D2", "N1") kept; the collector's own use (flood_only=True) is unchanged."""
     found: List[str] = []
     seen = set()
 
     def add(name):
         key = fold(name)
         is_district = bool(_HCMC_RE.fullmatch(key))  # "Bình Thạnh", "Thủ Đức" are places, not streets
-        if key and key not in seen and key not in _NOT_STREETS and not is_district and len(key) > 2:
+        if key and key not in seen and key not in _NOT_STREETS and not is_district \
+                and (len(key) > 2 or (not flood_only and _SHORT_CODE_RE.fullmatch(key))):
             seen.add(key)
             found.append(name)
 

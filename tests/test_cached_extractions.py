@@ -6,7 +6,9 @@ import sys
 import pytest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-CACHE = os.environ.get("PERCEPTION_CACHE_DIR_FOR_TESTS", os.path.join(ROOT, "..", "..", ".perception_cache_rq2"))
+_HERE = os.path.join(ROOT, ".perception_cache_rq2")                      # main checkout
+_WORKTREE = os.path.join(ROOT, "..", "..", ".perception_cache_rq2")      # .worktrees/<name>/ next to the main checkout
+CACHE = os.environ.get("PERCEPTION_CACHE_DIR_FOR_TESTS") or (_HERE if os.path.isdir(_HERE) else _WORKTREE)
 
 
 @pytest.mark.skipif(not os.path.isdir(CACHE), reason="needs the untracked .perception_cache_rq2")
