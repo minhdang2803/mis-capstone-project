@@ -22,6 +22,14 @@ def approved(base, street, now=T0, reliability=2, **kw):
     return e
 
 
+def test_fold_key_keeps_the_surnames_duong_pho_tuyen():
+    assert kb.fold_key("Dương Đình Hội") == "duong dinh hoi"
+    assert kb.fold_key("Đường Dương Văn Cam") == kb.fold_key("duong Duong Van Cam") == "duong van cam"
+    assert kb.fold_key("tuyến đường Quốc Hương") == "quoc huong"
+    assert kb.fold_key("Phó Đức Chính") == "pho duc chinh" and kb.fold_key("Phố Huế") == "hue"
+    assert kb.fold_key("Duong Nguyen Van Linh") == "nguyen van linh"
+
+
 def test_fold_key_ignores_accents_case_and_prefix():
     assert kb.fold_key("Đường Lý Tế Xuyên") == kb.fold_key("ly te xuyen") == "ly te xuyen"
 

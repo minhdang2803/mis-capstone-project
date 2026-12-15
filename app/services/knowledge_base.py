@@ -31,15 +31,23 @@ from app.core.settings import settings
 PENDING, APPROVED, REJECTED = "pending", "approved", "rejected"
 
 
+_PREFIXES = ("tuyến đường ", "tuyen duong ", "đường ", "duong ", "phố ", "pho ", "tuyến ", "tuyen ")
+
+
 def fold_key(name: str) -> str:
-    """Accent-free, lower-case street key without the 'đường/phố/tuyến' prefix."""
-    text = unicodedata.normalize("NFD", (name or "").lower().replace("đ", "d"))
-    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
-    text = " ".join(text.split())
-    for prefix in ("duong ", "pho ", "tuyen "):
+    """Accent-free, lower-case street key without the 'đường/phố/tuyến' prefix.
+
+    The prefix is cut BEFORE the accents are removed, so the surnames 'Dương', 'Phó' and 'Tuyên' keep their first word
+    ('Dương Đình Hội' -> 'duong dinh hoi'); a prefix typed without accents ('Duong Nguyen Van Linh') is still cut.
+    """
+    text = " ".join(unicodedata.normalize("NFC", (name or "").lower()).split())
+    for prefix in _PREFIXES:
         if text.startswith(prefix):
             text = text[len(prefix):]
-    return text
+            break
+    text = unicodedata.normalize("NFD", text.replace("đ", "d"))
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
+    return " ".join(text.split())
 
 
 class KBValidationError(ValueError):
