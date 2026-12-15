@@ -61,6 +61,12 @@ class KBValidationError(ValueError):
 MAX_RADIUS_M = 2000.0
 
 
+def _radius(hazard: Dict[str, Any]) -> float:
+    """Radius of a hazard: the default only when it is missing (None); 0 or a negative number stays and fails the range check."""
+    raw = hazard.get("radius_m")
+    return float(settings.DEFAULT_HAZARD_RADIUS_M if raw is None else raw)
+
+
 def validate_hazard(hazard: Dict[str, Any], source_text: Optional[str] = None) -> List[str]:
     """Problems that keep a hazard out of the KB: no street, coordinates missing or outside Ho Chi Minh City,
     a radius that is not in (0, MAX_RADIUS_M], and, when the source text is given, a street name that does not
@@ -79,7 +85,7 @@ def validate_hazard(hazard: Dict[str, Any], source_text: Optional[str] = None) -
     except (KeyError, TypeError, ValueError):
         problems.append("missing or invalid coordinates")
     try:
-        radius = float(hazard.get("radius_m") or settings.DEFAULT_HAZARD_RADIUS_M)
+        radius = _radius(hazard)
         if not 0 < radius <= MAX_RADIUS_M:
             problems.append(f"radius {radius:g} m outside (0, {MAX_RADIUS_M:g}]")
     except (TypeError, ValueError):
@@ -91,9 +97,13 @@ def validate_hazard(hazard: Dict[str, Any], source_text: Optional[str] = None) -
     return problems
 
 
-def parse_time(value: str) -> datetime:
-    dt = datetime.fromisoformat(value)
+def _aware(dt: datetime) -> datetime:
+    """A naive datetime is read as UTC, the same rule parse_time applies to stored timestamps."""
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def parse_time(value: str) -> datetime:
+    return _aware(datetime.fromisoformat(value))
 
 
 def ttl_hours(reason: Optional[str]) -> float:
@@ -127,7 +137,7 @@ class KBEntry:
 
     def is_live(self, now: datetime, max_reliability: int) -> bool:
         return (self.review_status == APPROVED and self.reliability <= max_reliability
-                and now < parse_time(self.expires_at))
+                and _aware(now) < parse_time(self.expires_at))
 
     def to_hazard(self) -> Dict[str, Any]:
         """Same shape as the hazards Perception builds, so Reasoning and Reflector see no difference."""
@@ -138,6 +148,18 @@ class KBEntry:
             "time_window": self.time_window, "severity": self.severity, "reason": self.reason,
             "kb_id": self.id,
         }
+
+
+def _check_entry(e: "KBEntry") -> None:
+    """Raise ValueError/TypeError when a stored line would break every later query (bad time, number or status).
+    Without this, one line with a malformed `expires_at` made live_entries() fail for the whole KB."""
+    parse_time(e.posted_at)
+    parse_time(e.expires_at)
+    float(e.lat), float(e.lon), float(e.radius_m)
+    if e.review_status not in (PENDING, APPROVED, REJECTED):
+        raise ValueError(f"unknown review status {e.review_status!r}")
+    if e.reliability not in (1, 2, 3):
+        raise ValueError(f"unknown reliability {e.reliability!r}")
 
 
 def corridor_distance_m(point: Tuple[float, float], a: Tuple[float, float], b: Tuple[float, float]) -> float:
@@ -179,8 +201,10 @@ class KnowledgeBase:
                     if not line:
                         continue
                     try:
-                        self.entries.append(KBEntry(**json.loads(line)))
-                    except (ValueError, TypeError):
+                        entry = KBEntry(**json.loads(line))
+                        _check_entry(entry)
+                        self.entries.append(entry)
+                    except (ValueError, TypeError, KeyError):
                         continue  # a broken line is skipped, never fatal
         except OSError:
             pass
@@ -211,7 +235,7 @@ class KnowledgeBase:
             raise KBValidationError(problems)
         entry = KBEntry(
             street=hazard["street"], lat=float(hazard["lat"]), lon=float(hazard["lon"]),
-            radius_m=float(hazard.get("radius_m") or settings.DEFAULT_HAZARD_RADIUS_M),
+            radius_m=_radius(hazard),
             ward=hazard.get("ward"), district=hazard.get("district"),
             location_description=hazard.get("location_description"), depth_cm=hazard.get("depth_cm"),
             severity=hazard.get("severity"), reason=hazard.get("reason"), time_window=hazard.get("time_window"),
@@ -300,14 +324,24 @@ def extract_query_streets(text: str) -> List[str]:
     return nc.find_streets(sents, nc.load_gazetteer_names(), flood_only=False)
 
 
-_KB: Optional[Tuple[str, KnowledgeBase]] = None
+_KB: Optional[Tuple[Tuple[Any, ...], KnowledgeBase]] = None
+
+
+def _file_signature(path: str) -> Tuple[Any, ...]:
+    try:
+        st = os.stat(path)
+        return (path, st.st_mtime_ns, st.st_size, st.st_ino)
+    except OSError:
+        return (path, None)
 
 
 def get_kb() -> KnowledgeBase:
-    """Process-wide KB for the configured path (reloaded when the path setting changes)."""
+    """Process-wide KB for the configured path. Reloaded when the path setting changes or when the file itself changes
+    (save() replaces it atomically, so its inode and mtime change); one os.stat per call."""
     global _KB
-    if _KB is None or _KB[0] != settings.KB_PATH:
-        _KB = (settings.KB_PATH, KnowledgeBase(settings.KB_PATH))
+    sig = _file_signature(settings.KB_PATH)
+    if _KB is None or _KB[0] != sig:
+        _KB = (sig, KnowledgeBase(settings.KB_PATH))
     return _KB[1]
 
 

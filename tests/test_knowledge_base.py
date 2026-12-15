@@ -254,3 +254,64 @@ def test_add_pending_refuses_a_hazard_that_fails_and_stores_nothing(tmp_path):
     assert "street name not in the source text" in err.value.problems and base.entries == []
     base.add_pending(hz("Hoàng Quốc Việt"), T0.isoformat(), source_text="Ngập từ cầu Ông Đội đến đường Hoàng Quốc Việt.")
     assert len(base.entries) == 1
+
+
+def test_radius_zero_is_refused_and_only_a_missing_radius_takes_the_default():
+    assert any("radius" in p for p in kb.validate_hazard(hz("Lý Tế Xuyên", radius=0)))
+    assert any("radius" in p for p in kb.validate_hazard(hz("Lý Tế Xuyên", radius=-5)))
+    h = hz("Lý Tế Xuyên")
+    h.pop("radius_m")
+    assert kb.validate_hazard(h) == []
+    base = kb.KnowledgeBase("/nonexistent/kb.jsonl")
+    assert base.add_pending(h, posted_at=T0.isoformat()).radius_m == settings.DEFAULT_HAZARD_RADIUS_M
+    with pytest.raises(kb.KBValidationError):
+        base.add_pending(hz("Lý Tế Xuyên", radius=0), posted_at=T0.isoformat())
+
+
+def test_a_naive_now_is_read_as_utc_instead_of_failing(tmp_path):
+    base = kb.KnowledgeBase(str(tmp_path / "kb.jsonl"))
+    approved(base, "Lý Tế Xuyên")
+    naive = (T0 + timedelta(hours=1)).replace(tzinfo=None)
+    assert [e.street for e in base.live_entries(naive)] == ["Lý Tế Xuyên"]
+    assert base.lookup(["Lý Tế Xuyên"], naive).hit
+    assert base.lookup(["Lý Tế Xuyên"], (T0 + timedelta(hours=7)).replace(tzinfo=None)).hit is False  # past the 6 h TTL
+
+
+def test_a_line_with_a_malformed_time_or_status_is_skipped_not_fatal(tmp_path):
+    path = tmp_path / "kb.jsonl"
+    base = kb.KnowledgeBase(str(path))
+    approved(base, "Lý Tế Xuyên")
+    base.save()
+    good = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
+    bad_time = dict(good, id="bad1", expires_at="not a time")
+    bad_status = dict(good, id="bad2", review_status="maybe")
+    bad_number = dict(good, id="bad3", lat="x")
+    with open(path, "a", encoding="utf-8") as f:
+        for row in (bad_time, bad_status, bad_number):
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    reloaded = kb.KnowledgeBase(str(path))
+    assert [e.id for e in reloaded.entries] == [good["id"]]
+    assert reloaded.lookup(["Lý Tế Xuyên"], T0 + timedelta(hours=1)).hit  # the good line still answers
+
+
+def test_get_kb_reloads_when_the_file_is_replaced(tmp_path, monkeypatch):
+    path = tmp_path / "kb.jsonl"
+    monkeypatch.setattr(settings, "KB_PATH", str(path))
+    monkeypatch.setattr(kb, "_KB", None)
+    assert kb.get_kb().entries == []                      # file does not exist yet
+    base = kb.KnowledgeBase(str(path))
+    approved(base, "Lý Tế Xuyên")
+    base.save()                                           # atomic replace by another writer (the reviewer)
+    assert [e.street for e in kb.get_kb().entries] == ["Lý Tế Xuyên"]
+    approved(base, "Hiệp Bình")
+    base.save()
+    assert {e.street for e in kb.get_kb().entries} == {"Lý Tế Xuyên", "Hiệp Bình"}
+
+
+def test_two_character_road_codes_are_kept_for_a_lookup_but_not_by_the_collector():
+    text = "Những tuyến đường như Nguyễn Hữu Cảnh, D2, Nguyễn Xí ngập nặng."
+    assert "D2" in kb.extract_query_streets(text)
+    from app.ingestion import news_collector as nc
+    sents = nc.sentences(["Mưa lớn làm tuyến đường Nguyễn Hữu Cảnh, D2, Nguyễn Xí ngập nặng."])
+    assert "D2" not in nc.find_streets(sents, [])                       # collector default: unchanged
+    assert "D2" in nc.find_streets(sents, [], flood_only=False)
