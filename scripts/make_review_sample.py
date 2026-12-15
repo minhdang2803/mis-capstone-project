@@ -11,7 +11,7 @@ Draws a stratified sample of scenarios with a fixed seed and writes two files:
 Stratified by number of hazards (1, 2, 3 or more) so that single-street and multi-zone scenarios are both covered.
 
 Usage:
-  .venv/bin/python scripts/make_review_sample.py --n 12 --out-prefix docs/review/review_20261214
+  .venv/bin/python scripts/make_review_sample.py --n 12 --out-prefix docs/review/review_20261215
 Never overwrites existing files.
 """
 import argparse

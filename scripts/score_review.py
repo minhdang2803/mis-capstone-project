@@ -9,7 +9,7 @@ Reports, with 95% Wilson intervals:
 Matching ignores case, accents and a leading "đường". Percent agreement on a small sample is descriptive only.
 
 Usage:
-  .venv/bin/python scripts/score_review.py --prefix docs/review/review_20261214
+  .venv/bin/python scripts/score_review.py --prefix docs/review/review_20261215
 """
 import argparse
 import csv
