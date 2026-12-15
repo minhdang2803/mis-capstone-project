@@ -5,7 +5,7 @@ Cấu hình đã chọn: model **neon**, mức suy luận **xhigh**. Chỉ revie
 ## Bối cảnh
 Luận văn RQ1 đã nộp 14/12/2026 (kết quả đóng băng ở tag `rq1-frozen`, commit `aa3f393`). Hội đồng 28/12/2026. Hai nhánh dưới đây chỉ thêm công cụ phân tích và một knowledge base thử nghiệm; mục tiêu review là chắc chắn chúng **không làm đổi hành vi RQ1 đã đóng băng** và các con số báo cáo đúng với mã.
 
-## Nhánh 1: `claude/rq2-analysis-tools` (so với `rq1_luanvan_final`, 5 commit, chỉ thêm tệp, không đụng `app/`; đã push, `d55a23a`)
+## Nhánh 1: `claude/rq2-analysis-tools` (so với `rq1_luanvan_final`, 6 commit, chỉ thêm tệp, không đụng `app/`; đã push, `e63a102`)
 Commit: `55c483b`, `bf1ec69`, `ecf3011`, `a72c536`.
 Kiểm tra:
 1. `scripts/rq2_stats.py` (tương đương, Holm, Cochran's Q) và `scripts/rq2_power.py`, `scripts/rq_sample_size.py`: công thức McNemar chính xác hai phía, lực kiểm định; so với `tests/test_rq2_stats.py`. Bảng lực trong luận văn: tại tỷ lệ quan sát (0,286/0,071) n=100 cho 0,95; n=140 cho 0,99.
@@ -32,7 +32,8 @@ Kiểm tra `scripts/run_rq3_e2_replay.py` và `tests/test_rq3_e2_replay.py`: đ�
 - Phiếu mù lộ đáp án (nhánh 1, `d55a23a`): bỏ cột origin/destination, xuất bộ `review_20261215_*`, `score_review.py` đọc cột theo tên và cắt tiền tố trước khi bỏ dấu.
 - `fold_key` làm hỏng họ "Dương" (nhánh 2, `6129005`), kèm test; chạy lại E1/E4 thành c4, kết quả giống c3.
 - E2 đếm trùng đường (nhánh 3, `fd89e25`): `_newest_per_street`, bản chạy lại `n42_dedup`.
-- **Chưa sửa:** công thức Newcombe thiếu −n/2 (chưa kiểm được vì thiếu `scipy`), `radius_m = 0` bị đổi thành 350, múi giờ naive và dòng hỏng trong `_load()`, `get_kb()` không tự nạp lại, mã đường 2 ký tự bị bỏ (`len(key) > 2`, ca #26), liên từ "hay", đường dẫn cache trong `test_cached_extractions.py`, độ phân giải ngày của E2 và thứ tự N09/N41.
+- Công thức Newcombe thiếu −n/2 (nhánh 1, `e63a102`): đã kiểm lỗi có thật (bảng 15/0/0/15 cho khoảng [0, 0]; độ phủ n=40, b=c=0,1 là 92,9% so với 96,2% sau sửa) và sửa trong `rq2_stats.py` kèm test. Cận cỡ mẫu tối thiểu cho tương đương (né 83%): δ = 5 điểm từ 33 lên 47, δ = 10 điểm từ 15 lên 22. Môi trường thiếu `scipy` nên chỉ chạy được 6 test liên quan (bằng `scipy` giả); 3 test dùng `binom`/`chi2` thật chưa chạy.
+- **Chưa sửa:** `radius_m = 0` bị đổi thành 350, múi giờ naive và dòng hỏng trong `_load()`, `get_kb()` không tự nạp lại, mã đường 2 ký tự bị bỏ (`len(key) > 2`, ca #26), liên từ "hay", đường dẫn cache trong `test_cached_extractions.py`, độ phân giải ngày của E2 và thứ tự N09/N41.
 
 ## Con số cần đối chiếu với tệp kết quả
 - RQ1: 42 ca, Proposed 35 (83,3%), B2+ 26, B1+ 12, B2 4, B1 0; McNemar vs B2+: 12/3, p=0,035. Held-out 20 ca: Proposed 17, B2+ 11, 6/0, p=0,031.
