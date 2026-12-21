@@ -1,0 +1,106 @@
+{
+ "osrm": "http://localhost:5001",
+ "max_km": 3.0,
+ "ring_step_m": 250,
+ "bearings": 24,
+ "results": [
+  {
+   "id": 1,
+   "title": "Nước chảy cuồn cuộn ngã người trên đường Lý Tế Xuyên - Linh Đông (tháng 9)",
+   "ends_inside_circle": [],
+   "osrm": [
+    {
+     "kind": "osrm_direct",
+     "km": 2.052,
+     "margin_m": -268.2
+    },
+    {
+     "kind": "osrm_alt1",
+     "km": 2.844,
+     "margin_m": -268.2
+    }
+   ],
+   "via_points_tried": 288,
+   "best": {
+    "kind": "osrm_direct",
+    "margin_m": -268.2,
+    "km": 2.052,
+    "extra_km": 0.0,
+    "via": null
+   },
+   "avoidable_found": false
+  },
+  {
+   "id": 8,
+   "title": "TPHCM: Mưa lớn gây ngập nhiều nơi (04/06/2025)",
+   "ends_inside_circle": [],
+   "osrm": [
+    {
+     "kind": "osrm_direct",
+     "km": 3.472,
+     "margin_m": -345.1
+    }
+   ],
+   "via_points_tried": 288,
+   "best": {
+    "kind": "via",
+    "margin_m": -286.5,
+    "km": 5.501,
+    "extra_km": 2.028,
+    "via": [
+     10.80852,
+     106.75327
+    ]
+   },
+   "avoidable_found": false
+  },
+  {
+   "id": 16,
+   "title": "Đường ngập cả mét ở Thủ Đức (14/08/2023)",
+   "ends_inside_circle": [],
+   "osrm": [
+    {
+     "kind": "osrm_direct",
+     "km": 2.643,
+     "margin_m": -162.1
+    }
+   ],
+   "via_points_tried": 288,
+   "best": {
+    "kind": "via",
+    "margin_m": -47.0,
+    "km": 11.633,
+    "extra_km": 8.99,
+    "via": [
+     10.84231,
+     106.82286
+    ]
+   },
+   "avoidable_found": false
+  },
+  {
+   "id": 42,
+   "title": "Triều cường dâng sóng trên đường Bình Quới Thanh Đa (tháng 10)",
+   "ends_inside_circle": [],
+   "osrm": [
+    {
+     "kind": "osrm_direct",
+     "km": 1.871,
+     "margin_m": -395.0
+    }
+   ],
+   "via_points_tried": 288,
+   "best": {
+    "kind": "via",
+    "margin_m": -338.4,
+    "km": 3.125,
+    "extra_km": 1.254,
+    "via": [
+     10.82185,
+     106.7363
+    ]
+   },
+   "avoidable_found": false
+  }
+ ]
+}

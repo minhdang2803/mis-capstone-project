@@ -22,7 +22,9 @@ Kết luận vòng 2 của Antigravity: các lỗi nặng vòng 1 đã sửa và
 ## Góp ý 2: dữ liệu lỗi (4 ca định tuyến #1, #8, #16, #42)
 - Chạy lại `routing_ceiling.py`: `ring` né 38/42 (90,5%), `perpendicular` 21/42; kết quả từng ca trùng bản đã lưu.
 - Bốn ca thất bại ở cả ba bán kính 250/350/500 m, nên không phải do vùng quá rộng.
-- **Chưa xem bản đồ**, nên chỉ nói được "bộ quét hiện tại không tìm ra đường vòng", không khẳng định "không tồn tại".
+- Tìm rộng hơn (21/12, `scripts/detour_search_4cases.py`): đường ngắn nhất, tuyến thay thế của OSRM và 288 điểm vòng tới 3 km. **Không ca nào có lộ trình tránh được vùng**; tốt nhất #16 vẫn chạm 47 m sau khi đi thêm 9 km.
+- Bản đồ `gop_y_02_du_lieu_loi/BAN_DO_4_CA.html`: #42 là đường Bình Quới dọc bán đảo Thanh Đa (hai bên là sông); #8 vùng phủ nút giao Võ Nguyên Giáp – Mai Chí Thọ. Điểm đi và đến chỉ cách mép vùng 122 đến 700 m, đặt ở hai phía vùng, nên bốn ca thất bại chủ yếu do cách đặt kịch bản và mô hình vùng tròn.
+- Vẫn chỉ là "một điểm vòng, ô tô, vùng tròn"; bạn nên tự xem bản đồ trước khi nói với hội đồng.
 
 ## Góp ý 3: dữ liệu có đúng không
 - Độ nhạy bán kính (oracle, bỏ qua Perception): 250 m né 36/42; 350 m 37/42; 500 m 29/38 ca khả thi. Giả định vùng nhỏ hơn thực tế thì lộ trình vẫn vào vùng thật (250 m: 16/42 qua được bán kính gốc).
