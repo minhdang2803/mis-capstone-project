@@ -7,9 +7,9 @@ Mọi lần chạy đều không đổi kết quả đóng băng RQ1 (35/42 an t
 
 | Nhánh | Commit | Nội dung | Review |
 |---|---|---|---|
-| `claude/rq2-analysis-tools` | `9914102` | công cụ thống kê, phiếu người duyệt, `scipy` trong requirements | Antigravity 2 vòng |
-| `claude/rq3-kb` | `58eba0c` | KB thử nghiệm, E1/E4, c4/c5; **sửa `app/agents/perception.py`, cần bạn đồng ý riêng trước khi merge** | Antigravity 2 vòng |
-| `claude/rq3-e2-replay` | `405b684` | E2 phát lại 42 bài (đã merge `rq3-kb`) | Antigravity 2 vòng |
+| `claude/rq2-analysis-tools` | `fa393df` | công cụ thống kê, phiếu người duyệt, `scipy` trong requirements | Antigravity 2 vòng |
+| `claude/rq3-kb` | `2fd1586` | KB thử nghiệm, E1/E4, c4/c5; **đụng `app/`: sửa `agents/perception.py`, `core/settings.py`, `ingestion/news_collector.py`, thêm `services/knowledge_base.py` (cờ `KB_ENABLED` mặc định tắt); cần bạn đồng ý riêng trước khi merge** | Antigravity 2 vòng |
+| `claude/rq3-e2-replay` | `405b684` | E2 phát lại 42 bài (đã merge `rq3-kb` tới `58eba0c`; thiếu một commit chỉ sửa tài liệu) | Antigravity 2 vòng |
 
 Kết luận vòng 2 của Antigravity: các lỗi nặng vòng 1 đã sửa và kiểm lại (phiếu mù lộ đáp án, `fold_key` nhầm "Dương", E2 đếm trùng, Newcombe, thiếu `scipy`). Còn một số điểm cố ý để lại (xem mục "Hạn chế còn lại").
 

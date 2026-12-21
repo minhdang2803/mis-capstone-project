@@ -45,3 +45,9 @@ Kiểm tra `scripts/run_rq3_e2_replay.py` và `tests/test_rq3_e2_replay.py`: đ�
 
 ## Cách trả kết quả
 Mỗi phát hiện: tệp:dòng, mức (chặn merge / nên sửa / ghi chú), vì sao, đề xuất sửa. Cuối cùng một dòng kết luận cho từng nhánh: nên merge / chưa nên merge, kèm điều kiện. Không sửa gì thay tác giả.
+
+## Sau vòng 2 (21/12/2026, chưa review)
+- Nhánh 1 (`fa393df`): gỡ bộ phiếu `review_20261214_*` (`bc20d20`); `score_review.py` đọc câu trả lời tiếng Việt, CSV dấu chấm phẩy, mã "42.0", "và" giữa tên đường, in từng ca (`1e6f6bc`); `make_review_sample.py` kiểm cả ba tệp trước khi ghi, `mcnemar_power` từ chối xác suất âm, `rq_sample_size.py` in ">600", docstring `extended()`, và `RQ3_KB_DESIGN.md` thêm mục 0 ghi năm điểm khác thiết kế (`fa393df`).
+- Nhánh 2 (`2fd1586`): chỉ sửa tài liệu `RQ3_PRELIM` (tham chiếu commit E2).
+- Nhánh hội đồng: `scripts/detour_search_4cases.py` + test (tìm vòng 3 km cho #1, #8, #16, #42; chỉ OSRM, không dùng `app/`).
+
