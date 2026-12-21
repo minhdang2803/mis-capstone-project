@@ -27,11 +27,11 @@
 - [x] Phân tích độ nhạy bán kính
 - [x] Phân tích E1/E4 (trong `gop_y_05` và `gop_y_08`); còn lại: cập nhật `docs/RQ3_PRELIM_2026-12-14.md` trên nhánh `claude/rq3-kb`
 - [ ] Chấm phiếu người duyệt thứ hai
-- [ ] Kiểm tra bộ thu thập tin có đủ bài mới không
-- [ ] Tổng hợp `docs/hoidong/KET_QUA_BO_SUNG.md`
+- [x] Kiểm tra bộ thu thập tin có đủ bài mới không (RSS chỉ giữ 7 giờ đến 3 ngày, không đủ; E2 dùng 42 bài đã chọn tay)
+- [x] Tổng hợp `docs/hoidong/KET_QUA_BO_SUNG.md` (bản nháp 21/12, bạn đọc và sửa)
 
 ### Quy trình và dự phòng
-- [ ] Antigravity review hai nhánh `claude/rq2-analysis-tools` và `claude/rq3-kb` (chạm `app/agents/perception.py`)
+- [x] Antigravity review (2 vòng, cả ba nhánh) hai nhánh `claude/rq2-analysis-tools` và `claude/rq3-kb` (chạm `app/agents/perception.py`)
 - [ ] Bạn quyết định merge (không có merge hay push khi chưa có bạn đồng ý)
 - [ ] (Nếu còn thời gian) thêm ca mới hoặc nối `near()` vào luồng: nếu trễ thì dời sang giai đoạn 2
 
