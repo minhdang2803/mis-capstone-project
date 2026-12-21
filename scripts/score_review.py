@@ -38,9 +38,52 @@ def fold(name):
     return " ".join(t.split())
 
 
+def read_sheet(path):
+    """All rows of a sheet, header included. Accepts the comma CSV the scripts write and the semicolon CSV that Excel
+    writes under a Vietnamese locale. A file that is not UTF-8 stops with a message instead of a wrong score."""
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            text = f.read()
+    except UnicodeDecodeError:
+        sys.exit(f"{path}: not UTF-8. Save it again as 'CSV UTF-8' and rerun.")
+    head = text.split("\n", 1)[0]
+    delim = ";" if head.count(";") > head.count(",") else ","
+    return list(csv.reader(text.splitlines(), delimiter=delim))
+
+
 def rows(path):
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        return list(csv.reader(f))[1:]
+    return read_sheet(path)[1:]
+
+
+def sid(cell):
+    """'42', ' 42 ' and '42.0' (a number re-saved by a spreadsheet) are the same scenario."""
+    cell = cell.strip()
+    try:
+        return str(int(float(cell)))
+    except ValueError:
+        return cell
+
+
+# Step 2 answers. The sheet asks in English, the printed form in Vietnamese; accept both, with or without accents.
+_VERDICT = {"right": "right", "dung": "right", "wrong": "wrong", "sai": "wrong",
+            "unclear": "unclear", "chua ro": "unclear", "khong ro": "unclear", "?": "unclear"}
+_PIN = {"yes": "yes", "co": "yes", "no": "no", "khong": "no",
+        "unclear": "unclear", "chua ro": "unclear", "khong ro": "unclear", "?": "unclear"}
+
+
+def answer(cell, table):
+    """Normalised answer, '' for an empty cell, or None for a word the table does not know."""
+    key = fold(cell).strip(" .!")
+    if not key:
+        return ""
+    return table.get(key)
+
+
+def split_streets(cell):
+    """A reviewer may separate streets with commas, semicolons, new lines, '/' or the word 'và'."""
+    for sep in (";", "\n", "/", " và ", " Và "):
+        cell = cell.replace(sep, ",")
+    return [s for s in cell.split(",") if s.strip()]
 
 
 def pct(x, n):
@@ -52,26 +95,33 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--prefix", required=True)
     args = ap.parse_args()
-    key = {r[0]: {fold(s) for s in r[2].split("|") if s} for r in rows(f"{args.prefix}_ANSWER_KEY_author_only.csv")}
+    key = {sid(r[0]): {fold(s) for s in r[2].split("|") if s} for r in rows(f"{args.prefix}_ANSWER_KEY_author_only.csv")}
     both = rev_total = auth_total = 0
-    with open(f"{args.prefix}_step1_blind.csv", encoding="utf-8-sig", newline="") as f:
-        step1 = list(csv.reader(f))
+    step1 = read_sheet(f"{args.prefix}_step1_blind.csv")
     col = next(i for i, h in enumerate(step1[0]) if h.startswith("STEP 1"))      # by header, not by position
     for r in step1[1:]:
-        sid = r[0]
-        reviewer = {fold(s) for s in r[col].replace(";", ",").replace("\n", ",").split(",") if s.strip()}
-        if not reviewer and not r[col].strip():
-            print(f"scenario {sid}: step 1 left empty, skipped")
+        s = sid(r[0])
+        if s not in key:
+            sys.exit(f"step 1: scenario {r[0]!r} is not in the answer key")
+        reviewer = {fold(x) for x in split_streets(r[col])}
+        if not reviewer:
+            print(f"scenario {s}: step 1 left empty, skipped")
             continue
-        both += len(reviewer & key[sid])
+        found = reviewer & key[s]
+        print(f"  scenario {s}: author {sorted(key[s])}, reviewer {sorted(reviewer)}, both {len(found)}")
+        both += len(found)
         rev_total += len(reviewer)
-        auth_total += len(key[sid])
-    print("Step 1 (blind list of streets)")
+        auth_total += len(key[s])
+    print("Step 1 (blind list of streets); a name the author wrote differently counts as a miss: check the lines above")
     print("  recall of the author's streets:", pct(both, auth_total))
     print("  precision of the reviewer's streets:", pct(both, rev_total))
     right = pins = n = npins = 0
+    unknown = []
     for r in rows(f"{args.prefix}_step2_verify.csv"):
-        verdict, pin = r[6].strip().lower(), r[7].strip().lower()
+        r = r + [""] * (8 - len(r))
+        verdict, pin = answer(r[6], _VERDICT), answer(r[7], _PIN)
+        if verdict is None or pin is None:
+            unknown.append(f"scenario {r[0]} {r[1]}: {r[6]!r} / {r[7]!r}")
         if verdict:
             n += 1
             right += verdict == "right"
@@ -81,6 +131,10 @@ def main():
     print("Step 2 (verification of the author's hazards)")
     print("  marked right:", pct(right, n))
     print("  pin on the street:", pct(pins, npins))
+    if unknown:
+        print("  NOT COUNTED, answer not recognised (fix the sheet or read by hand):")
+        for u in unknown:
+            print("   ", u)
 
 
 if __name__ == "__main__":

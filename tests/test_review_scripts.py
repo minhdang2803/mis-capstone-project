@@ -83,3 +83,49 @@ def test_fold_accepts_decomposed_unicode():
     for name in ("Đường Nguyễn Hữu Cảnh", "tuyến đường Quốc Hương", "Dương Đình Hội"):
         assert score_review.fold(unicodedata.normalize("NFD", name)) == score_review.fold(name)
     assert score_review.fold(unicodedata.normalize("NFD", "Đường Nguyễn Hữu Cảnh")) == "nguyen huu canh"
+
+
+def _filled_prefix(tmp_path):
+    prefix = str(tmp_path / "rev")
+    assert run([os.path.join(ROOT, "scripts", "make_review_sample.py"), "--n", "6", "--out-prefix", prefix]).returncode == 0
+    with open(f"{prefix}_ANSWER_KEY_author_only.csv", encoding="utf-8-sig", newline="") as f:
+        key = {r[0]: r[2].split("|") for r in list(csv.reader(f))[1:]}
+    return prefix, key
+
+
+def test_vietnamese_answers_semicolon_csv_and_re_saved_ids_are_scored(tmp_path):
+    """The printed form asks for 'đúng/sai/chưa rõ' and 'có/không/chưa rõ'; Excel under a Vietnamese locale saves
+    with ';' and may turn 42 into 42.0. None of that may change the score."""
+    prefix, key = _filled_prefix(tmp_path)
+    with open(f"{prefix}_step1_blind.csv", encoding="utf-8-sig", newline="") as f:
+        step1 = list(csv.reader(f))
+    for row in step1[1:]:
+        row[0] = row[0] + ".0"
+        row[3] = " và ".join("đường " + s for s in key[row[0][:-2]])
+    with open(f"{prefix}_step1_blind.csv", "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f, delimiter=";").writerows(step1)
+    with open(f"{prefix}_step2_verify.csv", encoding="utf-8-sig", newline="") as f:
+        step2 = list(csv.reader(f))
+    answers = [("Đúng", "Có"), ("sai", "không"), ("Chưa rõ", "có"), ("dung", "co")]
+    for i, row in enumerate(step2[1:]):
+        row[6], row[7] = answers[i % len(answers)]
+    step2[1][6] = "hơi đúng"                      # a word the scorer does not know
+    with open(f"{prefix}_step2_verify.csv", "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f).writerows(step2)
+    out = run([os.path.join(ROOT, "scripts", "score_review.py"), "--prefix", prefix])
+    assert out.returncode == 0, out.stderr
+    step1_text, step2_text = out.stdout.split("Step 2")
+    assert "recall of the author's streets: " in step1_text and "= 100%" in step1_text.split("precision")[0]
+    assert "= 100%" in step1_text.split("precision")[1]
+    n = len(step2) - 1
+    rights = sum(1 for i in range(1, n) if answers[i % 4][0] in ("Đúng", "dung"))   # row 0 is not counted
+    assert f"marked right: {rights}/{n - 1}" in step2_text
+    assert "NOT COUNTED" in step2_text and "hơi đúng" in step2_text
+
+
+def test_non_utf8_sheet_stops_with_a_message(tmp_path):
+    prefix, _ = _filled_prefix(tmp_path)
+    with open(f"{prefix}_step1_blind.csv", "wb") as f:
+        f.write("scenario_id,link,excerpt,STEP 1: x,notes\n1,,,Ph\xe1m,\n".encode("latin-1"))
+    out = run([os.path.join(ROOT, "scripts", "score_review.py"), "--prefix", prefix])
+    assert out.returncode != 0 and "CSV UTF-8" in (out.stderr + out.stdout)
