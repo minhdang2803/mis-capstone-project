@@ -15,7 +15,7 @@ Kết luận vòng 2 của Antigravity: các lỗi nặng vòng 1 đã sửa và
 
 ## Góp ý 1: dữ liệu chưa đủ lớn
 - Lực McNemar ở n = 20 là 0,217 (khớp luận văn). Với chênh lệch quan sát (12 so 3): n = 100 lực 0,952, n = 140 lực 0,992.
-- Cần khoảng 64 ca (α = 0,05) nếu chênh lệch thật gần số quan sát; nếu chênh lệch thật nhỏ hơn, cần 182 đến 300 ca. Giả định "thận trọng" là của tác giả.
+- Cần khoảng 64 ca (α = 0,05) nếu chênh lệch thật gần số quan sát; nếu chênh lệch thật nhỏ hơn, cần 182 đến 300 ca, và hơn 600 ca ở giả định thận trọng nhất (chênh lệch gần như không có). Giả định "thận trọng" là của tác giả.
 - **Chưa thêm ca nào.** Bộ giữ riêng 20 ca (p = 0,031) là bằng chứng độc lập; phép gộp 62 ca (p = 0,0015) chỉ bổ trợ vì 42 ca đã dùng khi thiết kế.
 - Công cụ kiểm: McNemar (p(12/3) = 0,03516, p(6/0) = 0,03125 khớp luận văn). Khoảng Newcombe đã sửa hệ số hiệu chỉnh liên tục.
 
@@ -51,8 +51,8 @@ KB: mục có nguồn, thời điểm, độ tin cậy, hạn dùng (mưa 6 gi�
 |---|---|---|---|---|
 | C0/C1 (không KB) | 0 | - | 1,95 | 4/82 |
 | C2, TTL 6/12/72 giờ | 0 | 0/42 | 2,33/2,33/2,36 | 4/82 |
-| C2, không hạn | **41/42 truy vấn có vùng cũ**, trung bình 25,5 vùng cũ (tổng 1072) | 10/42 | 28,86 | - |
-| Gazetteer tĩnh 118 điểm | 42/42, trung bình 113,9 vùng cũ | - | - | 11/82 |
+| C2, không hạn | **41/42 truy vấn có vùng cũ**, trung bình 25,5 vùng cũ (tổng 1072) | 10/42 | 28,86 | 4/82 |
+| Gazetteer tĩnh 118 điểm | 42/42, trung bình 113,9 vùng cũ | - | 118 | 11/82 |
 
 Đọc đúng:
 - Hết hạn là **cần thiết**: không hạn thì KB mang vùng ngập của sự kiện cũ vào gần như mọi truy vấn.
