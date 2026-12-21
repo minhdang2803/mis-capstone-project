@@ -1,5 +1,11 @@
 # Góp ý 8: Agent dùng knowledge base ra sao, setup gì, hay crawl bừa. Đã làm gì và khắc phục được gì
 
+> **Cập nhật 21/12/2026: số trong tệp này viết ngày 14 đến 15/12, một phần đã cũ.** Số mới nhất ở `../KET_QUA_BO_SUNG.md`:
+> E1b trúng KB 17/42 khi bỏ sự kiện của chính truy vấn, cận trên 33/42 (c5); E4 35/42 an toàn ở cả c2 đến c5, trúng KB 36/42 (c4);
+> E2 nay là 42 bài (17 lượt Gemini), đã khử trùng: KB không hạn 41/42 truy vấn có vùng cũ, KB có hạn 0 vùng cũ nhưng trúng 0/42.
+> Antigravity đã review hai vòng; chưa merge. Bản sao báo cáo trong thư mục này đã chép lại bản mới nhất ngày 21/12.
+
+
 ## Góp ý của thầy và nhược điểm của bài
 Lớp thu thập tin chạy bằng luật (không dùng LLM), tôn trọng robots.txt và cần người duyệt, nhưng chưa có một knowledge base chuẩn: kho lưu tin đã duyệt kèm nguồn, thời điểm, mức tin cậy và hạn dùng.
 

@@ -19,7 +19,7 @@
 - [x] Chạy độ nhạy bán kính (`radius_sensitivity.py`, `--out` mới)
 - [x] Chạy E1 và E4 (nhánh `claude/rq3-kb`, nạp KB ngay trước khi chạy): 35/42 như cũ, trúng KB 28/42
 - [x] Chạy script sự cố khác + một chiều (mục 5 trong `LENH_CHAY_O_NHA.md`, góp ý 4)
-- [ ] Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền
+- [ ] Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền (bộ `review_20261215_*`, PDF tách bước 1 và 2 ở `gop_y_03`; hẹn gửi 22/12)
 - [x] E2 phát lại 42 bài (nhánh `claude/rq3-e2-replay`, 17 lượt Gemini): KB không hạn 41/42 truy vấn có vùng cũ; KB có hạn 0 vùng cũ nhưng trúng 0/42
 
 ### Việc của Claude (sau khi bạn gửi kết quả)
