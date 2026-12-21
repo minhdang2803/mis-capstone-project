@@ -122,7 +122,7 @@ def paired_table(higher, lower, ids):
 
 def extended(runs, ids, delta, out=print):
     """Phase-2 additions (docs/RQ2_LUANVAN_PLAN.md section 5). Not part of the pilot's pre-registered rule.
-    Every k >= 1 is compared with the top budget by a 90% Newcombe CI (equivalence within +-delta); adjacent
+    Every budget below the top one (k = 0 included) is compared with the top budget by a 90% Newcombe CI (equivalence within +-delta); adjacent
     McNemar p-values get Holm adjustment; Cochran's Q tests all budgets together."""
     top = max(LEVELS)
     res = {"delta": delta, "vs_top": {}, "holm_adjacent": {}}

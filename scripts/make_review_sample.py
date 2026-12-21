@@ -66,6 +66,10 @@ def main():
     with open(args.scenarios, encoding="utf-8") as f:
         scenarios = json.load(f)
     picked = draw(scenarios, args.n, args.seed)
+    existing = [p for p in (f"{args.out_prefix}_{s}.csv" for s in ("step1_blind", "step2_verify", "ANSWER_KEY_author_only"))
+                if os.path.exists(p)]
+    if existing:                                  # check all three first, so a clash never leaves a half-written set
+        sys.exit(f"{', '.join(existing)} already exists; choose a new --out-prefix")
 
     write_new(f"{args.out_prefix}_step1_blind.csv",
               ["scenario_id", "article_link", "excerpt",

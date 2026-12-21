@@ -103,3 +103,9 @@ def test_min_n_for_equivalence_is_monotone_in_delta():
     n5 = rs.min_n_for_equivalence(0.05)
     n10 = rs.min_n_for_equivalence(0.10)
     assert n10 is not None and n5 is not None and n10 < n5
+
+
+def test_mcnemar_power_refuses_a_negative_cell():
+    import pytest
+    with pytest.raises(ValueError):
+        rs.mcnemar_power(40, -0.1, 0.3, 0.05)

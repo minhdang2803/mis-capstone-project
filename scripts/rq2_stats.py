@@ -120,6 +120,8 @@ def _reject_set(m, alpha):
 def mcnemar_power(n, p_only_higher, p_only_lower, alpha):
     """Exact power of the two-sided McNemar test for n pairs (cell probabilities of the two discordant cells).
     Only discordant counts within 8 standard deviations of the mean carry probability mass worth summing."""
+    if p_only_higher < 0 or p_only_lower < 0:
+        raise ValueError("discordant probabilities must not be negative")
     pd = p_only_higher + p_only_lower
     if not 0 <= pd <= 1:
         raise ValueError("discordant probabilities must sum to at most 1")

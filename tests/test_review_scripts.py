@@ -129,3 +129,11 @@ def test_non_utf8_sheet_stops_with_a_message(tmp_path):
         f.write("scenario_id,link,excerpt,STEP 1: x,notes\n1,,,Ph\xe1m,\n".encode("latin-1"))
     out = run([os.path.join(ROOT, "scripts", "score_review.py"), "--prefix", prefix])
     assert out.returncode != 0 and "CSV UTF-8" in (out.stderr + out.stdout)
+
+
+def test_an_existing_answer_key_stops_before_any_sheet_is_written(tmp_path):
+    prefix = str(tmp_path / "rev")
+    open(f"{prefix}_ANSWER_KEY_author_only.csv", "w").close()
+    out = run([os.path.join(ROOT, "scripts", "make_review_sample.py"), "--n", "6", "--out-prefix", prefix])
+    assert out.returncode != 0 and "already exists" in (out.stderr + out.stdout)
+    assert not os.path.exists(f"{prefix}_step1_blind.csv") and not os.path.exists(f"{prefix}_step2_verify.csv")

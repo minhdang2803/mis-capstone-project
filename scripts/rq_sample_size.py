@@ -44,7 +44,7 @@ def main():
     print(f"Scenarios needed for power {args.target:.0%}, exact two-sided McNemar\n")
     print(f"{'assumed rates':<54}{'p10':>7}{'p01':>7}" + "".join(f"{'alpha ' + format(a, 'g'):>12}" for a in alphas))
     for name, p10, p01 in SCENARIOS:
-        cells = "".join(f"{str(needed(p10, p01, a, args.target)):>12}" for a in alphas)
+        cells = "".join(f"{needed(p10, p01, a, args.target) or '>600'!s:>12}" for a in alphas)
         print(f"{name:<54}{p10:>7.3f}{p01:>7.3f}{cells}")
     print("\nPower actually reached by the held-out size (20 scenarios) and the 42-scenario set, alpha 0.05")
     for name, p10, p01 in SCENARIOS:
