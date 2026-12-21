@@ -41,7 +41,7 @@
 - [ ] Slide kết quả bổ sung: 4 ca, bán kính, người duyệt thứ hai, E1/E4
 - [ ] Slide hạn chế và hướng phát triển (góp ý 1, 4, 7)
 - [ ] Slide KB và RQ3, ghi rõ là bản thử nghiệm
-- [ ] Câu hỏi dự kiến 11 câu theo 11 góp ý của thầy, kèm câu trả lời (Claude soạn, bạn duyệt)
+- [ ] Câu hỏi dự kiến 11 câu theo 11 góp ý của thầy, kèm câu trả lời (Claude soạn, bạn duyệt) — bản nháp: `CAU_HOI_DU_KIEN_11_GOP_Y.md` (21/12), chờ bạn duyệt
 - [ ] Câu trả lời cho phép gộp 62 ca (p riêng của bộ giữ riêng 20 ca là bằng chứng độc lập, 62 ca chỉ bổ trợ)
 - [ ] Nhấn mạnh bộ giữ riêng chỉ chạy một lần (góp ý 6)
 - [ ] Rà lại số liệu trên slide với file kết quả
