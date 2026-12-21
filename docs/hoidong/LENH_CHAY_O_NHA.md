@@ -49,7 +49,12 @@ Kết quả có hai cách chấm: theo bán kính đang thử (`matched`) và th
 
 ## 4. Người duyệt thứ hai (không cần máy)
 Gửi hai phiếu `docs/review/review_20261215_step1_blind.csv` và `review_20261215_step2_verify.csv` (nhánh
-`claude/rq2-analysis-tools`). Giữ lại file `_ANSWER_KEY_author_only.csv`. Không gửi bộ `review_20261214_*` (đã gỡ vì lộ đáp án). Khi có phiếu đã điền: `scripts/score_review.py`.
+`claude/rq2-analysis-tools`). Giữ lại file `_ANSWER_KEY_author_only.csv`. Không gửi bộ `review_20261214_*` (đã gỡ vì lộ đáp án).
+Bản in: `gop_y_03_du_lieu_co_dung_khong/PHIEU_NGUOI_DUYET_20261215_buoc1.pdf` gửi trước; `..._buoc2.pdf` chỉ gửi sau khi người duyệt
+trả bước 1 (bước 2 có tên đường của tác giả). Không gửi `PHIEU_NGUOI_DUYET_20261214.pdf` (có cột điểm đi/đến lộ đáp án, gộp hai bước).
+Nếu người duyệt điền trên giấy, chép câu trả lời vào hai tệp CSV rồi chấm:
+`.venv/bin/python scripts/score_review.py --prefix docs/review/review_20261215` (nhánh `claude/rq2-analysis-tools`; nhận cả
+"đúng/sai/chưa rõ", "có/không"; câu trả lời lạ được liệt kê riêng, không tính). Khi có phiếu đã điền: `scripts/score_review.py`.
 
 ## 5. Góp ý 4: sự cố khác ngoài ngập và ràng buộc một chiều (không gọi LLM)
 ```
