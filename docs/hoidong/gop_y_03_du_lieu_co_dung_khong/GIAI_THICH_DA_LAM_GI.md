@@ -22,8 +22,10 @@ Vùng ngập chuẩn do một người (tác giả) gán, chưa có đo mức đ
 - 4/12 ca trong mẫu là ca hệ thống đã làm sai (33%, so với 17% ở toàn bộ), nên mẫu này không dùng để suy tỷ lệ đúng của hệ thống.
 
 ## Cách tiếp theo
-Gửi `review_20261214_step1_blind.csv` và `review_20261214_step2_verify.csv` cho người duyệt thứ hai. File đáp án `review_20261214_ANSWER_KEY_author_only.csv` (nhánh `claude/rq2-analysis-tools`) chỉ tác giả giữ, không gửi. Khi có phiếu, chạy `scripts/score_review.py`.
+Gửi `review_20261215_step1_blind.csv` và `review_20261215_step2_verify.csv` cho người duyệt thứ hai. File đáp án `review_20261215_ANSWER_KEY_author_only.csv` (nhánh `claude/rq2-analysis-tools`) chỉ tác giả giữ, không gửi. Khi có phiếu, chạy `scripts/score_review.py`.
 
 ## Tệp liên quan
 - `KET_QUA_DO_NHAY_BAN_KINH.md`; dữ liệu thô `data/radius_sensitivity_v2_20261215.json`; mã `scripts/radius_sensitivity.py`.
 - Hai phiếu CSV trong thư mục này (bản sao từ nhánh `claude/rq2-analysis-tools`, không gồm file đáp án).
+
+> Cập nhật 21/12: bộ phiếu 20261214 bị lộ đáp án (cột điểm đi/đến chứa tên đường ngập) và đã gỡ; dùng bộ 20261215 (cùng 12 ca, cùng seed).

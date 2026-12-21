@@ -48,8 +48,8 @@ $R/.venv/bin/python scripts/radius_sensitivity.py --scenarios data/scenarios_v2.
 Kết quả có hai cách chấm: theo bán kính đang thử (`matched`) và theo bán kính gốc (`vs_std`).
 
 ## 4. Người duyệt thứ hai (không cần máy)
-Gửi hai phiếu `docs/review/review_20261214_step1_blind.csv` và `review_20261214_step2_verify.csv` (nhánh
-`claude/rq2-analysis-tools`). Giữ lại file `_ANSWER_KEY_author_only.csv`. Khi có phiếu đã điền: `scripts/score_review.py`.
+Gửi hai phiếu `docs/review/review_20261215_step1_blind.csv` và `review_20261215_step2_verify.csv` (nhánh
+`claude/rq2-analysis-tools`). Giữ lại file `_ANSWER_KEY_author_only.csv`. Không gửi bộ `review_20261214_*` (đã gỡ vì lộ đáp án). Khi có phiếu đã điền: `scripts/score_review.py`.
 
 ## 5. Góp ý 4: sự cố khác ngoài ngập và ràng buộc một chiều (không gọi LLM)
 ```
