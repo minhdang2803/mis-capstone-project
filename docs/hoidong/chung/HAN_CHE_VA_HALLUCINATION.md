@@ -28,4 +28,4 @@ cấu trúc, tọa độ do mã tra bằng bảng 118 điểm và geocoding (kh�
 Các chỉ số đã đo (precision 0,92, recall 0,95, grounding 0,95; B2 lần lượt 0,97, 0,80, 0,80) được diễn giải như thước đo
 mức độ bám sát nội dung bài báo. Phân tích bổ sung trên 80 vùng đã trích cho thấy 1 vùng có tên đường không xuất hiện
 trong bài (kịch bản 7, đã nằm trong nhóm 7 ca sai của RQ1). Kiểm tra này chưa bắt được trường hợp tên đường có trong bài
-nhưng định vị sai (kịch bản 39). Luận văn không đo hallucination như một chỉ số riêng; đây là hướng phát triển.
+nhưng định vị sai. Luận văn không đo hallucination như một chỉ số riêng; đây là hướng phát triển.

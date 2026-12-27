@@ -38,7 +38,7 @@ Mã `scripts/rq_sample_size.py`, `scripts/rq2_stats.py`.
 ## Câu 2. Dữ liệu lỗi, 7 ca hệ thống làm sai (góp ý 2)
 **Câu hỏi có thể gặp:** "Các ca thất bại là do đâu? Bốn ca định tuyến có thật là không có đường vòng không?"
 
-**Trả lời ngắn:** "Bảy ca sai chia làm ba nhóm: hai ca do Perception (#7 trích tên đường không có trong bài, #39 định vị sai), một ca
+**Trả lời ngắn:** "Bảy ca sai chia làm ba nhóm: hai ca do Perception (#7 trích một tên đường không có trong bài, #39 bỏ sót tên địa điểm “khu đô thị CityLand”), một ca
 do sai số mô hình (#34), và bốn ca định tuyến (#1, #8, #16, #42). Với bốn ca định tuyến, em kiểm ba lớp: chạy lại cho kết quả giống hệt;
 thất bại ở cả ba bán kính 250, 350 và 500 m; và tìm rộng hơn 288 điểm vòng tới 3 km cùng các tuyến thay thế của OSRM, vẫn không có lộ
 trình nào tránh được vùng. Trên bản đồ, ví dụ #42 là đường Bình Quới chạy dọc bán đảo Thanh Đa, hai bên là sông."
@@ -137,7 +137,7 @@ là ca #7 đã nằm trong nhóm thất bại. Lỗi này đã bị chặn ở b
 
 **Số liệu:** 1/80 (khoảng tin cậy 0,2% đến 6,8%); phường 1/6; độ sâu 1/4; khung giờ 0/29.
 
-**Không nói:** "hệ thống không hallucinate". Phép đo chưa bắt được trường hợp tên có trong bài nhưng định vị sai (#39), và chưa so với
+**Không nói:** "hệ thống không hallucinate". Phép đo chưa bắt được trường hợp tên có trong bài nhưng định vị sai, và chưa so với
 B1+ và B2.
 
 ## Câu 10. Kiến trúc tổng thể (góp ý 10)
@@ -170,7 +170,7 @@ khoảng 18,7 s. Với 42 giá trị, p95 rơi vào ba lần chạy chậm nhấ
 
 ## Câu hỏi khó có thể gặp ngoài 11 góp ý
 - **"Tại sao không dùng mô hình lớn hơn để Perception chính xác hơn?"** Mô hình hiện tại là `gemini-3.1-flash-lite`, chọn vì độ trễ và
-  chi phí; hai lỗi Perception (#7, #39) là trích sai tên và định vị sai, không chắc mô hình lớn hơn sửa được. Chưa thử, nên không khẳng định.
+  chi phí; hai lỗi Perception là trích một tên không có trong bài (#7) và bỏ sót tên địa điểm (#39), không chắc mô hình lớn hơn sửa được. Chưa thử, nên không khẳng định.
 - **"Code đã được ai kiểm tra?"** Phần làm thêm được một agent khác (Antigravity) review hai vòng; các lỗi tìm được đã sửa và có test.
   Chưa merge vào nhánh luận văn.
 - **"Sao không thêm ca để tăng lực?"** Thêm ca sau khi đã xem kết quả dễ làm lệch; giai đoạn 2 sẽ đăng ký giao thức và quy tắc kiểm định

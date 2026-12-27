@@ -65,7 +65,7 @@ KB: mục có nguồn, thời điểm, độ tin cậy, hạn dùng (mưa 6 gi�
 Trong 80 vùng Perception trích ra: 4/80 có độ sâu (trung vị 75 cm), 27/80 không có nhãn mức nghiêm trọng, 0/80 nhãn "nhẹ". Reflector chỉ dùng tâm và bán kính nên chưa phân biệt ngập nhẹ. Chưa làm quy tắc mới vì phải sửa `app/agents/` và chưa có ca ngập nhẹ.
 
 ## Góp ý 9: hallucination (đo trực tiếp trên cache)
-Tên đường không có trong bài 1/80 vùng (khoảng tin cậy 95%: 0,2% đến 6,8%; kịch bản 7); phường 1/6; độ sâu 1/4; khung giờ 0/29. Chưa so với B1+ và B2; chưa bắt được định vị sai khi tên có trong bài (kịch bản 39).
+Tên đường không có trong bài 1/80 vùng (khoảng tin cậy 95%: 0,2% đến 6,8%; kịch bản 7); phường 1/6; độ sâu 1/4; khung giờ 0/29. Chưa so với B1+ và B2; chưa bắt được định vị sai khi tên có trong bài. (Kịch bản 39 không thuộc loại này: Perception không trả về vùng nào, tức là bỏ sót.)
 
 ## Hạn chế còn lại (cố ý để lại, đã ghi trong phiếu review)
 - Bộ trích tên đường của lớp thu thập tin chưa xử lý liên từ "hay" và mẫu "đường ở khu vực … như A, B". Chỉ ảnh hưởng 2/10 lần "trúng KB" ở điều kiện không hạn (N25, N06); không ảnh hưởng E1/E4. Sửa sẽ đổi hành vi bộ thu thập đang chạy theo lịch.
