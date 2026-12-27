@@ -63,9 +63,10 @@ const CARTO_KEY = '/*CARTO_KEY*/';
 const legend = L.control({ position: 'bottomright' });
 legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.innerHTML =
   '<span class="sw" style="background:#C62828"></span>Lộ trình OSRM gốc<br>' +
-  '<span class="sw" style="background:#1B7F3B;height:6px"></span>Lộ trình hệ thống đề xuất<br>' +
+  '<span class="sw" style="background:#1B7F3B;height:6px"></span>Lộ trình hệ thống đề xuất (Reflector v2)<br>' +
+  '<span class="sw" style="background:#7B1FA2;height:5px"></span>Reflector v1 (chỉ ở bước ④)<br>' +
   '<span class="sw" style="background:rgba(198,40,40,.35);height:12px"></span>Vùng ngập (bán kính theo tin)<br>' +
-  '○ điểm đi · ● điểm đến · ◆ waypoint đi vòng'; return d; };
+  '○ điểm đi · ● điểm đến · ◆ waypoint v2 · <span style="color:#FFD400;text-shadow:0 0 2px #000">◆</span> waypoint v1'; return d; };
 legend.addTo(map);
 
 let layers = L.layerGroup().addTo(map), cur = null, step = 3;
@@ -81,6 +82,17 @@ function fill() {
 }
 const yn = v => v === undefined ? '–' : (v ? '<span class="ok">né được</span>' : '<span class="bad">đi qua ngập</span>');
 
+// Ca mà bản đồ (vùng ngập nhãn chuẩn) né được nhưng lượt benchmark (có Perception) thì không.
+const GAP_REASON = {
+  7: 'Perception (Gemini) trích ra một tên đường không có trong bài báo, nên vùng ngập hệ thống tránh không trùng vùng ngập thật.',
+  39: 'Perception (Gemini) bỏ sót địa điểm “khu đô thị CityLand”, nên hệ thống thiếu một vùng ngập cần tránh.',
+  34: 'Vùng ngập Perception đặt lệch nhẹ so với nhãn chuẩn; lộ trình benchmark lấn 8,6 m (1,7% bán kính) vào vùng ngập thật.',
+};
+function gapNote(s) {
+  if (s.bench.PROPOSED === undefined || s.bench.PROPOSED === s.prop.safe) return '';
+  const why = GAP_REASON[s.id] || 'Kết quả benchmark có Perception khác với lượt chạy dùng vùng ngập nhãn chuẩn.';
+  return `<div class="note"><b>Vì sao khác bước ③?</b> ${why} Bước ③ dùng vùng ngập nhãn chuẩn nên không gặp lỗi này.</div>`;
+}
 function show(id) {
   cur = DATA.find(s => s.id === id); if (!cur) return;
   const s = cur, saved = s.base.km ? (s.prop.km - s.base.km).toFixed(2) : '–';
@@ -89,20 +101,25 @@ function show(id) {
     <div class="q"><b>Người dùng hỏi:</b> ${s.query}</div>
     <div class="news"><b>Tin tức đầu vào:</b> ${s.news}${s.url ? `<br><a href="${s.url}" target="_blank">Nguồn bài báo ↗</a>` : ''}</div>
     <div class="steps">
-      <button data-k="1">① Tin & vùng ngập</button><button data-k="2">② OSRM gốc</button><button data-k="3">③ Reflector</button>
+      <button data-k="1">① Tin & vùng ngập</button><button data-k="2">② OSRM gốc</button><button data-k="3">③ Reflector</button><button data-k="4">④ v1 vs v2</button>
     </div>
-    <div class="card"><h3>① Perception: vùng ngập đọc từ tin</h3>
+    <div class="card"><h3>① Vùng ngập (nhãn chuẩn của kịch bản)</h3>
       ${s.hazards.map(h => `• ${h.street} (bán kính ${h.radius_m} m)`).join('<br>')}</div>
     <div class="card"><h3>② OSRM gốc (B1)</h3>
       ${s.base.km} km · ${yn(s.base.safe)} · biên ${s.base.margin} m</div>
-    <div class="card"><h3>③ Sau Reflector</h3>
+    <div class="card"><h3>③ Sau Reflector (dùng vùng ngập ở ①, không qua Gemini)</h3>
       ${s.prop.km} km (+${saved} km) · ${yn(s.prop.safe)} · biên ${s.prop.margin} m<br>
       ${s.prop.reflections} vòng phản tư · ${s.prop.waypoints.length} waypoint đi vòng</div>
+    <div class="card"><h3>④ Reflector v1 so với v2 (cùng vùng ngập, tối đa 2 vòng)</h3>
+      <span style="color:#7B1FA2"><b>v1</b></span>: ${s.v1.km} km · ${yn(s.v1.safe)} · biên ${s.v1.margin} m · ${s.v1.reflections} vòng · ${s.v1.waypoints.length} waypoint<br>
+      <small>v1 tạo được ${s.v1.tries.length} tuyến đi vòng${s.v1.tries.length ? ': ' : ''}${s.v1.tries.map((t, i) => `tuyến ${i + 1} ${t.safe ? 'an toàn' : 'vẫn cắt vùng ngập'}`).join(', ')}${!s.v1.safe && s.v1.tries.length && !s.v1.waypoints.length ? '; không tuyến nào an toàn nên trả lại tuyến ít vi phạm nhất (tuyến gốc)' : ''}.</small><br>
+      <span style="color:#1B7F3B"><b>v2</b></span>: ${s.prop.km} km · ${yn(s.prop.safe)} · biên ${s.prop.margin} m · ${s.prop.reflections} vòng · ${s.prop.waypoints.length} waypoint<br>
+      <small>v1 đặt 1 điểm vuông góc với tuyến, lệch sang một bên; v2 thử 64 điểm quanh vùng ngập rồi chọn tuyến an toàn ngắn nhất. Cả 42 ca với vùng ngập nhãn chuẩn: v1 né 21, v2 né 38.</small></div>
     <div class="card"><h3>Kết quả benchmark (lượt chạy 30/10/2026, có Gemini)</h3>
       <table><tr><td>B1 – OSRM</td><td>${yn(s.bench.B1_OSRM)}</td></tr>
       <tr><td>B1+ – OSRM + Perception</td><td>${yn(s.bench.B1PLUS_ABLATION)}</td></tr>
       <tr><td>B2 – LLM đơn lẻ</td><td>${yn(s.bench.B2_SINGLE_AGENT)}</td></tr>
-      <tr><td><b>Hệ thống đề xuất</b></td><td>${yn(s.bench.PROPOSED)}</td></tr></table></div>
+      <tr><td><b>Hệ thống đề xuất</b></td><td>${yn(s.bench.PROPOSED)}</td></tr></table>${gapNote(s)}</div>
     <div class="note">Bản đồ chạy phần Reasoning + Reflector thật trên OSRM local, với vùng ngập lấy từ nhãn
       của kịch bản (không gọi Gemini). Bảng benchmark là kết quả của hệ thống đầy đủ, có Perception bằng Gemini.</div>`;
   document.querySelectorAll('.steps button').forEach(b => b.onclick = () => draw(+b.dataset.k));
@@ -117,13 +134,23 @@ function draw(k, fit) {
     .bindTooltip(h.street).addTo(layers); pts.push([h.lat, h.lon]); });
   L.circleMarker(pts[0], { radius: 8, color: '#0643A0', fillColor: '#fff', fillOpacity: 1, weight: 3 }).bindTooltip('Điểm đi: ' + s.origin.name).addTo(layers);
   L.circleMarker(pts[1], { radius: 8, color: '#0643A0', fillColor: '#0643A0', fillOpacity: 1, weight: 3 }).bindTooltip('Điểm đến: ' + s.destination.name).addTo(layers);
-  if (k >= 2) { L.polyline(s.base.coords, { color: '#C62828', weight: 5, opacity: k === 3 ? .45 : .9, dashArray: k === 3 ? '8 8' : null }).addTo(layers); pts.push(...s.base.coords); }
+  if (k >= 2) { L.polyline(s.base.coords, { color: '#C62828', weight: 5, opacity: k >= 3 ? .45 : .9, dashArray: k >= 3 ? '8 8' : null }).addTo(layers); pts.push(...s.base.coords); }
   if (k >= 3) {
     L.polyline(s.prop.coords, { color: '#1B7F3B', weight: 7, opacity: .9 }).addTo(layers); pts.push(...s.prop.coords);
     s.prop.waypoints.forEach(w => L.marker(w, { icon: L.divIcon({ html: '◆', className: '', iconSize: [16, 16] }) })
       .bindTooltip('Waypoint đi vòng').addTo(layers));
   }
-  if (fit !== false) map.fitBounds(L.latLngBounds(pts).pad(0.15));
+  if (k === 4) {
+    // Một đường liền màu tím: tuyến đi vòng cuối cùng v1 dựng được (chưa có thì là tuyến v1 trả về).
+    const last = s.v1.tries.length ? s.v1.tries[s.v1.tries.length - 1] : { coords: s.v1.coords, waypoints: s.v1.waypoints, safe: s.v1.safe };
+    L.polyline(last.coords, { color: '#7B1FA2', weight: 6, opacity: .95 })
+      .bindTooltip(`Reflector v1: ${last.safe ? 'an toàn' : 'vẫn cắt vùng ngập'}`).addTo(layers); pts.push(...last.coords);
+    last.waypoints.forEach(w => L.marker(w, { icon: L.divIcon({ html: '<span style="color:#FFD400;font-size:20px;text-shadow:0 0 2px #000,0 0 2px #000">◆</span>', className: '', iconSize: [18, 18] }) })
+      .bindTooltip('Waypoint của v1').addTo(layers));
+  }
+  // Bước ① khung theo mọi vùng ngập; từ bước ② khung theo lộ trình, để vùng ngập xa (như #9) không làm bản đồ thu quá nhỏ.
+  const box = k >= 2 ? pts.slice(0, 2).concat(s.hazards.length > 2 ? [] : pts.slice(2, 2 + s.hazards.length), pts.slice(2 + s.hazards.length)) : pts;
+  if (fit !== false) map.fitBounds(L.latLngBounds(box).pad(k >= 2 ? 0.25 : 0.15));
 }
 
 sel.onchange = () => show(+sel.value);
