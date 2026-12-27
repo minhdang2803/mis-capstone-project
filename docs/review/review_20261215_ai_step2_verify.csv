@@ -1,0 +1,21 @@
+﻿scenario_id,street,lat,lon,radius_m,map link,STEP 2: is this a flooded place described in the article? (right / wrong / unclear),is the pin on that street? (yes / no / unclear),your notes
+42,Bình Quới,10.824,106.732,450,"https://www.google.com/maps?q=10.824,106.732",đúng,chưa rõ,OSRM: ghim cách đường Bình Quới 55 m; bán kính vùng 450 m
+39,Khu đô thị CityLand (Đường số 7),10.8305,106.671,300,"https://www.google.com/maps?q=10.8305,106.671",chưa rõ,chưa rõ,"không phải đường, không đo"
+21,Nguyễn Hữu Cảnh,10.7915,106.716,500.0,"https://www.google.com/maps?q=10.7915,106.716",đúng,không,OSRM: ghim cách đường Nguyễn Hữu Cảnh 218 m; bán kính vùng 500.0 m
+33,Nguyễn Văn Khối,10.8418,106.653,350,"https://www.google.com/maps?q=10.8418,106.653",đúng,chưa rõ,OSRM: ghim cách đường Nguyễn Văn Khối 119 m; bán kính vùng 350 m
+33,Lê Văn Thọ,10.843,106.655,250,"https://www.google.com/maps?q=10.843,106.655",đúng,không,OSRM: ghim cách đường Lê Văn Thọ 233 m; bán kính vùng 250 m
+16,Lã Xuân Oai,10.83158,106.80344,350.0,"https://www.google.com/maps?q=10.83158,106.80344",đúng,có,OSRM: ghim cách đường Lã Xuân Oai 0 m; bán kính vùng 350.0 m
+8,Võ Nguyên Giáp,10.80488,106.75288,350.0,"https://www.google.com/maps?q=10.80488,106.75288",đúng,có,OSRM: ghim cách đường Võ Nguyên Giáp 0 m; bán kính vùng 350.0 m
+3,Xô Viết Nghệ Tĩnh,10.8035,106.7125,300,"https://www.google.com/maps?q=10.8035,106.7125",chưa rõ,chưa rõ,OSRM: ghim cách đường Xô Viết Nghệ Tĩnh 116 m; bán kính vùng 300 m
+9,Sinco,10.73511,106.60488,350.0,"https://www.google.com/maps?q=10.73511,106.60488",chưa rõ,có,OSRM: ghim cách đường Sinco 0 m; bán kính vùng 350.0 m
+9,Lê Cơ,10.72774,106.61264,350.0,"https://www.google.com/maps?q=10.72774,106.61264",chưa rõ,có,OSRM: ghim cách đường Lê Cơ 0 m; bán kính vùng 350.0 m
+9,Phan Văn Hớn,10.8274,106.61819,350.0,"https://www.google.com/maps?q=10.8274,106.61819",chưa rõ,chưa rõ,OSRM: ghim cách đường Phan Văn Hớn 135 m; bán kính vùng 350.0 m
+9,Phan Huy Ích,10.832,106.638,450.0,"https://www.google.com/maps?q=10.832,106.638",chưa rõ,không,OSRM: ghim cách đường Phan Huy Ích 415 m; bán kính vùng 450.0 m
+9,Phạm Văn Chiêu,10.849,106.652,400.0,"https://www.google.com/maps?q=10.849,106.652",chưa rõ,chưa rõ,OSRM: ghim cách đường Phạm Văn Chiêu 101 m; bán kính vùng 400.0 m
+20,Nguyễn Oanh,10.836,106.678,300.0,"https://www.google.com/maps?q=10.836,106.678",đúng,không,OSRM: ghim cách đường Nguyễn Oanh 266 m; bán kính vùng 300.0 m
+5,Phạm Đức Sơn,10.71968,106.62237,350.0,"https://www.google.com/maps?q=10.71968,106.62237",đúng,có,OSRM: ghim cách đường Phạm Đức Sơn 0 m; bán kính vùng 350.0 m
+19,Nguyễn Văn Hưởng,10.809,106.7315,300.0,"https://www.google.com/maps?q=10.809,106.7315",đúng,chưa rõ,OSRM: ghim cách đường Nguyễn Văn Hưởng 70 m; bán kính vùng 300.0 m
+19,Quốc Hương,10.8055,106.73,350.0,"https://www.google.com/maps?q=10.8055,106.73",đúng,chưa rõ,OSRM: ghim cách đường Quốc Hương 133 m; bán kính vùng 350.0 m
+18,Điện Biên Phủ,10.80135,106.71425,350.0,"https://www.google.com/maps?q=10.80135,106.71425",đúng,có,OSRM: ghim cách đường Điện Biên Phủ 0 m; bán kính vùng 350.0 m
+18,Nguyễn Hữu Cảnh,10.7915,106.716,500.0,"https://www.google.com/maps?q=10.7915,106.716",đúng,không,OSRM: ghim cách đường Nguyễn Hữu Cảnh 218 m; bán kính vùng 500.0 m
+18,Ung Văn Khiêm,10.8058,106.7156,400.0,"https://www.google.com/maps?q=10.8058,106.7156",đúng,không,OSRM: ghim cách đường Ung Văn Khiêm 220 m; bán kính vùng 400.0 m
