@@ -42,8 +42,8 @@
 - [ ] Slide hạn chế và hướng phát triển (góp ý 1, 4, 7)
 - [ ] Slide KB và RQ3, ghi rõ là bản thử nghiệm
 - [ ] Câu hỏi dự kiến 11 câu theo 11 góp ý của thầy, kèm câu trả lời (Claude soạn, bạn duyệt) — bản nháp: `CAU_HOI_DU_KIEN_11_GOP_Y.md` (21/12), chờ bạn duyệt
-- [ ] Câu trả lời cho phép gộp 62 ca (p riêng của bộ giữ riêng 20 ca là bằng chứng độc lập, 62 ca chỉ bổ trợ)
-- [ ] Nhấn mạnh bộ giữ riêng chỉ chạy một lần (góp ý 6)
+- [ ] Câu trả lời cho phép gộp 62 ca (p riêng của bộ giữ riêng 20 ca là bằng chứng độc lập, 62 ca chỉ bổ trợ) — đã soạn ở câu 6 của `CAU_HOI_DU_KIEN_11_GOP_Y.md`, cần đưa lên slide
+- [ ] Nhấn mạnh bộ giữ riêng chỉ chạy một lần (góp ý 6) — đã soạn ở câu 6 của `CAU_HOI_DU_KIEN_11_GOP_Y.md`, cần đưa lên slide
 - [ ] Rà lại số liệu trên slide với file kết quả
 - [ ] Canva: duyệt 20 slide đã viết lại (chưa lưu), xóa slide mẫu 29 và 30
 - [ ] Tập trình bày, đo thời gian
