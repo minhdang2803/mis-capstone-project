@@ -10,7 +10,7 @@ const D=[{"id": 1, "title": "Nước chảy cuồn cuộn ngã người trên đ
 for(const c of D){const el=document.createElement('div');el.className='c';
 el.innerHTML=`<h3>Ca #${c.id}: ${c.title||''}</h3><p>Đường tốt nhất: lề ${c.best_margin} m (${c.found?'né được':'không né được'})</p><div class="m" id="m${c.id}"></div>`;
 document.getElementById('g').appendChild(el);
-const m=L.map('m'+c.id).setView(c.o,14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m);
+const m=L.map('m'+c.id).setView(c.o,14);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(m);
 const ls=[L.marker(c.o),L.marker(c.d)];for(const h of c.hz){ls.push(L.circle([h.lat,h.lon],{radius:h.radius_m,color:'red'}).bindTooltip(h.street||'').addTo(m));}
 if(c.direct.length)ls.push(L.polyline(c.direct,{color:'black',weight:4,opacity:.7}).addTo(m));
 ls.push(L.polyline(c.best,{color:'#1565c0',weight:4,dashArray:'6 6'}).addTo(m));

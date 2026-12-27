@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Demo – Định tuyến né ngập đa tác tử (TP.HCM)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*LEAFLET_CSS*/</style>
+<script>/*LEAFLET_JS*/</script>
+<style>
+  :root { --blue:#0643A0; --tint:#E6EEF9; --red:#C62828; --green:#1B7F3B; --muted:#6B7280; --line:#D9DEE7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Times New Roman", Times, serif; color:#222; display:flex; height:100vh; }
+  #side { width:400px; min-width:340px; display:flex; flex-direction:column; border-right:1px solid var(--line); }
+  header { background:var(--blue); color:#fff; padding:14px 18px; }
+  header h1 { font-size:19px; margin:0 0 4px; }
+  header p { margin:0; font-size:13px; opacity:.85; }
+  #pick { padding:12px 18px; border-bottom:1px solid var(--line); display:flex; gap:8px; align-items:center; }
+  select { flex:1; font:inherit; font-size:15px; padding:6px; }
+  #filter { font-size:13px; color:var(--muted); display:flex; gap:4px; align-items:center; white-space:nowrap; }
+  #detail { padding:14px 18px; overflow:auto; flex:1; font-size:15px; line-height:1.4; }
+  h2 { font-size:17px; margin:0 0 6px; color:var(--blue); }
+  .q { background:var(--tint); padding:8px 10px; border-radius:6px; margin:8px 0; }
+  .news { font-size:14px; color:#333; border-left:3px solid var(--line); padding-left:10px; margin:8px 0; }
+  .news a { color:var(--blue); font-size:13px; }
+  .steps { display:flex; gap:6px; margin:12px 0 8px; }
+  .steps button { flex:1; font:inherit; font-size:14px; padding:8px 4px; border:1px solid var(--blue); background:#fff; color:var(--blue); border-radius:6px; cursor:pointer; }
+  .steps button.on { background:var(--blue); color:#fff; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+  .card h3 { margin:0 0 4px; font-size:15px; }
+  .ok { color:var(--green); font-weight:bold; } .bad { color:var(--red); font-weight:bold; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  td { padding:3px 4px; border-bottom:1px solid #eee; }
+  .note { font-size:12px; color:var(--muted); margin-top:10px; }
+  #map { flex:1; }
+  .legend { background:#fff; padding:8px 10px; border-radius:6px; font-size:13px; line-height:1.6; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+  .sw { display:inline-block; width:22px; height:4px; vertical-align:middle; margin-right:6px; }
+</style>
+</head>
+<body>
+<div id="side">
+  <header>
+    <h1>Định tuyến né ngập đa tác tử</h1>
+    <p>Perception (Gemini) → Reasoning (OSRM) → Reflector (kiểm định hình học) · 42 kịch bản từ tin thật</p>
+  </header>
+  <div id="pick">
+    <select id="sel"></select>
+    <label id="filter"><input type="checkbox" id="onlyok"> chỉ ca né được</label>
+  </div>
+  <div id="detail"></div>
+</div>
+<div id="map"></div>
+
+<script>
+const DATA = /*DATA*/null;
+const map = L.map('map');
+// CARTO cần key (từ 25/09/2026). Bản trong git giữ chỗ trống và dùng Esri; make_demo_carto.py
+// chép ra demo_carto.html (không vào git) với key đọc từ .env.
+const CARTO_KEY = '/*CARTO_KEY*/';
+(CARTO_KEY && !CARTO_KEY.startsWith('/*')
+  ? L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=' + encodeURIComponent(CARTO_KEY), { maxNativeZoom: 18, maxZoom: 19, attribution: '© OpenStreetMap contributors © CARTO' })
+  : L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors' })
+).addTo(map);
+const legend = L.control({ position: 'bottomright' });
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.innerHTML =
+  '<span class="sw" style="background:#C62828"></span>Lộ trình OSRM gốc<br>' +
+  '<span class="sw" style="background:#1B7F3B;height:6px"></span>Lộ trình hệ thống đề xuất<br>' +
+  '<span class="sw" style="background:rgba(198,40,40,.35);height:12px"></span>Vùng ngập (bán kính theo tin)<br>' +
+  '○ điểm đi · ● điểm đến · ◆ waypoint đi vòng'; return d; };
+legend.addTo(map);
+
+let layers = L.layerGroup().addTo(map), cur = null, step = 3;
+const sel = document.getElementById('sel'), onlyok = document.getElementById('onlyok');
+
+function fill() {
+  const keep = sel.value; sel.innerHTML = '';
+  DATA.filter(s => !onlyok.checked || s.prop.safe).forEach(s => {
+    const o = document.createElement('option'); o.value = s.id;
+    o.textContent = `#${s.id} ${s.prop.safe ? '✓' : '✗'} ${s.title}`; sel.appendChild(o); });
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+  show(+sel.value);
+}
+const yn = v => v === undefined ? '–' : (v ? '<span class="ok">né được</span>' : '<span class="bad">đi qua ngập</span>');
+
+function show(id) {
+  cur = DATA.find(s => s.id === id); if (!cur) return;
+  const s = cur, saved = s.base.km ? (s.prop.km - s.base.km).toFixed(2) : '–';
+  document.getElementById('detail').innerHTML = `
+    <h2>#${s.id}. ${s.title}</h2>
+    <div class="q"><b>Người dùng hỏi:</b> ${s.query}</div>
+    <div class="news"><b>Tin tức đầu vào:</b> ${s.news}${s.url ? `<br><a href="${s.url}" target="_blank">Nguồn bài báo ↗</a>` : ''}</div>
+    <div class="steps">
+      <button data-k="1">① Tin & vùng ngập</button><button data-k="2">② OSRM gốc</button><button data-k="3">③ Reflector</button>
+    </div>
+    <div class="card"><h3>① Perception: vùng ngập đọc từ tin</h3>
+      ${s.hazards.map(h => `• ${h.street} (bán kính ${h.radius_m} m)`).join('<br>')}</div>
+    <div class="card"><h3>② OSRM gốc (B1)</h3>
+      ${s.base.km} km · ${yn(s.base.safe)} · biên ${s.base.margin} m</div>
+    <div class="card"><h3>③ Sau Reflector</h3>
+      ${s.prop.km} km (+${saved} km) · ${yn(s.prop.safe)} · biên ${s.prop.margin} m<br>
+      ${s.prop.reflections} vòng phản tư · ${s.prop.waypoints.length} waypoint đi vòng</div>
+    <div class="card"><h3>Kết quả benchmark (lượt chạy 30/10/2026, có Gemini)</h3>
+      <table><tr><td>B1 – OSRM</td><td>${yn(s.bench.B1_OSRM)}</td></tr>
+      <tr><td>B1+ – OSRM + Perception</td><td>${yn(s.bench.B1PLUS_ABLATION)}</td></tr>
+      <tr><td>B2 – LLM đơn lẻ</td><td>${yn(s.bench.B2_SINGLE_AGENT)}</td></tr>
+      <tr><td><b>Hệ thống đề xuất</b></td><td>${yn(s.bench.PROPOSED)}</td></tr></table></div>
+    <div class="note">Bản đồ chạy phần Reasoning + Reflector thật trên OSRM local, với vùng ngập lấy từ nhãn
+      của kịch bản (không gọi Gemini). Bảng benchmark là kết quả của hệ thống đầy đủ, có Perception bằng Gemini.</div>`;
+  document.querySelectorAll('.steps button').forEach(b => b.onclick = () => draw(+b.dataset.k));
+  draw(3, true);
+}
+
+function draw(k, fit) {
+  step = k; const s = cur; layers.clearLayers();
+  document.querySelectorAll('.steps button').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+  const pts = [[s.origin.lat, s.origin.lon], [s.destination.lat, s.destination.lon]];
+  s.hazards.forEach(h => { L.circle([h.lat, h.lon], { radius: h.radius_m, color: '#C62828', weight: 1, fillOpacity: .3 })
+    .bindTooltip(h.street).addTo(layers); pts.push([h.lat, h.lon]); });
+  L.circleMarker(pts[0], { radius: 8, color: '#0643A0', fillColor: '#fff', fillOpacity: 1, weight: 3 }).bindTooltip('Điểm đi: ' + s.origin.name).addTo(layers);
+  L.circleMarker(pts[1], { radius: 8, color: '#0643A0', fillColor: '#0643A0', fillOpacity: 1, weight: 3 }).bindTooltip('Điểm đến: ' + s.destination.name).addTo(layers);
+  if (k >= 2) { L.polyline(s.base.coords, { color: '#C62828', weight: 5, opacity: k === 3 ? .45 : .9, dashArray: k === 3 ? '8 8' : null }).addTo(layers); pts.push(...s.base.coords); }
+  if (k >= 3) {
+    L.polyline(s.prop.coords, { color: '#1B7F3B', weight: 7, opacity: .9 }).addTo(layers); pts.push(...s.prop.coords);
+    s.prop.waypoints.forEach(w => L.marker(w, { icon: L.divIcon({ html: '◆', className: '', iconSize: [16, 16] }) })
+      .bindTooltip('Waypoint đi vòng').addTo(layers));
+  }
+  if (fit !== false) map.fitBounds(L.latLngBounds(pts).pad(0.15));
+}
+
+sel.onchange = () => show(+sel.value);
+onlyok.onchange = fill;
+fill();
+</script>
+</body>
+</html>
