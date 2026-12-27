@@ -19,14 +19,14 @@
 - [x] Chạy độ nhạy bán kính (`radius_sensitivity.py`, `--out` mới)
 - [x] Chạy E1 và E4 (nhánh `claude/rq3-kb`, nạp KB ngay trước khi chạy): 35/42 như cũ, trúng KB 28/42
 - [x] Chạy script sự cố khác + một chiều (mục 5 trong `LENH_CHAY_O_NHA.md`, góp ý 4)
-- [ ] Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền (bộ `review_20261215_*`, PDF tách bước 1 và 2 ở `gop_y_03`; hẹn gửi 22/12)
+- [x] (Không có người duyệt; thay bằng kiểm tra chéo bằng AI 27/12) Gửi 2 phiếu cho người duyệt thứ hai, nhận lại bản đã điền (bộ `review_20261215_*`, PDF tách bước 1 và 2 ở `gop_y_03`; hẹn gửi 22/12)
 - [x] E2 phát lại 42 bài (nhánh `claude/rq3-e2-replay`, 17 lượt Gemini): KB không hạn 41/42 truy vấn có vùng cũ; KB có hạn 0 vùng cũ nhưng trúng 0/42
 
 ### Việc của Claude (sau khi bạn gửi kết quả)
 - [x] Đọc kết quả 4 ca, ghi lý do từng ca
 - [x] Phân tích độ nhạy bán kính
 - [x] Phân tích E1/E4 (trong `gop_y_05` và `gop_y_08`); còn lại: cập nhật `docs/RQ3_PRELIM_2026-12-14.md` trên nhánh `claude/rq3-kb`
-- [ ] Chấm phiếu người duyệt thứ hai
+- [x] Chấm phiếu (bản AI): `gop_y_03_du_lieu_co_dung_khong/KET_QUA_DUYET_AI_20261227.md`
 - [x] Kiểm tra bộ thu thập tin có đủ bài mới không (RSS chỉ giữ 7 giờ đến 3 ngày, không đủ; E2 dùng 42 bài đã chọn tay)
 - [x] Tổng hợp `docs/hoidong/KET_QUA_BO_SUNG.md` (bản nháp 21/12, bạn đọc và sửa)
 

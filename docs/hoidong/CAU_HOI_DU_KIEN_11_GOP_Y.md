@@ -53,15 +53,18 @@ sửa dữ liệu sau khi xem kết quả.
 ## Câu 3. Dữ liệu còn lại có thực sự đúng không (góp ý 3)
 **Câu hỏi có thể gặp:** "Vùng ngập chuẩn do ai gán? Có ai kiểm tra lại không? Bán kính 350 m lấy ở đâu?"
 
-**Trả lời ngắn (nếu chưa có phiếu):** "Vùng chuẩn do em gán, đây là hạn chế em đã ghi. Em đã chọn ngẫu nhiên 12 ca phân tầng và gửi phiếu
-hai bước cho người duyệt thứ hai: bước một đọc bài mù, bước hai kiểm vị trí ghim. Kết quả [chưa có / là …]. Về bán kính, em chạy độ nhạy
-250, 350, 500 m: số ca né được là 36, 37 và 29 trên 38 ca khả thi. Kết quả ổn định trong 250 đến 350 m, và đoán thiếu bán kính nguy hiểm
-hơn đoán thừa."
+**Trả lời ngắn:** "Vùng chuẩn do em gán, đây là hạn chế em đã ghi. Em không có người duyệt thứ hai, nên em làm một kiểm tra chéo bằng AI:
+chọn ngẫu nhiên 12 ca phân tầng, cho một phiên AI chưa xem đáp án đọc mù. Nó tìm lại 19/20 đường em gán và chỉ ra em bỏ sót một đường ở
+kịch bản 19. Đọc bài gốc, 18/20 vùng có nguồn hỗ trợ rõ; kịch bản 3 có nguồn yếu. Về bán kính, em chạy độ nhạy 250, 350, 500 m: số ca né được
+là 36, 37 và 29 trên 38 ca khả thi; đoán thiếu bán kính nguy hiểm hơn đoán thừa."
 
-**Số liệu:** lên kế hoạch ở 250 m chỉ 16/42 lộ trình còn tránh được bán kính gốc; 350 m 29/42; 500 m 37/42. Bán kính gốc 150 đến 500 m.
+**Số liệu:** bước 1: độ phủ 19/20 (95%, khoảng tin cậy 76% đến 99%), độ chính xác 19/22. Ghim: 6/20 nằm trên đường (≤ 50 m), nhưng vòng tròn
+chạm tới đường ở cả 19 vùng có tên đường; Lê Văn Thọ và Phan Huy Ích chỉ vừa chạm. Bán kính: lên kế hoạch ở 250 m chỉ 16/42 lộ trình còn
+tránh được bán kính gốc. Chi tiết: `gop_y_03_du_lieu_co_dung_khong/KET_QUA_DUYET_AI_20261227.md`.
 
-**Không nói:** "dữ liệu đã được xác nhận độc lập" khi chưa có phiếu. Nếu có số đồng thuận: nói kèm khoảng tin cậy, và nói rằng đoạn trích ở
-bước một do em chọn nên độ phủ có thể cao hơn thực tế. Mẫu 12 ca có 4 ca hệ thống làm sai, nên không dùng để suy tỷ lệ đúng của hệ thống.
+**Không nói:** "đã có người duyệt thứ hai" hay "đồng thuận giữa hai người". Đây là AI kiểm tra, dùng chung kiểu sai với LLM. Đoạn trích ở bước
+một do em chọn nên độ phủ dễ cao. Mẫu 12 ca có 4 ca hệ thống làm sai, nên không dùng để suy tỷ lệ đúng của hệ thống. Nếu bị hỏi về kịch bản 3:
+"link nguồn không khớp đoạn trích và đoạn trích không nói 'ngập'; em không sửa vì kết quả đã đóng băng, và ghi đó là một ca có nguồn yếu."
 
 ## Câu 4. Chỉ xử lý ngập, còn giao thông khác và ràng buộc tuyến (góp ý 4)
 **Câu hỏi có thể gặp:** "Hệ thống có xử lý tai nạn, cấm đường, đường một chiều, xe máy không?"

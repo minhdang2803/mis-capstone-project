@@ -28,7 +28,7 @@ Kết luận vòng 2 của Antigravity: các lỗi nặng vòng 1 đã sửa và
 
 ## Góp ý 3: dữ liệu có đúng không
 - Độ nhạy bán kính (oracle, bỏ qua Perception): 250 m né 36/42; 350 m 37/42; 500 m 29/38 ca khả thi. Giả định vùng nhỏ hơn thực tế thì lộ trình vẫn vào vùng thật (250 m: 16/42 qua được bán kính gốc).
-- Phiếu người duyệt thứ hai: **chưa gửi, chưa có số đồng thuận**. Bộ phiếu dùng được là `review_20261215_step1_blind.csv` và `_step2_verify.csv` (nhánh `claude/rq2-analysis-tools`). Không gửi `ANSWER_KEY`, và **không gửi bộ `review_20261214_*`** (có lộ đáp án; bản sao còn nằm trong `gop_y_03_du_lieu_co_dung_khong/`).
+- **Không có người duyệt thứ hai.** Thay bằng kiểm tra chéo bằng AI (27/12, `gop_y_03_du_lieu_co_dung_khong/KET_QUA_DUYET_AI_20261227.md`): phiên AI chưa xem đáp án đọc mù 12 ca, tìm lại 19/20 đường, chỉ ra tác giả bỏ sót "Song Hành Xa lộ Hà Nội" (#19). Đọc bài gốc: 18/20 vùng có nguồn rõ; #3 nguồn yếu (link không khớp đoạn trích, đoạn trích không nói "ngập"). Ghim: 6/20 nằm trên đường, nhưng vòng tròn chạm tới đường ở cả 19 vùng có tên đường. **Không phải đồng thuận giữa hai người.**
 
 ## Góp ý 4: sự cố khác và đường một chiều
 - 10 vùng sự cố tổng hợp: né 8/10 (khoảng tin cậy 49% đến 94%). Đường đi và về khác nhau hơn 50 m ở 28/42 ca.
