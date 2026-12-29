@@ -10,3 +10,6 @@ python-dotenv>=1.0.0
 langgraph>=0.1.0
 langchain-core>=0.2.0
 langchain-google-genai>=1.0.0
+
+# --- Statistics (RQ2 analysis scripts: McNemar, Cochran Q, power) ---
+scipy>=1.14.1

@@ -164,3 +164,23 @@ def test_driver_refuses_to_overwrite_a_summary_file(tmp_path):
          "--prefix", str(tmp_path / "r"), "--cache-dir", str(tmp_path / "c"), "--yes"],
         capture_output=True, text=True, cwd=ROOT)
     assert proc.returncode != 0 and "refusing to overwrite" in (proc.stdout + proc.stderr)
+
+
+def test_extended_flags_equivalence_and_holm():
+    # budgets 1, 2, 3 identical over 60 scenarios; budget 0 clearly worse
+    ids = range(1, 61)
+    good = set(range(1, 49))
+    runs = {0: {i: row(False) for i in ids}, 1: {i: row(i in good) for i in ids},
+            2: {i: row(i in good) for i in ids}, 3: {i: row(i in good) for i in ids}}
+    lines = []
+    res = ar.extended(runs, list(ids), 0.10, out=lines.append)
+    assert res["vs_top"][2]["equivalent"] and res["vs_top"][1]["equivalent"]
+    assert not res["vs_top"][0]["equivalent"]
+    assert res["holm_adjacent"]["0-1"] < 0.001 and res["holm_adjacent"]["1-2"] == 1.0
+    assert res["cochran_q"]["p"] < 0.001
+
+
+def test_extended_requires_an_explicit_delta():
+    proc = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "analyze_rq2.py"), "--prefix",
+                           os.path.join(ROOT, "data", "results_rq2c"), "--extended"], capture_output=True, text=True)
+    assert proc.returncode != 0 and "--delta" in (proc.stderr + proc.stdout)
