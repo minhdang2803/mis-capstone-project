@@ -66,3 +66,12 @@ Trùng tên đường hoặc vùng ngập với bộ cũ được chấp nhận 
 - `scripts/validate_scenarios.py` không có lỗi.
 
 Sửa tiêu chí sau khi đã chốt: chỉ trước khi đóng băng, ghi ngày và lý do.
+
+## 10. Ghi chú sửa đổi
+
+28/12/2026, trước khi đóng băng và trước khi chạy bất kỳ hệ thống nào:
+
+- **Số ca:** sếp cho phép vượt 130 nếu dữ liệu đủ. Đợt 1 là 130 ca, đợt 2 là phần còn lại. Thứ tự chỉ dựa vào hình học và tên đường: 60 ca khó trước, sau đó ưu tiên ca ít lặp đường.
+- **Mục 3.1, làm rõ:** ground truth gồm các đường được nói là **bị ngập**. Đường chỉ dùng làm mốc đầu, cuối đoạn ngập thì không đưa vào.
+- **Mục 3.2, làm rõ:** bỏ đường khi tọa độ định vị được nằm ở quận khác với quận nêu trong bài.
+- **Mục 2.4, làm rõ:** hai ngày liền nhau tính là một trận ngập.

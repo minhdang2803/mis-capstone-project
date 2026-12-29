@@ -1,0 +1,380 @@
+{
+ "note": "Claude đọc toàn bộ 522 câu ngày 28/12/2026, trước khi chạy bất kỳ hệ thống nào. 'streets' bỏ các đường chỉ dùng làm mốc (đầu, cuối đoạn ngập), không phải đường ngập.",
+ "reject": {
+  "E008": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E019": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E020": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E021": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E022": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E044": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E065": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E066": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E067": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E083": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E102": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E121": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E144": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E145": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E166": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E169": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E200": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E206": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E207": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E210": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E214": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E220": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E221": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E226": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E227": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E244": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E256": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E264": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E274": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E275": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E297": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E299": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E304": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E305": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E307": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E308": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E314": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E317": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E329": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E343": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E344": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E345": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E346": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E348": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E349": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E350": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E353": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E360": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E361": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E362": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E394": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E396": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E405": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E406": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E419": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E429": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E431": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E433": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E435": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E437": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E443": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E444": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E461": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E462": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E463": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E471": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E488": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E489": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E491": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E492": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E494": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E503": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E522": "thống kê, nhận định chung hoặc danh mục điểm ngập, không phải một trận ngập cụ thể",
+  "E028": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E165": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E201": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E234": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E235": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E268": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E323": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E324": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E354": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E355": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E356": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E363": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E364": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E389": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E459": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E512": "ngoài TP.HCM (hoặc ngoài vùng dữ liệu của hệ thống)",
+  "E018": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E080": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E081": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E084": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E126": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E128": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E157": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E173": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E185": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E186": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E190": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E215": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E216": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E225": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E265": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E309": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E310": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E312": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E422": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E432": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E473": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E476": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E485": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E486": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E487": "nhắc lại trận ngập khác đã có hoặc đã dùng ở bộ cũ",
+  "E026": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E027": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E042": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E055": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E076": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E099": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E139": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E167": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E195": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E196": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E266": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E292": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E298": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E302": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E303": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E322": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E337": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E347": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E384": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E393": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E404": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E409": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E417": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E427": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E428": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E430": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E434": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E438": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E446": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E447": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E502": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E505": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E506": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E508": "tiêu đề bài liên quan, chuỗi từ khóa hoặc ảnh minh họa không rõ ngày",
+  "E041": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E045": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E068": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E082": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E086": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E106": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E110": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E136": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E138": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E176": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E241": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E243": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E246": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E259": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E270": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E284": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E287": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E293": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E311": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E336": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E338": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E358": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E374": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E383": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E395": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E401": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E402": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E415": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E421": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E424": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E426": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E436": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E454": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E507": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E511": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E513": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E514": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E517": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E518": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E521": "không nói đường bị ngập (đã hết ngập, ngập rác, ngập trong nhà, chuyện khác)",
+  "E164": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E180": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E255": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E352": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E373": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E380": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E397": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E451": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E496": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E515": "đường thật sự ngập không định vị được, hoặc tên đường mơ hồ",
+  "E046": "tọa độ của đường nằm ở quận khác với quận nêu trong bài",
+  "E074": "tọa độ của đường nằm ở quận khác với quận nêu trong bài",
+  "E175": "tọa độ của đường nằm ở quận khác với quận nêu trong bài",
+  "E204": "tọa độ của đường nằm ở quận khác với quận nêu trong bài",
+  "E251": "tọa độ của đường nằm ở quận khác với quận nêu trong bài",
+  "E359": "tọa độ của đường nằm ở quận khác với quận nêu trong bài",
+  "E458": "tọa độ của đường nằm ở quận khác với quận nêu trong bài",
+  "E469": "tọa độ của đường nằm ở quận khác với quận nêu trong bài",
+  "E483": "tọa độ của đường nằm ở quận khác với quận nêu trong bài"
+ },
+ "streets": {
+  "E007": [
+   "Nguyễn Hữu Cảnh"
+  ],
+  "E029": [
+   "Ung Văn Khiêm"
+  ],
+  "E037": [
+   "Nguyễn Hữu Cảnh"
+  ],
+  "E053": [
+   "Nguyễn Xí",
+   "Hồ Học Lãm"
+  ],
+  "E087": [
+   "Nguyễn Hữu Cảnh"
+  ],
+  "E092": [
+   "Lê Lợi",
+   "Pasteur"
+  ],
+  "E122": [
+   "Ung Văn Khiêm",
+   "Nguyễn Văn Khối",
+   "Nguyễn Văn Quá"
+  ],
+  "E140": [
+   "Đinh Bộ Lĩnh"
+  ],
+  "E158": [
+   "Tô Ngọc Vân"
+  ],
+  "E168": [
+   "An Bình"
+  ],
+  "E178": [
+   "Kha Vạn Cân"
+  ],
+  "E179": [
+   "Phạm Văn Đồng"
+  ],
+  "E189": [
+   "Trần Xuân Soạn"
+  ],
+  "E283": [
+   "Nguyễn Văn Khối"
+  ],
+  "E288": [
+   "Trần Xuân Soạn"
+  ],
+  "E320": [
+   "Lê Thánh Tôn"
+  ],
+  "E325": [
+   "Quốc Hương"
+  ],
+  "E340": [
+   "Bạch Đằng"
+  ],
+  "E378": [
+   "Quốc Hương"
+  ],
+  "E385": [
+   "Mã Lò"
+  ],
+  "E386": [
+   "SinCo"
+  ],
+  "E420": [
+   "Lê Văn Lương"
+  ],
+  "E441": [
+   "Tỉnh lộ 43"
+  ],
+  "E452": [
+   "Bùi Viện"
+  ],
+  "E460": [
+   "Phạm Văn Chiêu"
+  ],
+  "E464": [
+   "Linh Đông"
+  ],
+  "E482": [
+   "Pasteur"
+  ],
+  "E483": [
+   "Trường Chinh"
+  ],
+  "E484": [
+   "Mã Lò"
+  ],
+  "E493": [
+   "Tân Cảng"
+  ],
+  "E495": [
+   "Bạch Đằng"
+  ],
+  "E519": [
+   "Mã Lò",
+   "Nguyễn Văn Khối",
+   "Lê Văn Thọ"
+  ],
+  "E520": [
+   "Công Nghệ Mới"
+  ],
+  "E147": [
+   "Tên Lửa"
+  ],
+  "E228": [
+   "Phan Văn Hớn",
+   "Ung Văn Khiêm"
+  ],
+  "E229": [
+   "Quốc lộ 13",
+   "Tỉnh lộ 43",
+   "Dương Văn Cam",
+   "Hồ Văn Tư",
+   "Kha Vạn Cân",
+   "Lã Xuân Oai",
+   "Lê Thị Hoa",
+   "Lê Văn Việt",
+   "Phan Văn Hớn",
+   "Phạm Văn Chiêu",
+   "Tô Ngọc Vân",
+   "Võ Văn Ngân",
+   "Đặng Thị Rành"
+  ],
+  "E254": [
+   "Ung Văn Khiêm"
+  ],
+  "E278": [
+   "Calmette",
+   "Huỳnh Tấn Phát",
+   "Trần Xuân Soạn"
+  ],
+  "E370": [
+   "Hồ Học Lãm",
+   "Lê Cơ"
+  ],
+  "E448": [
+   "Nguyễn Văn Khối",
+   "Tân Hòa Đông"
+  ],
+  "E449": [
+   "Hồ Học Lãm"
+  ]
+ },
+ "wrong_place": {
+  "Bà Triệu": "mọi ca",
+  "Hàn Thuyên": "mọi ca",
+  "17A": "mọi ca",
+  "Phan Văn Trị": "mọi ca",
+  "Võ Văn Kiệt": "mọi ca",
+  "Tôn Đức Thắng": "mọi ca",
+  "Phạm Hùng": [
+   "E278"
+  ],
+  "Trường Chinh": [
+   "E483"
+  ],
+  "Trần Hưng Đạo": [
+   "E251"
+  ],
+  "An Dương Vương": [
+   "E254"
+  ]
+ }
+}
