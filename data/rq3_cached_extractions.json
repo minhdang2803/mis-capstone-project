@@ -1,0 +1,596 @@
+{
+  "hazards": 80,
+  "with_depth": 4,
+  "median_depth_cm": 75.0,
+  "severity_counts": {
+    "ngập nặng": 17,
+    "ngập sâu": 11,
+    "kẹt xe nghiêm trọng": 1,
+    "ngập nửa bánh xe": 4,
+    "(none)": 27,
+    "nước lênh láng": 2,
+    "ngập cục bộ": 8,
+    "ngập nặng, nước ngang yên xe": 1,
+    "ngập đến yên xe máy": 1,
+    "ngập nửa mét": 1,
+    "biển nước": 2,
+    "ngập sâu hơn nửa bánh xe": 1,
+    "ngập sâu lịch sử": 1,
+    "ngập sâu qua yên xe": 1,
+    "ngập mênh mông": 1,
+    "ngập gần lút bánh xe máy": 1
+  },
+  "labelled_light": 0,
+  "street_not_verbatim_in_text": 1,
+  "not_verbatim_rows": [
+    {
+      "scenario_id": 7,
+      "street": "Huỳnh Tấn Phát",
+      "street_in_text": false,
+      "depth_cm": 30.0,
+      "severity": "ngập nửa bánh xe"
+    }
+  ],
+  "rows": [
+    {
+      "scenario_id": 1,
+      "street": "Lý Tế Xuyên",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 1,
+      "street": "Linh Đông",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 2,
+      "street": "Phan Huy Ích",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 3,
+      "street": "Xô Viết Nghệ Tĩnh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "kẹt xe nghiêm trọng"
+    },
+    {
+      "scenario_id": 4,
+      "street": "Nguyễn Thái Sơn",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 4,
+      "street": "Nguyễn Oanh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 5,
+      "street": "Phạm Đức Sơn",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 6,
+      "street": "Phan Huy Ích",
+      "street_in_text": true,
+      "depth_cm": 100.0,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 7,
+      "street": "Huỳnh Tấn Phát",
+      "street_in_text": false,
+      "depth_cm": 30.0,
+      "severity": "ngập nửa bánh xe"
+    },
+    {
+      "scenario_id": 8,
+      "street": "Võ Nguyên Giáp",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nửa bánh xe"
+    },
+    {
+      "scenario_id": 9,
+      "street": "Sinco",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 9,
+      "street": "Lê Cơ",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 9,
+      "street": "Phan Văn Hớn",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 9,
+      "street": "Phan Huy Ích",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 9,
+      "street": "Phạm Văn Chiêu",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 10,
+      "street": "Phạm Văn Chiêu",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "nước lênh láng"
+    },
+    {
+      "scenario_id": 10,
+      "street": "Phan Huy Ích",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "nước lênh láng"
+    },
+    {
+      "scenario_id": 11,
+      "street": "Nguyễn Duy Trinh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 11,
+      "street": "Đỗ Xuân Hợp",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 11,
+      "street": "các tuyến đường quanh chợ Thủ Đức",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 12,
+      "street": "Kha Vạn Cân",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 12,
+      "street": "Tô Ngọc Vân",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 12,
+      "street": "Quốc Hương",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 12,
+      "street": "Lê Văn Việt",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 12,
+      "street": "Dương Đình Hội",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 12,
+      "street": "Tây Hòa",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 13,
+      "street": "Lê Văn Thọ",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 13,
+      "street": "Phan Huy Ích",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 13,
+      "street": "Phạm Văn Chiêu",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 13,
+      "street": "Kha Vạn Cân",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 13,
+      "street": "Đặng Thị Rành",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 14,
+      "street": "Trần Xuân Soạn",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập cục bộ"
+    },
+    {
+      "scenario_id": 14,
+      "street": "Huỳnh Tấn Phát",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập cục bộ"
+    },
+    {
+      "scenario_id": 14,
+      "street": "Lê Văn Lương",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập cục bộ"
+    },
+    {
+      "scenario_id": 15,
+      "street": "Nguyễn Văn Khối",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 16,
+      "street": "Lã Xuân Oai",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng, nước ngang yên xe"
+    },
+    {
+      "scenario_id": 17,
+      "street": "Lê Lợi",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 18,
+      "street": "Điện Biên Phủ",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập cục bộ"
+    },
+    {
+      "scenario_id": 18,
+      "street": "Nguyễn Hữu Cảnh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập cục bộ"
+    },
+    {
+      "scenario_id": 18,
+      "street": "Ung Văn Khiêm",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập cục bộ"
+    },
+    {
+      "scenario_id": 19,
+      "street": "Nguyễn Văn Hưởng",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 19,
+      "street": "Quốc Hương",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 19,
+      "street": "Song Hành Xa lộ Hà Nội",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 20,
+      "street": "Nguyễn Oanh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 21,
+      "street": "Nguyễn Hữu Cảnh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập đến yên xe máy"
+    },
+    {
+      "scenario_id": 22,
+      "street": "Nguyễn Hữu Cảnh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 22,
+      "street": "Ung Văn Khiêm",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 22,
+      "street": "Nguyễn Xí",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 22,
+      "street": "Bình Quới",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 23,
+      "street": "Nguyễn Hữu Cảnh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 24,
+      "street": "Huỳnh Tấn Phát",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 25,
+      "street": "Huỳnh Tấn Phát",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 26,
+      "street": "Nguyễn Hữu Cảnh",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 26,
+      "street": "D2",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 26,
+      "street": "Nguyễn Xí",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 26,
+      "street": "Lương Đình Của",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 26,
+      "street": "Nguyễn Văn Hưởng",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 26,
+      "street": "Quốc Hương",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 26,
+      "street": "Tạ Quang Bửu",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 27,
+      "street": "Nguyễn Ảnh Thủ",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nửa bánh xe"
+    },
+    {
+      "scenario_id": 27,
+      "street": "Song Hành QL22",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nửa bánh xe"
+    },
+    {
+      "scenario_id": 28,
+      "street": "Hòa Bình",
+      "street_in_text": true,
+      "depth_cm": 50.0,
+      "severity": "ngập nửa mét"
+    },
+    {
+      "scenario_id": 29,
+      "street": "Châu Văn Liêm",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 29,
+      "street": "3 Tháng 2",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 29,
+      "street": "Hồng Bàng",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập nặng"
+    },
+    {
+      "scenario_id": 30,
+      "street": "Quốc Hương",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 31,
+      "street": "Tô Ngọc Vân",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "biển nước"
+    },
+    {
+      "scenario_id": 31,
+      "street": "chợ Thủ Đức",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "biển nước"
+    },
+    {
+      "scenario_id": 32,
+      "street": "Bình Chiểu",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu hơn nửa bánh xe"
+    },
+    {
+      "scenario_id": 33,
+      "street": "Nguyễn Văn Khối",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 33,
+      "street": "Lê Văn Thọ",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": null
+    },
+    {
+      "scenario_id": 34,
+      "street": "Phan Huy Ích",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu lịch sử"
+    },
+    {
+      "scenario_id": 35,
+      "street": "Đường số 11",
+      "street_in_text": true,
+      "depth_cm": 100.0,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 36,
+      "street": "Phan Huy Ích",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu qua yên xe"
+    },
+    {
+      "scenario_id": 37,
+      "street": "Mã Lò",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    },
+    {
+      "scenario_id": 38,
+      "street": "Lê Lợi",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập cục bộ"
+    },
+    {
+      "scenario_id": 38,
+      "street": "Bùi Viện",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập cục bộ"
+    },
+    {
+      "scenario_id": 40,
+      "street": "Nguyễn Văn Khối",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập mênh mông"
+    },
+    {
+      "scenario_id": 41,
+      "street": "Nguyễn Bình",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập gần lút bánh xe máy"
+    },
+    {
+      "scenario_id": 42,
+      "street": "Bình Quới",
+      "street_in_text": true,
+      "depth_cm": null,
+      "severity": "ngập sâu"
+    }
+  ]
+}

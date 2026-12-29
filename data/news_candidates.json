@@ -1353,5 +1353,28 @@
       "date_and_content_read_from_article": true,
       "excerpt_verbatim_checked_by_human": false
     }
+  },
+  {
+    "id": "N42",
+    "url": "https://tuoitre.vn/mua-lon-bat-ngo-o-tphcm-nhieu-duong-ngap-duong-tran-xuan-soan-khong-bi-anh-huong-100261127203725456.htm",
+    "outlet": "Tuổi Trẻ",
+    "title": "Mưa lớn bất ngờ ở TP.HCM, nhiều đường ngập, đường Trần Xuân Soạn không bị ảnh hưởng",
+    "published_date": "27/11/2026",
+    "year": 2026,
+    "event_date": "2026-11-27",
+    "event_group": "2026-11-27",
+    "flood_type": "mưa",
+    "streets": [
+      "Hiệp Bình"
+    ],
+    "streets_in_gazetteer": [],
+    "streets_already_in_scenarios": [],
+    "excerpt": "Ghi nhận tại khu vực đường Hiệp Bình, mưa ngập khiến xe cộ đi lại khó khăn.",
+    "depth": "",
+    "cause": "mưa lớn bất ngờ tối 27-11, trùng đỉnh triều khoảng 19h",
+    "verification": {
+      "date_and_content_read_from_article": true,
+      "excerpt_verbatim_checked_by_human": false
+    }
   }
 ]

@@ -29,5 +29,13 @@ class AppSettings:
     PERCEPTION_CACHE_ENABLED: bool = os.getenv("PERCEPTION_CACHE_ENABLED", "false").lower() == "true"
     PERCEPTION_CACHE_DIR: str = os.getenv("PERCEPTION_CACHE_DIR", ".perception_cache")
 
+    # RQ3: knowledge base of reviewed flood reports (docs/RQ3_KB_DESIGN.md). Off by default so the frozen RQ1
+    # behaviour is unchanged. TTLs are proposals to confirm with the supervisor.
+    KB_ENABLED: bool = os.getenv("KB_ENABLED", "false").lower() == "true"
+    KB_PATH: str = os.getenv("KB_PATH", ".knowledge_base/kb.jsonl")
+    KB_MAX_RELIABILITY: int = int(os.getenv("KB_MAX_RELIABILITY", "2"))
+    KB_TTL_DEFAULT_H: float = float(os.getenv("KB_TTL_DEFAULT_H", "6"))
+    KB_TTL_TIDE_H: float = float(os.getenv("KB_TTL_TIDE_H", "12"))
+
 settings = AppSettings()
 
