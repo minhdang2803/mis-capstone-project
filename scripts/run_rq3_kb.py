@@ -1,5 +1,5 @@
 """
-RQ3 preliminary experiments that need neither Gemini nor OSRM (docs/RQ3_KB_DESIGN.md, section 5).
+RQ3 preliminary experiments that need neither Gemini nor OSRM (docs/thi_nghiem/RQ3_KB_DESIGN.md, section 5).
 
   hitrate   E1b  How often would the KB answer a query? Leave-one-event-out: the KB holds the reviewed hazards
                  (ground truth) of every OTHER event, and the query's streets come from the rule extractor.

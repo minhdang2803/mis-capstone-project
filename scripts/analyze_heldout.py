@@ -1,7 +1,7 @@
 """
 Pre-registered analysis of the held-out run (written 2026-12-01, BEFORE the held-out set was run).
 
-Reports exactly what docs/HELDOUT_PROTOCOL.md commits to, so the numbers cannot be chosen after
+Reports exactly what docs/thi_nghiem/HELDOUT_PROTOCOL.md commits to, so the numbers cannot be chosen after
 seeing them:
   1. avoidance rate per system: all scenarios, news-only, synthetic-only
   2. PRIMARY test: PROPOSED vs B2+ on held-out, exact two-sided McNemar, alpha = 0.05

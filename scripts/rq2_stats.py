@@ -1,5 +1,5 @@
 """
-Statistics for the RQ2 phase-2 analysis (docs/RQ2_LUANVAN_PLAN.md, section 5). Pure functions, no I/O,
+Statistics for the RQ2 phase-2 analysis (the phase-2 RQ2 plan (git tag luanvan-2026-12-14), section 5). Pure functions, no I/O,
 no Gemini. The pilot analysis (scripts/analyze_rq2.py) keeps its pre-registered rule; these are the
 additions the powered study needs.
 

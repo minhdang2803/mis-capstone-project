@@ -42,7 +42,7 @@ Sau khi có kết quả thì không sửa mục 3 đến 5; nếu buộc phải 
 
 ## 5. RQ3
 
-Theo `docs/RQ3_KB_DESIGN.md`. Ba điều kiện: C0 không kho, không cache; C1 chỉ cache; C2 kho đầy đủ.
+Theo `docs/thi_nghiem/RQ3_KB_DESIGN.md`. Ba điều kiện: C0 không kho, không cache; C1 chỉ cache; C2 kho đầy đủ.
 
 | Tiêu chí | Cách đo | Ngưỡng đạt |
 |---|---|---|

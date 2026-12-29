@@ -79,7 +79,7 @@ def test_equivalence_needs_enough_scenarios():
 
 
 def test_min_discordant_matches_the_plan():
-    # docs/RQ2_LUANVAN_PLAN.md: 5/0 gives p = 0.0625, so at alpha 0.0167 seven one-sided pairs are needed
+    # the phase-2 RQ2 plan (git tag luanvan-2026-12-14): 5/0 gives p = 0.0625, so at alpha 0.0167 seven one-sided pairs are needed
     assert rs.mcnemar_min_discordant(0.05 / 3) == 7
     assert rs.mcnemar_min_discordant(0.05) == 6
 

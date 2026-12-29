@@ -1,5 +1,5 @@
 """
-Knowledge base of reviewed flood reports (RQ3 prototype, docs/RQ3_KB_DESIGN.md).
+Knowledge base of reviewed flood reports (RQ3 prototype, docs/thi_nghiem/RQ3_KB_DESIGN.md).
 
 Why: the Perception agent is the only LLM call, and it re-extracts the same reviewed news on every
 query. The KB stores reviewed hazards with their source, posting time, reliability and an expiry, so

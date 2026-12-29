@@ -99,5 +99,5 @@ osrm/
 !.postbox/README.md
 .perception_cache*/
 
-# Demo hoi dong co CARTO key (tao boi docs/hoidong/demo/make_demo_carto.py)
-docs/hoidong/demo/demo_carto.html
+# Demo hoi dong co CARTO key (tao boi docs/demo/make_demo_carto.py)
+docs/demo/demo_carto.html

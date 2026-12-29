@@ -1,5 +1,5 @@
 """
-Builds the extended scenario set (docs/TIEU_CHI_KICH_BAN_MO_RONG.md) from harvested articles.
+Builds the extended scenario set (docs/thi_nghiem/TIEU_CHI_KICH_BAN_MO_RONG.md) from harvested articles.
 
   candidates: pick excerpt sentences and geocode their streets -> .cache/candidates.json (for human screening)
   build:      apply data/ext_screening.json (rejections and street fixes), build trips, write --out

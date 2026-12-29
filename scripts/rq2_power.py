@@ -1,5 +1,5 @@
 """
-Sample-size and power planning for the RQ2 phase-2 study (docs/RQ2_LUANVAN_PLAN.md, sections 3 and 5).
+Sample-size and power planning for the RQ2 phase-2 study (the phase-2 RQ2 plan (git tag luanvan-2026-12-14), sections 3 and 5).
 Prints tables only; writes nothing, calls no API.
 
 Usage:

@@ -1,7 +1,7 @@
 """
 RQ2 analysis: effect of the Reflector's reflection budget (0-3 rounds) on avoidance and latency.
 
-Decision rule fixed before any RQ2 result exists (docs/RQ2_PROTOCOL.md, thesis Section 7.2):
+Decision rule fixed before any RQ2 result exists (docs/thi_nghiem/RQ2_PROTOCOL.md, thesis Section 7.2):
   * three adjacent comparisons 0-1, 1-2, 2-3 with exact two-sided McNemar, Bonferroni alpha = 0.05/3
   * H2 holds when 0 -> 1 is significant AND neither 1 -> 2 nor 2 -> 3 is.
 
@@ -121,7 +121,7 @@ def paired_table(higher, lower, ids):
 
 
 def extended(runs, ids, delta, out=print):
-    """Phase-2 additions (docs/RQ2_LUANVAN_PLAN.md section 5). Not part of the pilot's pre-registered rule.
+    """Phase-2 additions (the phase-2 RQ2 plan (git tag luanvan-2026-12-14) section 5). Not part of the pilot's pre-registered rule.
     Every budget below the top one (k = 0 included) is compared with the top budget by a 90% Newcombe CI (equivalence within +-delta); adjacent
     McNemar p-values get Holm adjustment; Cochran's Q tests all budgets together."""
     top = max(LEVELS)

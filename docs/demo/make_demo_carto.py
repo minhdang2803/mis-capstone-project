@@ -6,7 +6,7 @@ The key is read from CARTO_API_KEY in the repo's .env. demo_carto.html holds the
 .gitignore; never commit it. No OSRM or Gemini call is made; demo.html is only copied and edited.
 
 Usage:
-  .venv/bin/python docs/hoidong/demo/make_demo_carto.py
+  .venv/bin/python docs/demo/make_demo_carto.py
 """
 import json, os, sys
 

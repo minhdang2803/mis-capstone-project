@@ -8,12 +8,12 @@ perpendicular waypoint). Perception is bypassed: the labelled flood zones are pa
 The benchmark outcome of the full system (data/results_rq1_v2_reflector2.csv, read only) is shown beside it.
 
 Usage (OSRM must be running: docker compose up -d osrm):
-  .venv/bin/python docs/hoidong/demo/build_demo.py
+  .venv/bin/python docs/demo/build_demo.py
 """
 import csv, json, os, sys
 
 os.environ["OSRM_CACHE_ENABLED"] = "0"
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
 
 from app.agents.reasoning import route_reasoning_agent

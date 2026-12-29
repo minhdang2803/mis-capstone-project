@@ -15,8 +15,8 @@ mã là chuẩn, tài liệu này chỉ ghi ý định. Phần chưa dựng đ�
 | Mục 2: trượt KB thì gọi Gemini rồi đưa kết quả vào hàng chờ `pending` | Trượt KB chỉ gọi Gemini; **không** tự đưa vào hàng chờ | Nạp KB bằng `scripts/kb_build.py` (từ cache, người duyệt giả lập `experiment-seed`) |
 | E3 đo độ trễ tới lúc tuyến đổi và độ nhạy theo TTL | E3 (`scripts/run_rq3_kb.py`) kiểm hành vi hết hạn bằng đồng hồ giả lập và đo đánh đổi của truy vấn hành lang `near()` | `near()` chưa nối vào luồng định tuyến |
 | Mục 5: điều kiện C0, C1, C2 | E1/E4 chạy qua `tests/run_rq1_experiment.py`, tên lần chạy c2 đến c5 (`KB_ENABLED` và cache Perception cùng bật) | c2 bộ trích cũ; c3 bộ trích mới; c4 sửa `fold_key`; c5 sửa các lỗi sau review vòng 1 |
-| E2: 41 bài, đo km đi vòng, TTL theo nguyên nhân | E2 42 bài (thêm N42), ở mức tập vùng tránh, **không định tuyến**; TTL đồng nhất 6/12/72 giờ và không hạn | Báo cáo `docs/RQ3_E2_REPLAY_2026-12-15.md` |
-| `scripts/run_rq3_kb.py` chạy E1, E1b, E3, E4 | Script đó chỉ chạy E1b và E3; E1 và E4 chạy qua `tests/run_rq1_experiment.py` | Lệnh ở `docs/RQ3_PRELIM_2026-12-14.md` |
+| E2: 41 bài, đo km đi vòng, TTL theo nguyên nhân | E2 42 bài (thêm N42), ở mức tập vùng tránh, **không định tuyến**; TTL đồng nhất 6/12/72 giờ và không hạn | Báo cáo `docs/thi_nghiem/RQ3_E2_REPLAY_2026-12-15.md` |
+| `scripts/run_rq3_kb.py` chạy E1, E1b, E3, E4 | Script đó chỉ chạy E1b và E3; E1 và E4 chạy qua `tests/run_rq1_experiment.py` | Lệnh ở `docs/thi_nghiem/RQ3_PRELIM_2026-12-14.md` |
 
 ## 1. Vì sao cần KB (đối chiếu với RQ1)
 

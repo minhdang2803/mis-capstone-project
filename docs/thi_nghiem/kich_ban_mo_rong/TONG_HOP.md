@@ -50,7 +50,7 @@ Ngày 28/12/2026. Trạng thái: **ứng viên, chờ sếp duyệt.** Chưa ch�
 
 ## 6. Việc còn lại
 
-1. Sếp duyệt đợt 1 bằng `docs/mo_rong/PHIEU_DUYET.html`.
+1. Sếp duyệt đợt 1 bằng `docs/thi_nghiem/kich_ban_mo_rong/PHIEU_DUYET.html`.
 2. Thầy đồng ý dùng bộ này thay cho bộ giữ riêng RQ2 đã hứa.
 3. Antigravity review `scripts/harvest_flood_archive.py` và `scripts/build_extended.py`.
 4. Đăng ký giao thức, đóng băng, rồi mới chạy.

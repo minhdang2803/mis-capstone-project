@@ -11,7 +11,7 @@ It is an oracle check (ground-truth circles, Perception skipped). "No route foun
 
 Usage:
   .venv/bin/python scripts/detour_search_4cases.py --out data/detour_search_4cases_20261221.json \
-      --map docs/hoidong/gop_y_02_du_lieu_loi/BAN_DO_4_CA.html
+      --map docs/thi_nghiem/BAN_DO_4_CA.html
 """
 import argparse
 import json

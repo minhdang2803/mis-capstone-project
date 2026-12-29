@@ -1,5 +1,5 @@
 """
-RQ3 experiment E2: replay of the 42 dated news articles (docs/RQ3_KB_DESIGN.md, section 5).
+RQ3 experiment E2: replay of the 42 dated news articles (docs/thi_nghiem/RQ3_KB_DESIGN.md, section 5).
 
 The articles are sorted by posting date; each one is a query at that moment, and its input text is the `excerpt`.
 For every query the script builds the set of avoid zones that each condition would hold and measures it. There is no
