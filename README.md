@@ -1,8 +1,8 @@
 # Multi-Agent Traffic Routing Backend for Flood Hazard Avoidance in Ho Chi Minh City
 
-Backend for **Research Question 1 (RQ1)** of a Master's thesis in MIS. It reads unstructured Vietnamese flood news, turns it into spatial hazard zones, routes around them with a real routing engine, and verifies the result.
+A multi-agent LLM backend that reads unstructured Vietnamese flood news, turns it into spatial hazard zones, routes around them with a real routing engine, and verifies the result with geometry instead of an LLM.
 
-> **Branch `rq1_luanvan_final`:** thesis-level RQ1 work (the MIS course report stays on `rq1_final_project`) (B2+ baseline, plan for the six gaps) is summarised in [`docs/README.md`](docs/README.md) (Vietnamese).
+> **Branch `claude/ai-eng-study`:** a study copy with code, data, results and technical documentation only. Start with [`docs/README.md`](docs/README.md) (Vietnamese): architecture, the AI engineering techniques used, evaluation and every key number with its source file, datasets, and exercises. It merges the RQ1 system with the RQ2 (reflection budget), RQ3 (knowledge base, off by default) and extended-scenario work.
 
 ## Architecture (LangGraph `StateGraph`)
 
@@ -82,7 +82,7 @@ RUN_LLM_TESTS=1 .venv/bin/python -m pytest tests/test_perception.py   # live Gem
 - Hazards on a bridge or a road with no alternative cannot be avoided, so the avoidance rate stays below 100%.
 - A detour waypoint can make OSRM take a U-turn near it; such routes are kept only if they violate fewer hazards than the best so far.
 - Public Nominatim/Photon forbid heavy use; self-host a geocoder or rely on the gazetteer in production.
-- Latency is far above the 3.5 s target, mostly because of Gemini calls; Gemini perception is not cached yet.
+- Latency is far above the 3.5 s target, mostly because of Gemini calls. A Perception cache exists (`PERCEPTION_CACHE_ENABLED`) but only helps when the same news text comes back.
 - The model is `gemini-3.1-flash-lite`, because `gemini-2.5-flash` (named in the proposal) is not available to new API users.
 - The Reflector does not merge nearby hazard zones or detect U-turns explicitly.
-- The scenario set is small (42), so differences of a few scenarios between systems are not statistically significant.
+- The main scenario set is small (42, plus 20 held-out), so differences of a few scenarios between systems are not statistically significant. A 265-scenario extended set (`data/scenarios_ext.json`) is built but not yet run.
